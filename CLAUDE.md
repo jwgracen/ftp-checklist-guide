@@ -4,6 +4,7 @@ Static website for the LSPD Field Training Program on GTA World (a text-based he
 
 - Live: https://ftp-checklist-guide.vercel.app
 - Hosting: Vercel, auto-deploys every push to `main`. No build step, no framework, no config.
+- Access: passcode-gated by `middleware.js` (Vercel Routing Middleware), which runs before every request, including `data/checklist.json`. Only a SHA-256 hash of the passcode is in the code; never commit the passcode itself. Unlock sets a 30-day HttpOnly cookie; `/__lock` clears it. The only dependency is `@vercel/functions` (package.json).
 
 ## Files
 - `data/checklist.json` holds ALL content. Adding or editing checklist items only touches this file.

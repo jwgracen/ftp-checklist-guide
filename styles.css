@@ -57,6 +57,17 @@ body {
 }
 .search input:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: transparent; }
 
+.lock-btn {
+  flex-shrink: 0;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.lock-btn:hover { color: var(--text); border-color: var(--gold); }
+
 .menu-btn {
   display: none;
   background: none;
@@ -252,6 +263,8 @@ mark { background: rgba(201, 162, 39, 0.35); color: inherit; border-radius: 2px;
   .brand-title { font-size: 15px; }
   .topbar { flex-wrap: wrap; padding: 10px 14px; }
   .search { flex: 1 1 100%; order: 3; }
+  .lock-btn { margin-left: auto; padding: 6px 10px; }
+  .lock-txt { display: none; }
   .layout { grid-template-columns: 1fr; }
   .sidebar {
     display: none;
