@@ -1,0 +1,726 @@
+{
+ "topic": "pursuits",
+ "headings": [
+  "Opening",
+  "Starting a pursuit",
+  "Incident Commander",
+  "Who does what",
+  "Vehicle Intervention Techniques",
+  "Spike strips",
+  "The PIT",
+  "Ending a pursuit",
+  "Check for understanding"
+ ],
+ "variants": [
+  [
+   [
+    "Okay, pursuits. I'd rather you hear all of this from me now than figure it out with your foot on the gas and your heart pounding.",
+    "Here's the plan. How you announce one, who takes charge, the job each car has, spikes and the PIT, and how a chase should wind down."
+   ],
+   [
+    "The moment a driver decides not to stop for you, you're on the main frequency telling everyone. That's step one, and it doesn't get delayed.",
+    "You'll identify yourself by callsign, give your location, describe the car and whoever's in it, say the direction, and explain what they're wanted for.",
+    "Tack on a request for an air unit and a supervisor, and announce the TAC channel you're moving to.",
+    "For example, \"1A12, in pursuit southbound on Macdonald St from Carson. Gray Vapid Sadler, three occupants, wanted for a drive by on Grove Street.\"",
+    "\"Requesting air and a supervisor, we'll be on TAC 2.\" Main goes back to normal and the whole chase runs on TAC 2.",
+    "Anyone sitting on information about that truck, but not chasing it, offers it up on the local TAC.",
+    "They make sure to tie it to the right chase, for example, \"1A30, the Sadler on TAC 2 matches the getaway truck from a Davis robbery last week.\""
+   ],
+   [
+    "Once a supervisor hears about it, they head that way, flip to the TAC, and broadcast on base that they're assuming Incident Command.",
+    "Got two supervisors? The one with the higher rank leads. If their ranks are equal, it goes to whoever has more time at that rank.",
+    "That supervisor is now steering everything. Who stays in, who leads, whether a helicopter joins, whether a VIT happens, and whether we stop altogether.",
+    "So their instructions get followed on the spot. If they call it, you don't push back over the radio."
+   ],
+   [
+    "The unit that kicked it off is the initiating unit. Their goal is an arrest without needlessly risking their own life or anyone else's.",
+    "They're also the narrator. Street by street, turn by turn, loud and clear, so the rest of us know where to go.",
+    "If that initiating unit happens to be an unmarked car or a motor officer, they give the front spot to a marked car once it's reasonable and slide to the tail end.",
+    "A covert car with no emergency equipment simply doesn't chase, unless something exigent forces it. Then it only follows while a marked unit on four wheels is called in to take over.",
+    "The secondary unit's role is backup. They support the lead car and pass along anything important.",
+    "Under no circumstances does secondary drive against traffic to stay with a suspect.",
+    "Once a helicopter has the car in view, it handles the radio calls, which frees the lead officer to just drive.",
+    "The air crew also keeps the IC informed on the driver's behavior, possible interception points, and whether it's time to stop. If air is up and available, it joins every chase."
+   ],
+   [
+    "Our VITs are spike strips and the PIT. Before using either, you get a supervisor's approval, unless it's so exigent you physically can't ask.",
+    "And the bar for using one is high. The car staying on the road has to threaten serious injury or death, or that threat has to outweigh the danger of the VIT.",
+    "It's a decision made with care, never on impulse, and the safety of the public and our people decides it."
+   ],
+   [
+    "Spike strips are tire deflation devices. Run over them and the tires go flat, which slows or stops the car.",
+    "Barring exigent circumstances, you keep them away from rough or unpaved ground, sharp curves, and roads with steep embankments, where the suspect could be badly hurt.",
+    "You also hold off anywhere you can't be sure other drivers, in either direction, will be safe.",
+    "Motorcycles and anything else on two or three wheels don't get spiked, unless it's exigent.",
+    "Whoever deploys them gives their location on the TAC so friendly units stay clear, and can call it out when the suspect is closing in on them.",
+    "/b Before you use them, roleplay taking them out of your trunk. Only drop their location on TeamSpeak if you genuinely can't type it."
+   ],
+   [
+    "The PIT means making contact with the rear quarter of the fleeing car so it spins and comes to a stop. If you do it correctly, your car hardly takes any damage.",
+    "The location is everything. Pick a stretch with no one walking nearby, no occupied cars around, and a road surface in good repair.",
+    "Barring exigent circumstances, a vehicle much heavier than yours is off limits. Think buses, motor homes, semis, and dual rear wheel pickups.",
+    "Vehicles that sit high and could roll, vehicles carrying hazardous material, and motorcycles, scooters or three wheelers are off limits too.",
+    "And a suspect you know has a weapon is not someone you PIT.",
+    "Roadblocks, boxing a car in, ramming it, or driving next to it are all strongly discouraged. They're simply too dangerous.",
+    "They're only for saving a life when every other option is gone, and only with the IC's explicit go ahead. Boxing in an armed suspect is prohibited outright."
+   ],
+   [
+    "This is the part I care about most. Every second you're in a chase, you're deciding whether it's still worth continuing.",
+    "Think about the danger to people on the street, to us, and to whoever's inside that car. Think about whether we're flying far beyond normal traffic speeds.",
+    "Think about whether we already know enough to arrest them later, whether the weather's turned on us, whether the crime justifies the danger, and whether air is overhead.",
+    "If the car's gone and nobody can say where it went, it's over.",
+    "And if we've been at it a long time over nothing more than a traffic infraction, fleeing, or reckless driving, it should be over.",
+    "Ending a chase is not a loss. No one's going to discipline you for calling one off. They will if somebody dies chasing a traffic violation.",
+    "If there's nothing exigent going on, the IC can put the chase into tracking mode, where air follows the car and ground units hang back out of sight but within reach.",
+    "In tracking mode, the ground units' job is giving air whatever information it asks for.",
+    "If the car disappears entirely, the initiating officer sends out a crime broadcast as soon as they're able, and once its location is unknown, searching stops."
+   ],
+   [
+    "Let's see what landed. Someone refuses to stop for you. What do you put out first?",
+    "If two supervisors both come up on the chase, who's in command?",
+    "The suspect cuts into opposing traffic and you're the secondary car. What do you do?",
+    "You've got a semi in front of you and a perfect chance to PIT it. Do you?",
+    "Give me three reasons to call a chase off."
+   ]
+  ],
+  [
+   [
+    "Pursuits. Highest risk thing we do. Here's how they work.",
+    "Starting one. Command. Roles. Spikes and the PIT. Ending it."
+   ],
+   [
+    "Car flees, main frequency. Immediately.",
+    "Give callsign. Location. Vehicle and suspect description. Direction. Reason.",
+    "Request air. Request a supervisor. Name your TAC.",
+    "Example. \"4L21, in pursuit eastbound on Route 68 from Joshua Rd. Tan Vapid Peyote, one occupant, wanted for a store robbery in Harmony.\"",
+    "\"Requesting air and a supervisor, TAC 1.\" Everything after that, TAC 1 only.",
+    "Info on the car but not in the chase? Local TAC.",
+    "Say which chase. \"4L35, the Peyote on TAC 1 has a felony warrant on the registered owner.\""
+   ],
+   [
+    "Supervisor joins. Goes to the TAC. Declares Incident Command over base.",
+    "Multiple supervisors, highest rank commands. Tie goes to seniority in rank.",
+    "IC controls it all. Units, lead car, air, VITs, termination.",
+    "IC says stop, you stop. No arguing on the air."
+   ],
+   [
+    "Initiating unit. Goal is the arrest. Not at the cost of unreasonable danger.",
+    "Constant updates. Location, direction, clear and frequent.",
+    "Unmarked car or motorcycle? Give the lead to a marked unit when reasonable. Move to the back.",
+    "Covert unit, no lights or siren? No pursuit unless exigent. Then follow only, and call a marked four wheeled unit to take over.",
+    "Secondary unit. Backs up the lead. Relays useful info.",
+    "Secondary never drives in the wrong lane. Ever.",
+    "Air gets eyes on it, air takes the broadcasts. Lead just drives.",
+    "Air also advises the IC. Suspect behavior, interceptions, when to stop. Air goes up on every chase when available."
+   ],
+   [
+    "VITs. Spikes and the PIT. Supervisor approval required unless exigent.",
+    "Only when the car continuing threatens serious injury or death, or that risk outweighs the VIT's.",
+    "Careful decision. Public and officer safety first."
+   ],
+   [
+    "Spikes, tire deflation devices. Flatten the tires, slow or stop the car.",
+    "Not on rough terrain, curves, or steep embankments unless exigent. Too dangerous for the suspect.",
+    "Not where you can't keep other traffic safe.",
+    "Not on two or three wheelers unless exigent.",
+    "Deploying officer calls the location on the TAC. Can call it again as the car approaches.",
+    "/b RP getting them out of the trunk first. TeamSpeak for the location only if you can't type."
+   ],
+   [
+    "PIT. Contact the rear quarter panel, car spins, car stops. Minimal damage when done right.",
+    "Location matters most. No pedestrians, no occupied cars, good road surface.",
+    "Not on vehicles much heavier than yours unless exigent. Bus, motor home, semi, dually.",
+    "Not on high center of gravity vehicles, hazmat, or two and three wheelers.",
+    "Not on a suspect known to be armed.",
+    "Roadblocks, boxing in, ramming, driving alongside. Strongly discouraged.",
+    "Last resort to save a life only, with explicit IC approval. Never box in an armed suspect."
+   ],
+   [
+    "Keep asking, is it still worth it.",
+    "Unreasonable risk to the public, officers, or occupants? Speeds way above normal traffic?",
+    "Can we get them later? Bad weather? Is the crime serious enough? Air available?",
+    "Suspect lost or location unknown? End it.",
+    "Long chase for just an infraction, evading, or reckless driving? End it.",
+    "Ending it isn't failing. Nobody's disciplined for it. People are when someone dies over a ticket.",
+    "No exigency, IC can call tracking mode. Air follows, ground units stay close but out of sight.",
+    "Ground units give air what it needs.",
+    "Car lost, initiating officer puts out a crime broadcast right away if possible. Location unknown, search ends."
+   ],
+   [
+    "Questions. Car flees. First broadcast includes what?",
+    "Two supervisors. Who commands?",
+    "Secondary unit, suspect enters oncoming traffic. Follow?",
+    "Clean PIT on a semi. Allowed?",
+    "Three reasons to terminate."
+   ]
+  ],
+  [
+   [
+    "Imagine you're a unit across the city, listening to somebody else's pursuit on the radio. That's a good way to learn this, because you hear what a good one sounds like.",
+    "From that seat, we'll go through how it starts, who takes charge, who does what, spikes and PITs, and how it ends."
+   ],
+   [
+    "The first thing you'd hear is the officer on the main channel, the instant the car took off. A good one never waits.",
+    "You'd hear their callsign, where they are, a description of the car and the people in it, which way it's heading, and why it's being chased.",
+    "Then you'd hear them ask for air and a supervisor, and tell everybody what TAC to switch to.",
+    "It'd sound like, \"1L50, in pursuit northbound on Las Lagunas Blvd from Spanish Ave. Blue Karin Asterope, two occupants, wanted for a home invasion in Rockford Hills.\"",
+    "\"Requesting air and a supervisor, switching to TAC 3.\" So you'd flip to TAC 3, because that's where the chase lives now.",
+    "Now say you recognize that Asterope from a call earlier in your shift. You'd key up on the local TAC.",
+    "And you'd make sure they know which chase you mean, like, \"1L08, the Asterope on TAC 3 was parked outside a stolen goods call on Hawick an hour ago.\""
+   ],
+   [
+    "Next you'd hear a supervisor come on the TAC and announce over base that they're Incident Commander.",
+    "If you heard a second supervisor come on, you'd know the higher ranking one runs it, and if they're the same rank, the one who's held it longest does.",
+    "From there, the IC is the voice that matters. They decide who stays in, who leads, whether air comes, whether a VIT is used, and whether it ends.",
+    "And you'd hear the units obey right away. When the IC says back off, nobody argues on the air."
+   ],
+   [
+    "You'd hear the initiating unit, the one who started it, trying to catch the suspect without putting themselves or the public in unreasonable danger.",
+    "You'd also hear them constantly. Every street, every turn, so the rest of you can get into position.",
+    "If that initiating unit was unmarked or on a motorcycle, you'd hear them let a marked car take the front when it's reasonable, and drop to the back.",
+    "You wouldn't hear a covert unit with no lights or siren in the chase at all, unless it was exigent. Then they'd only follow and call for a marked four wheeled car to take it.",
+    "You'd hear the secondary unit backing up the lead and passing along anything useful.",
+    "And you'd never hear secondary say they're following into oncoming traffic. That doesn't happen.",
+    "Once air gets overhead and spots the car, you'd hear the helicopter take over the broadcasts, so the lead can focus on driving.",
+    "You'd also hear air advising the IC, what the suspect's doing, where to cut them off, or that it's time to stop. Any time air's available, you'd hear it on the chase."
+   ],
+   [
+    "At some point you might hear a request to use a VIT, meaning spikes or a PIT. That request goes to a supervisor, unless things are too exigent to ask.",
+    "And you'd only hear it approved when the car continuing is putting people at real risk of serious injury or death, or that's more dangerous than the VIT.",
+    "A good IC doesn't approve it lightly. It's weighed carefully, with everyone's safety first."
+   ],
+   [
+    "If you were the unit up ahead, you might be laying spike strips. Those deflate the tires and slow or stop the car.",
+    "Unless it was exigent, you'd pick a spot that isn't rough terrain, a curve, or next to a steep drop, where the suspect could get seriously hurt.",
+    "You'd also skip any spot where you can't keep the rest of the traffic safe.",
+    "If the suspect were on a motorcycle or anything with two or three wheels, you wouldn't use spikes at all, unless it was exigent.",
+    "And everyone would hear you announce the location on the TAC so they don't drive over them, and maybe call it again as the car got close.",
+    "/b OOC, you'd RP pulling the strips from your trunk first, and only use TeamSpeak for the location if you couldn't type it."
+   ],
+   [
+    "If a PIT gets approved, the unit doing it makes contact with the back quarter of the suspect's car so it spins and stops, without much damage to the cruiser.",
+    "You'd hear them wait for the right spot. No people walking, no occupied cars near them, and a road in good condition.",
+    "You'd never hear one on a bus, a motor home, a semi or a dually unless it was exigent. Those are much heavier than our cars.",
+    "Or on anything tall that could roll, anything carrying hazardous material, or a motorcycle, scooter or three wheeler.",
+    "And you wouldn't hear one on a suspect known to be armed.",
+    "You'd rarely, if ever, hear about roadblocks, boxing in, ramming, or pacing alongside. Those are strongly discouraged because they're so dangerous.",
+    "They're only used as a last resort to save a life, with the IC's explicit authorization, and boxing in never happens when the suspect is known to be armed."
+   ],
+   [
+    "A good pursuit is always being evaluated, and you'd hear that in how the units and the IC talk. Is it still worth continuing?",
+    "They'd be weighing the risk to the public, to the officers, and to the people in that car, and whether speeds have gotten far beyond normal traffic.",
+    "They'd also weigh whether the suspect can be picked up later, how the weather is, how serious the crime is against the risk, and whether air is up.",
+    "If you heard that the car's been lost and nobody knows where it is, you'd expect the chase to end.",
+    "Same if it's dragged on and all the suspect did was an infraction, evading, or reckless driving.",
+    "And you wouldn't think less of anyone for ending it. Nobody's disciplined for that. People are when someone dies over a traffic violation.",
+    "You might hear the IC go to tracking mode if it's not exigent. Air keeps eyes on the car while ground units stay close but out of the suspect's sight.",
+    "Then you'd hear the ground units feeding air whatever info it needs.",
+    "And if the car's lost for good, you'd hear the initiating officer put out a crime broadcast right away if they can, and once the location's unknown, the search ends."
+   ],
+   [
+    "Okay, now you're the one on the radio. Somebody flees from you. What do I hear in your first broadcast?",
+    "Two supervisors come on the TAC. Which one is IC?",
+    "You're the secondary unit and the suspect swerves into oncoming traffic. What do I hear from you?",
+    "You see a clean PIT on a semi. Do I hear you take it?",
+    "Tell me three things that would make the IC end it."
+   ]
+  ],
+  [
+   [
+    "Let's do this one like we're in the car together and it's happening right now. I'll talk us through it.",
+    "We'll go from the second they run, through who's in charge, what each car does, spikes and the PIT, and when we let it go."
+   ],
+   [
+    "Okay, they just took off. I'm grabbing the radio and putting it out on main right now. We don't wait.",
+    "I'm giving our callsign, where we are, what the car looks like and who's in it, which way it's going, and why we're after it.",
+    "Then I'm asking for air and a supervisor, and telling everybody which TAC we're switching to.",
+    "So I'd say, \"3A15, in pursuit westbound on Eclipse Blvd from Picture Perfect. Black Declasse Vigero, two occupants, wanted for a shooting at a nightclub.\"",
+    "\"Requesting air and a supervisor, going to TAC 2.\" Now we're both on TAC 2, and that's where we stay.",
+    "If some other unit knows something about this Vigero, they'll put it out on the local TAC.",
+    "And they'll tell us which chase they mean, like, \"3A40, the Vigero on TAC 2 was reported stolen in Pacific Bluffs this morning.\""
+   ],
+   [
+    "Listen, here comes a supervisor on the TAC. They're announcing over base that they've got Incident Command.",
+    "If another supervisor jumps on too, the higher rank takes it. If they're the same rank, it's whoever has more seniority there.",
+    "From now on, the IC calls it. They can pull us out, swap who's leading, put air on it, approve a VIT, or end the whole thing.",
+    "So if the IC tells us to back off, we back off, right then. We don't argue on the radio."
+   ],
+   [
+    "We started it, so we're the initiating unit. Our job is to catch them without putting ourselves or anybody else in danger we don't need to.",
+    "So I'm going to keep calling out where they're going. Every street, every turn, so the other units can keep up with us.",
+    "If we were in an unmarked or on a bike, we'd let a marked car take the lead when it's reasonable and pull in at the back.",
+    "And a covert car with no lights or siren wouldn't be chasing with us at all, unless it was exigent. Even then they'd only follow and get a marked four wheeled unit to take over.",
+    "The car behind us is secondary. They're backing us up and putting out anything we might miss.",
+    "And watch, if this Vigero goes into oncoming traffic, secondary doesn't follow. They stay in their lane, every time.",
+    "There's the helicopter. Once air has eyes on the car, they'll take over the broadcasts and I can just focus on driving.",
+    "They'll also be telling the IC what the suspect's doing, where we might cut them off, or if it's time to stop. If air's available, it's always on these."
+   ],
+   [
+    "Now, I'd love to end this with a PIT or spikes, but those are VITs. We need a supervisor to approve them, unless it's exigent and there's no time.",
+    "And we'd only use one if letting this car keep going is going to get somebody badly hurt or killed, or if that's riskier than the VIT.",
+    "So we think it through first. Public safety and our safety come first."
+   ],
+   [
+    "Sounds like a unit up ahead is getting spike strips ready. Those flatten the tires so the car slows down or stops.",
+    "Unless it's exigent, they won't put them on rough ground, a curve, or a road with a steep drop beside it, where the suspect could get seriously hurt.",
+    "They also won't put them down if they can't keep the traffic going both ways safe.",
+    "If this was a motorcycle or something with two or three wheels, no spikes, unless it was exigent.",
+    "They'll call the location out on the TAC so we don't run over them ourselves, and they might call it again when the Vigero's about to hit them.",
+    "/b And OOC, they have to RP pulling the strips out of their trunk first, and only use TeamSpeak for the location if they can't type it."
+   ],
+   [
+    "If the IC approves a PIT, I'd make contact with the back quarter of the Vigero so it spins out and stops. Done right, our car's barely touched.",
+    "But I'd wait for the right spot. No one walking around, no occupied cars near us, and a road that's in good shape.",
+    "Now if this were a bus, a motor home, a semi or a dually, I wouldn't PIT it unless it was exigent. They're way heavier than us.",
+    "Same if it was something tall that could roll, something carrying hazardous material, or a motorcycle, scooter or three wheeler.",
+    "And since we know these guys fired shots tonight, they're armed, so no PIT on them at all.",
+    "Roadblocks, boxing them in, ramming, or driving right beside them are strongly discouraged. Way too dangerous.",
+    "That's only a last resort to save a life, with the IC's explicit authorization. And since they're armed, boxing in is completely off the table."
+   ],
+   [
+    "And the whole time we're doing this, we're asking ourselves if it's still worth it.",
+    "Are we putting people on the street, ourselves, or even the guys in that car at unreasonable risk? Are we going way faster than normal traffic?",
+    "Could we catch them later? Is the weather making it dangerous? How serious is what they did compared to the risk? Is air still up?",
+    "If we lose them and don't know where they went, we end it.",
+    "If this had just been a traffic violation, running from us, or reckless driving, and it went on and on, we'd end it too.",
+    "And ending it doesn't mean we failed. Nobody's going to get us in trouble for calling it off. We'd be in trouble if somebody died over a traffic stop.",
+    "If it's not exigent, the IC can switch us to tracking mode. Air keeps following the car, and we hang back out of sight but stay close.",
+    "Then we just give air whatever information it needs.",
+    "And if we lose the car completely, I put out a crime broadcast right away if I can. Once we don't know where it is, the search is over."
+   ],
+   [
+    "Alright, now you drive and I'll ask. A car takes off on us. What do you say in the first broadcast?",
+    "Two supervisors get on the TAC. Who's the IC?",
+    "You're the secondary unit and the suspect goes into oncoming traffic. What do you do?",
+    "We're behind a semi and there's a clean PIT. Do we take it?",
+    "Give me three reasons we'd end the chase."
+   ]
+  ],
+  [
+   [
+    "For pursuits, I'm going to show you the wrong way next to the right way on each piece. When the stakes are this high, seeing the difference helps.",
+    "We'll go through announcing it, command, everybody's role, spikes and the PIT, and ending it."
+   ],
+   [
+    "Wrong is chasing for a minute before saying anything. Right is getting on the main frequency the moment the car flees.",
+    "Wrong is a broadcast with half the info. Right has your callsign, location, the car and suspect description, direction, and the reason you're pursuing.",
+    "Right also asks for air and a supervisor, and names the TAC channel. Wrong is leaving everybody guessing where to listen.",
+    "Right sounds like, \"6L20, in pursuit southbound on Bay City Ave from Del Perro Blvd. Red Obey Tailgater, one occupant, wanted for hitting a pedestrian and fleeing.\"",
+    "\"Requesting air and a supervisor, going to TAC 1.\" Right is moving all the chase talk to TAC 1. Wrong is clogging up main.",
+    "Right, if you have info on the car but aren't in the chase, is using the local TAC.",
+    "And right is saying which chase it's about, like, \"6L11, the Tailgater on TAC 1 belongs to a driver with a suspended license and two prior DUIs.\""
+   ],
+   [
+    "Right is a supervisor joining, switching to the TAC, and announcing over base that they're Incident Commander.",
+    "Wrong is two supervisors fighting over it. Right is the highest rank taking it, and if they're the same rank, whoever has more seniority in it.",
+    "Right is the IC controlling everything. Which units stay, who leads, air, VITs, and whether it ends.",
+    "Wrong is arguing with the IC on the radio. Right is following their orders the second they give them."
+   ],
+   [
+    "Wrong is the initiating unit chasing at any cost. Right is apprehending the suspect without putting themselves or anyone else in unreasonable danger.",
+    "Wrong is going silent. Right is constant, clear updates on where the car is going.",
+    "Wrong is an unmarked car or motorcycle hogging the lead. Right is giving it to a marked unit when reasonable and moving to the back.",
+    "Wrong is a covert car with no lights or siren joining the chase. Right is staying out unless it's exigent, and then only following while a marked four wheeled unit is called to take over.",
+    "Right is the secondary unit backing up the lead and passing along useful info.",
+    "Wrong, and deadly, is secondary following the suspect into the wrong lane. Right is never doing that, at any point.",
+    "Right is air taking over the broadcasts once they have visual. Wrong is the lead officer still talking over them.",
+    "Right is air also advising the IC on what the suspect's doing, chances to intercept, or ending it. And air's used on every chase when it's available."
+   ],
+   [
+    "Wrong is pulling off a PIT or throwing spikes on your own. Right is getting a supervisor's approval first, unless it's exigent and there's no time.",
+    "Right is only using a VIT when the car continuing would put people at risk of serious injury or death, or that risk outweighs the VIT's.",
+    "Wrong is doing it because you're frustrated. Right is a careful decision with public and officer safety first."
+   ],
+   [
+    "Spike strips, or tire deflation devices, deflate the tires to slow or stop the car.",
+    "Wrong is throwing them anywhere. Right, unless it's exigent, is avoiding rough terrain, curves, and roads with steep embankments, where the suspect could be badly hurt.",
+    "Right is also not using them where other traffic, oncoming or passing, could be put in danger.",
+    "Wrong is spiking a motorcycle. Right is no spikes on two or three wheelers, unless it's exigent.",
+    "Right is announcing where they are on the TAC so our own units avoid them, and calling it out when the suspect's about to hit them.",
+    "/b OOC, right is roleplaying the strips out of the trunk first. Wrong is announcing them on TeamSpeak when you could have typed it."
+   ],
+   [
+    "A PIT is contact with the rear quarter panel of the suspect car, spinning it to a stop. Done right, your car takes little damage.",
+    "Wrong is picking a bad spot. Right is somewhere with no pedestrians, no occupied cars around, and a road in good condition.",
+    "Wrong, unless it's exigent, is trying to PIT a bus, motor home, semi or dually. They're much heavier than you.",
+    "Also wrong is PITting a high center of gravity vehicle, one carrying hazardous material, or a motorcycle, scooter or three wheeler.",
+    "And wrong is PITting a suspect known to be armed.",
+    "Wrong is setting up roadblocks, boxing in, ramming or driving alongside. Those are strongly discouraged as extremely dangerous.",
+    "Right is only considering them as a last resort to save a life, with the IC's explicit authorization, and never boxing in an armed suspect."
+   ],
+   [
+    "Wrong is tunnel vision. Right is asking yourself the whole time whether the pursuit is still worth it.",
+    "Right is weighing the risk to the public, officers and occupants, and whether speeds are way past normal traffic.",
+    "Right is also weighing whether they can be caught later, the weather, how serious the crime is compared to the risk, and whether air's available.",
+    "Right is ending it when the suspect's lost or nobody knows where they are.",
+    "Right is also ending a long chase when all they did was an infraction, evading, or reckless driving.",
+    "Wrong is thinking you failed by calling it off. Right is knowing nobody gets disciplined for that, but they do when someone dies over a traffic violation.",
+    "Right, if it's not exigent, is the IC switching to tracking mode. Air follows the car, and ground units stay close but out of sight.",
+    "Right is ground units feeding air whatever information it needs.",
+    "And right, if the car's lost, is the initiating officer putting out a crime broadcast right away if possible, with the search ending once the location's unknown."
+   ],
+   [
+    "Show me the right way. Someone flees. What's in your first broadcast?",
+    "Two supervisors join. Who's IC?",
+    "You're secondary and the suspect enters oncoming traffic. What's right?",
+    "A clean PIT on a semi. Right or wrong to take it?",
+    "Three right reasons to end a pursuit?"
+   ]
+  ],
+  [
+   [
+    "When I was a P1, my first pursuit happened on my third shift, and I wasn't ready. So you're getting the talk I wish I'd gotten before mine.",
+    "We'll go through how to start one, who runs it, your role, spikes and the PIT, and how to know when it's time to stop."
+   ],
+   [
+    "On mine, I froze for a few seconds before I said anything. Don't. The moment they take off, you're on the main frequency.",
+    "My FTO made me memorize what goes in that first call. Callsign, location, the car and suspect description, the direction, and why you're chasing them.",
+    "And you finish it by asking for air and a supervisor, and telling everybody which TAC you're going to.",
+    "Mine sounded something like, \"5L14, in pursuit northbound on Prosperity St from Morningwood. Silver Benefactor Dubsta, four occupants, wanted for a robbery at the Del Perro mall.\"",
+    "\"Requesting air and a supervisor, going to TAC 2.\" After that, everything about the chase happened on TAC 2.",
+    "Halfway through mine, another unit came on the local TAC with info on that Dubsta. That's how it's supposed to work.",
+    "They made sure to say which chase they meant, something like, \"5L22, the Dubsta on TAC 2 was used in a carjacking in Morningwood two days ago.\""
+   ],
+   [
+    "Then a sergeant came on the TAC and declared herself Incident Commander over base. That's what a supervisor does when they join.",
+    "If two supervisors join, the higher rank takes it. If they're the same rank, whoever has more seniority in that rank.",
+    "The IC runs everything. Pulling units, swapping the lead, getting air on it, approving a VIT, or ending it.",
+    "And when my sergeant told me to back off at one point, I did, right then. You don't argue with the IC on the radio."
+   ],
+   [
+    "Since I started it, I was the initiating unit. That meant getting them stopped, but not by taking crazy risks with my own life or somebody else's.",
+    "My FTO kept reminding me to keep talking. Constant updates on where they're going, so everyone else can follow.",
+    "If you start one in an unmarked car or on a motorcycle, you let a marked car take the lead when it's reasonable and drop to the back.",
+    "There was a plainclothes car nearby that night, but with no lights or siren they stayed out of it. They only jump in when it's exigent, and even then all they do is tail it until a marked four wheeled unit takes over.",
+    "The secondary unit on mine stayed right behind me, backing me up and putting out info I missed.",
+    "And when the Dubsta went into oncoming traffic, secondary didn't follow. That's the rule. Secondary never goes into the wrong lane.",
+    "When air got overhead and had eyes on the car, they took over the broadcasts. Honestly it was a relief, I could just drive.",
+    "Air was also telling the IC what the suspects were doing and where we might cut them off. If air's available, it's on every pursuit."
+   ],
+   [
+    "I really wanted to PIT that Dubsta, but VITs, meaning the PIT and spike strips, need a supervisor's approval unless it's exigent.",
+    "And you only use one if the car continuing would put people at risk of serious injury or death, or that risk outweighs the risk of the VIT.",
+    "My sergeant took her time on it. It's a careful decision, with public and officer safety first."
+   ],
+   [
+    "Spike strips, or tire deflation devices, slow or stop a car by flattening its tires.",
+    "Unless it's exigent, they don't go on rough terrain, curves, or roads with steep drops on the side, where the suspect could get badly hurt.",
+    "They also don't go down anywhere you can't make sure traffic in both directions will be safe.",
+    "No spikes on motorcycles or anything with two or three wheels, unless it's exigent.",
+    "Whoever lays them puts the location out on the TAC so none of us run them over, and can call it again as the car gets close.",
+    "/b OOC, you have to RP getting them out of the trunk before you use them, and only use TeamSpeak for the location if you can't type it."
+   ],
+   [
+    "The way a PIT works, you bump the back corner of their car just past the rear wheel and it whips around to a stop. My FTO said a good one leaves your push bar looking brand new.",
+    "The location matters most. No pedestrians, no occupied cars nearby, and the road in good shape.",
+    "And here's why mine never got approved. A Dubsta's big and heavy, and you don't PIT something much heavier than you unless it's exigent. Same with a bus, motor home, semi or dually.",
+    "You also don't PIT anything with a high center of gravity, anything carrying hazardous material, or a motorcycle, scooter or three wheeler.",
+    "And you don't PIT a suspect known to be armed.",
+    "Roadblocks, boxing in, ramming or driving alongside are strongly discouraged. Way too dangerous.",
+    "They're only a last resort to save a life, with the IC's explicit authorization, and boxing in is prohibited if the suspect's armed."
+   ],
+   [
+    "My sergeant ended up calling off my first pursuit, and at the time I was mad. Now I get it. You're always asking whether it's still worth it.",
+    "Is there unreasonable risk to the public, officers, or the people in the car? Are speeds way past normal traffic?",
+    "She was also thinking about whether we already knew enough to find them later, whether the roads were wet, whether a mall robbery justified the danger, and whether the helicopter was still overhead.",
+    "And if the car slips away and nobody can say where it went, that settles it. The chase is over.",
+    "So is a long chase when all they did was an infraction, evading, or reckless driving.",
+    "And ending it isn't failing. Nobody got in trouble for calling mine off. People get in trouble when somebody dies over a traffic violation.",
+    "What she actually did was switch to tracking mode, since it wasn't exigent. Air kept following the car, and we hung back out of sight but stayed close.",
+    "We just gave air whatever info they needed. We picked those guys up twenty minutes later when they thought they'd gotten away.",
+    "And if the car's lost completely, the initiating officer puts out a crime broadcast right away if possible. Once the location's unknown, the search ends."
+   ],
+   [
+    "Okay, the questions my FTO asked me afterward. A car takes off on you. What's in your first broadcast?",
+    "Two supervisors join. Who becomes IC?",
+    "Say you're the second car and they swing into the opposite lanes. What do you do?",
+    "You're behind a semi with a clean PIT. Can you take it?",
+    "Three reasons you'd end a pursuit?"
+   ]
+  ],
+  [
+   [
+    "The cleanest way I know to teach pursuits is by looking at what every person involved needs from you. Get them what they need and the chase runs itself.",
+    "We'll go through the other units, the supervisor, your partners in the chase, the VITs, and finally the public, which is what ending a pursuit is all about."
+   ],
+   [
+    "Every unit on duty needs to know right away, so the moment a car flees, you announce it on the main frequency.",
+    "What they need from that broadcast is your callsign, where you are, a description of the car and suspects, the direction, and why you're pursuing.",
+    "They also need you to request air and a supervisor, and to name the TAC channel so they know where to go.",
+    "So you give them, \"8A33, in pursuit eastbound on Capital Blvd from Mirror Park Blvd. Black Imponte Phoenix, two occupants, wanted for an armed robbery at the Fleeca.\"",
+    "\"Requesting air and a supervisor, going to TAC 3.\" Everyone involved now needs to be on TAC 3, and main needs to be left clear.",
+    "Units not in the chase who know something about the car need to get it to you, so they use the local TAC.",
+    "And you need to know which chase they're talking about, so they say it, like, \"8A15, the Phoenix on TAC 3 has two registered owners, both with weapons warrants.\""
+   ],
+   [
+    "The pursuit needs one person in charge. When a supervisor joins, they go to the TAC and announce they're Incident Commander over base.",
+    "If there's more than one supervisor, it needs to be clear who's in charge, so the highest rank takes it, and seniority in rank breaks a tie.",
+    "The IC needs control. They can pull units, change who's leading, assign air, end the chase, or decide on a VIT.",
+    "And the IC needs you to listen. When they say back off or terminate, you do it right away, without arguing on the radio."
+   ],
+   [
+    "If you started it, you're the initiating unit, and the public needs you to catch the suspect without putting yourself or them in unreasonable danger.",
+    "Everyone else needs your updates. Frequent and clear, so they know where the car is.",
+    "If you're in an unmarked car or on a motorcycle, the chase needs a marked unit in front. Hand it over when reasonable and move to the back.",
+    "Covert units with no lights or siren aren't what a chase needs, so they stay out unless it's exigent, and then they only follow and call for a marked four wheeled unit.",
+    "The lead car needs secondary backing them up and putting out important info.",
+    "And everyone on the road needs secondary to never go into the wrong lane. Not at any point.",
+    "The lead officer needs air to take over the broadcasts once they have visual, so they can focus on driving.",
+    "And the IC needs air's advice on what the suspect's doing, where to intercept, or when to stop. Any time air's available, the chase gets it."
+   ],
+   [
+    "A VIT, meaning the PIT or spikes, needs a supervisor's approval, unless it's exigent and there's no time.",
+    "The situation needs to justify it. The car continuing has to threaten serious injury or death, or that threat has to outweigh the risk of the VIT.",
+    "And it needs a careful decision, with public and officer safety first."
+   ],
+   [
+    "Spike strips, or tire deflation devices, slow or stop a car by deflating its tires.",
+    "The suspect needs a safe place to get spiked, so unless it's exigent, no rough terrain, curves, or roads with steep drops where they could be badly hurt.",
+    "Other drivers need to be safe too, so no spikes where you can't make sure traffic in both directions is protected.",
+    "Riders on two or three wheels need extra care, so no spikes on them unless it's exigent.",
+    "And your own units need to know where they are. Announce the location on the TAC, and you can call it again as the suspect approaches.",
+    "/b OOC, the scene needs you to RP getting them from the trunk first. Only use TeamSpeak for the location if you can't type it."
+   ],
+   [
+    "A PIT is making contact with the rear quarter panel of the suspect's car so it spins and stops. Done right, your car barely takes damage.",
+    "The people around need a safe location. No pedestrians, no occupied cars nearby, and a road in good condition.",
+    "Unless it's exigent, you don't PIT a vehicle much heavier than yours. A bus, motor home, semi or dually needs a different solution.",
+    "Same with high center of gravity vehicles, anything carrying hazardous material, and motorcycles, scooters or three wheelers.",
+    "And you don't PIT a suspect known to be armed.",
+    "Roadblocks, boxing in, ramming and driving alongside are strongly discouraged because nobody involved needs that kind of danger.",
+    "They're only a last resort to save a life, with the IC's explicit authorization, and boxing in is never allowed with an armed suspect."
+   ],
+   [
+    "In the end, the public needs us to know when to stop. So the whole time, you're asking whether the pursuit is still worth it.",
+    "Is there unreasonable risk to the public, officers or the occupants? Are speeds far beyond normal traffic?",
+    "Can the suspect be caught later? Is the weather making it dangerous? How serious is the crime compared to the risk? Is air available?",
+    "If the suspect's lost or their location is unknown, it ends.",
+    "If it's a long chase over just an infraction, evading, or reckless driving, it ends.",
+    "And nobody needs to feel like they failed. You won't be disciplined for ending a pursuit, but you can be when someone dies over a traffic violation.",
+    "If it's not exigent, the IC can use tracking mode. Air follows the car, ground units stay close but out of the suspect's sight.",
+    "Air needs the ground units to feed it whatever info it asks for.",
+    "And if the car's lost, the initiating officer puts out a crime broadcast right away if possible. Once the location's unknown, the search ends."
+   ],
+   [
+    "Let's check what everybody needs. Someone flees. What do the other units need in your first broadcast?",
+    "Two supervisors join. Who does the pursuit need as IC?",
+    "You're secondary and the suspect enters oncoming traffic. What does everyone on the road need from you?",
+    "There's a clean PIT on a semi. Do you take it?",
+    "Three reasons the public would need you to end a pursuit?"
+   ]
+  ],
+  [
+   [
+    "I keep a short list of pursuit tips in my head, and every one of them came from a chase where something went wrong. Here they are.",
+    "They run in order, from the moment a car takes off to the moment we let it go."
+   ],
+   [
+    "Tip one, your mouth moves before your foot does. A car runs, and you're keying up on the main channel before you've even caught up to it.",
+    "Tip two, give people the whole picture in one go. Who you are by callsign, the cross street, make, color and occupants, direction, and what the chase is over.",
+    "Tip three, end that same transmission by calling for the helicopter and a supervisor, and telling everybody the TAC number.",
+    "Here's one done properly, \"2A40, in pursuit northbound on Joshua Rd from Route 68. White Karin Rebel, two occupants, stole a trailer off a Grapeseed farm.\"",
+    "\"Need air and a supervisor, TAC 1.\" Then, tip four, main goes quiet. All of it moves to TAC 1.",
+    "Tip five is for officers listening in. If you've got something on that Rebel but you're not in the chase, the local TAC is where it goes.",
+    "Put the chase's TAC in your sentence so nobody's confused, like, \"2A11, the Rebel on TAC 1 also hit a Sandy Shores gas station yesterday.\""
+   ],
+   [
+    "Tip six, know who's steering. The first supervisor to join drives toward it, jumps on the TAC, and tells base they've got command.",
+    "If a second one shows up, rank settles it. Equal rank, and it's whoever has worn those stripes longer.",
+    "That person holds every lever. Taking cars off it, picking the lead, calling in the helicopter, okaying a VIT, or killing the chase.",
+    "Tip seven, when they pull a lever you comply that instant. Debating the IC on an open channel helps nobody."
+   ],
+   [
+    "Tip eight is for whoever started it. Your aim is an arrest, but you're not trading anyone's safety for it, yours included.",
+    "Talk constantly. Streets and turns, clearly and often, because the cars behind you are steering off your voice.",
+    "In an unmarked car or on a motor? Wave a marked unit past you as soon as it's reasonable and settle in at the back.",
+    "Plainclothes with no lights or siren? You're not in this one, unless it's exigent. Then you just trail it and get a marked four wheeled car to take over.",
+    "If you're the second car, you're the lead's backup and their extra set of ears on the radio.",
+    "Tip nine, and it's the one that saves lives. The second car never crosses into lanes going the other way. Never.",
+    "When the helicopter spots the car, hand the play by play over to them and put both hands on the wheel.",
+    "The helicopter's also whispering to the IC about the driver, places to head him off, and when to quit. Whenever one's available, it's flying."
+   ],
+   [
+    "Tip ten, no cowboy moves. Spikes and the PIT, our VITs, wait on a supervisor's yes unless there's genuinely no time to ask.",
+    "Even with a yes, you need a reason. The car staying in motion has to be likely to seriously hurt or kill someone, or be a bigger danger than the VIT.",
+    "Slow down and think before asking. Everyone's safety outranks ending the chase."
+   ],
+   [
+    "Spikes puncture the tires so the air runs out and the car can't keep going.",
+    "Tip eleven, location. Barring something exigent, dirt, sharp bends, and roads with a drop off beside them are no go zones. A blowout there could kill him.",
+    "Same for any spot where you can't guarantee everyone else on the road stays out of harm's way.",
+    "Bikes, scooters, trikes, anything on two or three wheels, no spikes unless it's exigent.",
+    "Once they're down, say exactly where on the TAC so a buddy doesn't drive over them, and call it again as the suspect closes in.",
+    "/b OOC tip, act out pulling them out of the trunk before you deploy. TeamSpeak only gets the location if typing truly isn't an option."
+   ],
+   [
+    "For a PIT, you push the back corner of his car, right behind the wheel, and it swings around and dies. Your cruiser should hardly notice.",
+    "Tip twelve, where you do it decides whether it's safe. Empty sidewalks, nobody in the cars around you, and solid pavement.",
+    "Barring exigency, leave anything that outweighs you alone. City buses, RVs, eighteen wheelers, big duallies.",
+    "Leave tall rollover prone vehicles alone, leave anything with hazardous cargo alone, and leave two and three wheelers alone.",
+    "And if you know he's got a gun, he doesn't get a PIT.",
+    "Blocking the road, sandwiching him in, ramming, or pacing his door are strongly discouraged. Those are how officers end up in casts.",
+    "Only to save a life, only when nothing else is left, and only with the IC's clear authorization. An armed suspect never gets boxed in."
+   ],
+   [
+    "Tip thirteen matters more than all the others. Keep asking yourself if this chase is still worth it.",
+    "Could a pedestrian, a cop, or the person you're chasing get killed? Are you doing triple the speed of the cars you're passing?",
+    "Do we know enough to find him tomorrow? Is it raining or foggy? Does what he did justify this? Is the helicopter up?",
+    "If the car's vanished and nobody knows where, that's your stop sign.",
+    "If you've been at it forever over a traffic ticket, running from us, or bad driving, that's your stop sign too.",
+    "Final tip, calling it off is not losing. No officer has been written up for terminating. Plenty have been for a death over a traffic stop.",
+    "When it's not exigent, the IC may go to tracking mode. Helicopter on the car, patrol cars backed off out of sight but close.",
+    "Your only job then is giving the helicopter what it asks for.",
+    "And if he's gone for good, whoever started it fires off a crime broadcast as fast as they can. No known location means the search is over."
+   ],
+   [
+    "Okay, quiz on the tips. Car runs on you. Tell me every piece of that first transmission.",
+    "Two supervisors join. Who's steering?",
+    "You're the second car and he crosses into oncoming lanes. What's your move?",
+    "You're behind an eighteen wheeler and the PIT looks easy. Yes or no?",
+    "Give me three stop signs for a chase."
+   ]
+  ],
+  [
+   [
+    "I'm going to teach pursuits by telling you what happens when people break each rule. Every one of these rules exists because somebody got hurt.",
+    "We'll cover starting a chase, who commands it, everyone's job, spikes and the PIT, and calling it off."
+   ],
+   [
+    "Wait thirty seconds to put out a pursuit and the nearest backup is now a mile behind. So the moment someone flees, you get on main.",
+    "Leave something out of that first call and units waste time asking. Give your callsign, location, the car and the people in it, direction, and the reason.",
+    "Forget to ask for air and a supervisor, or to name the TAC, and the chase ends up scattered across channels with nobody in charge.",
+    "So you'd put out, \"9L02, in pursuit southbound on Paleto Blvd from Duluoz Ave. Green Albany Washington, two occupants, wanted for a bank robbery in Paleto Bay.\"",
+    "\"Requesting air and a supervisor, going to TAC 2.\" Keep chatting on main after that and you're stepping on someone's emergency. So it's TAC 2 from there.",
+    "Somebody who knows about the car but isn't chasing it puts that on the local TAC.",
+    "Without naming the chase, nobody knows what they mean. So it's, \"9L17, the Washington on TAC 2 was bought with stolen cash last month.\""
+   ],
+   [
+    "Without someone in charge, a pursuit turns into every officer for themselves. So a supervisor who joins goes to the TAC and declares Incident Command over base.",
+    "Two supervisors both trying to run it is a mess. So the higher rank takes it, and with equal ranks, the one with more seniority in rank.",
+    "The IC can pull units out, change the primary or secondary, assign air, end the chase, or approve a VIT.",
+    "Argue with the IC on the air and you've just tied up the channel when someone else needed it. So when they say back off, you back off."
+   ],
+   [
+    "Chase someone like the arrest is worth any risk and that's how innocent people die. The initiating unit catches the suspect without unreasonably endangering anyone.",
+    "Go quiet and everyone behind you is lost. So you give frequent, clear updates on where the car's going.",
+    "Lead a pursuit in an unmarked car and drivers ahead won't see you coming. So unmarked units and motorcycles hand the lead to a marked car when reasonable and move to the back.",
+    "A covert car with no lights or siren in a chase is invisible to traffic. So they stay out unless it's exigent, and then only follow while calling for a marked four wheeled unit.",
+    "Secondary units back up the lead and put out important information.",
+    "Follow a suspect into oncoming traffic and you're one blind corner from a head on crash. That's why secondary never enters the wrong lane, ever.",
+    "A lead officer driving and talking at the same time is a crash waiting to happen. So once air has eyes on the car, air takes over broadcasts.",
+    "Air also advises the IC on what the suspect's doing, where to intercept, or when to stop. And since it's the safest eyes we have, air's used on every chase when available."
+   ],
+   [
+    "A PIT or spikes done without thinking can kill someone. That's why VITs need supervisor approval unless it's exigent.",
+    "They're only used when the car continuing would put people in danger of serious injury or death, or that risk outweighs the risk of the VIT.",
+    "Rush the decision and you can turn a chase into a fatal crash. So it's careful, with public and officer safety first."
+   ],
+   [
+    "Spike strips, or tire deflation devices, deflate the tires to slow or stop the car.",
+    "Spike a car on a curve or next to a steep drop and it can go off the road and kill the driver. So unless it's exigent, no spikes on rough terrain, curves, or steep embankments.",
+    "Spike a car where traffic isn't controlled and someone else can get hit. So no spikes where you can't make sure traffic in both directions is safe.",
+    "Spike a motorcycle and the rider goes down hard. So no two or three wheelers unless it's exigent.",
+    "Don't announce where they are and one of our own units hits them. So the deploying officer puts the location on the TAC, and can call it as the car gets close.",
+    "/b OOC, skip the RP of getting them out of the trunk and you're powergaming. So RP it, and only use TeamSpeak for the location if you can't type."
+   ],
+   [
+    "A PIT is contact with the rear quarter panel of the suspect's car, spinning it to a stop. Done right, your car takes little damage.",
+    "Do it near pedestrians or other occupied cars and the spinning car hits them. So the area needs to be clear and the road in good condition.",
+    "Try to PIT a bus, motor home, semi or dually and your cruiser loses. So unless it's exigent, nothing much heavier than you.",
+    "PIT something top heavy and it rolls, something hauling hazardous material and it spills, a motorcycle or scooter and the rider's thrown. So none of those either.",
+    "And PIT an armed suspect and you've parked yourself right next to someone who can shoot you. So no PIT on a suspect known to be armed.",
+    "Roadblocks, boxing in, ramming and driving alongside have hurt a lot of officers. That's why they're strongly discouraged.",
+    "They're only a last resort to save a life, with the IC's explicit authorization, and boxing in an armed suspect is never allowed."
+   ],
+   [
+    "Keep going without asking if it's worth it and that's how bystanders get killed. So you're always evaluating.",
+    "Is there unreasonable risk to the public, officers, or the occupants? Are speeds far past normal traffic?",
+    "Can they be caught later? Is the weather dangerous? How serious is the crime compared to the risk? Is air available?",
+    "If the car's lost or nobody knows where it went, keep looking and you're just driving fast for no reason. End it.",
+    "Chase someone for ten minutes over an infraction, evading, or reckless driving, and the risk doesn't match the crime. End it.",
+    "Nobody's ever been disciplined for ending a pursuit. People have been disciplined when someone died over a traffic violation.",
+    "If it's not exigent, the IC can use tracking mode. Air follows the car while ground units stay close but out of sight, which often gets the suspect to slow down.",
+    "Ground units then give air whatever info it needs.",
+    "And if the car's lost, the initiating officer puts out a crime broadcast right away if possible. Once the location's unknown, the search ends."
+   ],
+   [
+    "Okay, let's see if the reasons stuck. Someone flees. What has to be in your first broadcast?",
+    "Two supervisors join. Who's IC?",
+    "You're secondary and the suspect goes into oncoming traffic. What do you do, and why?",
+    "Clean PIT on a semi. Can you take it?",
+    "Three reasons to end a pursuit?"
+   ]
+  ],
+  [
+   [
+    "Every new officer asks me the same questions about pursuits, so let's just go through them like a question and answer session.",
+    "I'll cover announcing one, command, roles, the PIT and spikes, and the end of a chase."
+   ],
+   [
+    "First question I always get, how fast do I have to call it out? Instantly. The car's still accelerating away when your voice is already on the main channel.",
+    "Next one, what do they need from me? Your callsign, the street you're on, the vehicle and who's inside, the way it's heading, and the crime behind it.",
+    "People then ask if that's everything. It's not. Call for a helicopter and a supervisor, and say what TAC to move to.",
+    "They ask for an example, so here, \"1A21, in pursuit eastbound on Elgin Ave from Hawick. Dark green Ubermacht Sentinel, two occupants, stabbed a man outside a bar.\"",
+    "\"Air and a supervisor requested, switching to TAC 3.\" Where does everybody listen after that? TAC 3, and main stays open for everything else.",
+    "Then someone always asks, I'm not chasing, but I recognize the car, what do I do? Speak up on the local TAC.",
+    "And how do I make sure they know which chase? Say the TAC number with it, \"1A07, the Sentinel on TAC 3 is connected to last weekend's gang shooting.\""
+   ],
+   [
+    "Who's running this thing? The supervisor who joins. They drive that way, get on the TAC, and announce Incident Command over base.",
+    "What if a couple of supervisors join at once? Rank decides it. And if they're the same rank, the one with more seniority in it.",
+    "What can that IC actually do? Remove cars from the chase, change the lead or second car, call in air, end it, and green light a VIT.",
+    "What if I think the IC's wrong? Then you still do what they said, instantly. The radio is not where you argue about it."
+   ],
+   [
+    "What's my goal if I started it? To make the arrest, but without needlessly putting yourself, your partners, or the public in danger.",
+    "What else should I be doing? Narrating. Street, turn, speed, often and clearly enough for everyone to follow.",
+    "What if I'm in a slick top or on a motor? Then a marked car takes the front as soon as it's reasonable, and you move to the very end.",
+    "Can plainclothes join? Not without lights and a siren, unless it's exigent. In that case they only follow and get a marked four wheeled unit to take over.",
+    "What's the second car for? Backing up the lead and relaying anything worth hearing.",
+    "Can the second car follow him into oncoming traffic? No. That's an absolute. It never happens.",
+    "What changes when the helicopter arrives? Once it has the car in sight, it takes over calling the chase, so the lead just drives.",
+    "Does the helicopter do anything else? It keeps the IC posted on the suspect, interception chances, and whether to quit. If it's available, it's in every chase."
+   ],
+   [
+    "Can I PIT or spike whenever I want? No. Those VITs need a supervisor to say yes, unless there's truly no time.",
+    "So when are they justified? When keeping that car on the road risks serious injury or death, or that risk outweighs what the VIT itself could do.",
+    "Is it a gut call? It shouldn't be. Weigh it, and put the public's safety and ours ahead of ending the chase."
+   ],
+   [
+    "What are spike strips doing, exactly? Puncturing the tires so they go flat and the car slows or stops.",
+    "Where are they a bad idea? Unless it's exigent, on dirt or gravel, on curves, or anywhere with a steep drop off, since the suspect could be seriously hurt.",
+    "Anywhere else? Any spot where you can't keep the rest of the traffic, coming or going, safe.",
+    "And motorcycles? No spikes on anything with two or three wheels, unless it's exigent.",
+    "How do our cars avoid them? You call out exactly where they are on the TAC, and you can call it again as he gets close.",
+    "/b Anything OOC to know? You roleplay pulling them out of the trunk first, and TeamSpeak is only for the location if you can't type."
+   ],
+   [
+    "What does a PIT look like? You nudge the corner of his car behind the rear wheel, and it rotates to a stop. Done well, your car's practically untouched.",
+    "Where should I do it? A stretch with no foot traffic, no occupied cars beside you, and pavement in good shape.",
+    "Can I PIT a bus? No, not unless it's exigent. Same for RVs, tractor trailers, and dually pickups. They outweigh you by a mile.",
+    "What else is off the list? Tall vehicles that could flip, trucks carrying hazardous cargo, and motorcycles, scooters and three wheelers.",
+    "What if he's armed? Then he doesn't get a PIT.",
+    "What about blocking the road or ramming him? Roadblocks, boxing in, ramming and pacing beside him are strongly discouraged.",
+    "Are they ever okay? Only to save a life, as the very last option, with the IC's explicit approval. And never box in someone who's armed."
+   ],
+   [
+    "When should a chase end? You're asking that the whole time. Is it still worth it?",
+    "What goes into that? Whether a bystander, an officer, or the suspect could die, and whether we're going way faster than everyone else.",
+    "What else? Whether we can grab him later, whether the weather's bad, whether the crime justifies the danger, and whether there's a helicopter up.",
+    "What if we lose him? No car and no idea where it went means the chase ends.",
+    "What if he only ran a red light? A drawn out chase over an infraction, fleeing, or reckless driving should end.",
+    "Won't I get in trouble for ending it? No. Nobody does. The trouble comes when someone dies over a traffic violation.",
+    "What's tracking mode? When it isn't exigent, the IC can leave the car to the helicopter while patrol units hang back, out of sight but close.",
+    "What do I do in tracking mode? Feed the helicopter whatever it needs.",
+    "And if he's just gone? The officer who started it puts out a crime broadcast as soon as possible, and once the location's unknown, the search stops."
+   ],
+   [
+    "Now it's my turn to ask. A car runs from you. What goes in that first call?",
+    "Two supervisors join. Who's in charge?",
+    "You're the second car and he goes against traffic. Do you follow?",
+    "There's an easy PIT on a tractor trailer. Do you take it?",
+    "Three reasons a chase should end?"
+   ]
+  ]
+ ]
+}
