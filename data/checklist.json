@@ -282,7 +282,8 @@
                 "And you don't collect something just because it's there. If the scene's serious enough that detectives or forensics are coming out, you preserve it and leave it for them.",
                 "Shell casings come up a lot, so here's how we handle them. Don't pick one up until it's been marked and photographed right where it landed.",
                 "Pick it up with your gloved hand by the edges. Never stick a pen or anything else in it, and every single casing goes in its own bag.",
-                "Then you label each bag with the item number, what it is, where it was found, the date and time, and your name and serial number."
+                "Then you label each bag. The label goes date and time first, then the location, then the incident, with a straight line separating each part.",
+                "So for example, \"11/NOV/2026 01:00 | Carson Avenue | Homicide x2.\" That's the day, the month shortened, the year, then the time in 24 hour."
               ]
             },
             {
@@ -299,7 +300,7 @@
               "lines": [
                 "Alright, a couple questions. You've got a burglary report from last night and a shots fired call drops at the same time. Which one goes first and why?",
                 "What are the three things you've got to get done on a preliminary investigation?",
-                "Walk me through how you'd collect and package a shell casing.",
+                "Walk me through how you'd collect a shell casing, and tell me exactly how you'd label it.",
                 "And when you're putting up crime scene tape, how big are you making it?"
               ]
             }
@@ -308,7 +309,8 @@
             "Life safety and in progress calls take priority over cold reports.",
             "Prelim: locate, identify and preserve evidence; interview victims and witnesses; identify and detain potential suspects.",
             "Perimeter: wider than the evidence, tape anchored to fixed objects, controlled entry, held until relieved.",
-            "Verify: the checklist refers to a department standard for gloves and labeling bullet casings. The script uses common practice (nitrile gloves, one casing per bag, item number, description, location, date/time, name and serial). Check it against the current standard and correct anything that differs."
+            "Casing label format: DATE TIME | LOCATION | INCIDENT, e.g. \"11/NOV/2026 01:00 | Carson Avenue | Homicide x2\".",
+            "Verify: the checklist also mentions which gloves to wear. The script says nitrile gloves, changed between items. Check it against the current standard."
           ]
         },
         {
