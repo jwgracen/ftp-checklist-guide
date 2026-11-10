@@ -95,7 +95,16 @@
     let reqs = "";
     (item.requirements || []).forEach((r) => {
       reqs += `<div class="req">`;
-      reqs += `<p>${r.heading ? `<strong>${hl(r.heading, q)}.</strong> ` : ""}${hl(r.text || "", q)}</p>`;
+      // Heading punctuation: keep "Heading:" as is, run "Heading are conducted..." into the sentence,
+      // otherwise end the heading with a period.
+      let head = "";
+      if (r.heading) {
+        const h = r.heading;
+        const runOn = r.text && /^[a-z]/.test(r.text);
+        const punct = /[:.]$/.test(h) || runOn ? "" : ".";
+        head = `<strong>${hl(h, q)}${punct}</strong>${r.text ? " " : ""}`;
+      }
+      reqs += `<p>${head}${hl(r.text || "", q)}</p>`;
       if (r.points && r.points.length) {
         reqs += `<ul>${r.points.map((p) => `<li>${hl(p, q)}</li>`).join("")}</ul>`;
       }

@@ -14,7 +14,9 @@
             {
               "heading": "Transmitting",
               "text": "The probationary officer must understand that their agency and callsign should be included in their initial broadcast.",
-              "points": ["\"Police 2L32 for Fire Metro.\""]
+              "points": [
+                "\"Police 2L32 for Fire Metro.\""
+              ]
             },
             {
               "heading": "Requesting medical",
@@ -101,6 +103,570 @@
             "Answers: agency and callsign first. An engine AND an RA from Fire Metro. PHMC Coroners over the EMS frequency.",
             "The purse broadcast should hit crime, time, location, on foot, direction, suspect description, clothing, weapons (or none seen), and property, in that order.",
             "Swap 2L32 for the trainee's own callsign and use whatever streets fit the scene."
+          ]
+        },
+        {
+          "id": "traffic-stops",
+          "title": "Traffic Stops",
+          "summary": "",
+          "requirements": [
+            {
+              "heading": "Contact / cover",
+              "text": "The contact officer is responsible for engaging directly with the driver and/or passengers. The cover officer is responsible for visual and tactical support during the stop. They maintain observation of the vehicle, occupants and ensures scene security."
+            },
+            {
+              "heading": "Requests for an additional",
+              "text": "If an officer needs additional units at the stop, then “requesting additional(s)” shall be appended to their broadcast. This should be done when the officer is either outnumbered by the occupants within the vehicle, believes the environment to be dangerous, their record has flags that indicate danger in some way (known evader, assaults LEOs, etc.), or there was some observed criminal activity greater than a traffic infraction.",
+              "points": [
+                "2L32, code 6 on Palomino and Calais with a black Bravado Buffalo, index BCJ234. Occupied one times. Requesting one additional."
+              ]
+            },
+            {
+              "heading": "Gang encounters",
+              "text": "If the officer knows that a gang member is within the vehicle being stopped, then they shall instead radio “code 6 George”.",
+              "points": [
+                "2L32, code 6 George on Palomino and Calais with a black Bravado Buffalo, index BCJ234. Occupied one times."
+              ]
+            },
+            {
+              "heading": "Supervisor requests",
+              "text": "Should a supervisor be requested by any of the vehicle occupants, the officer is obligated to request a supervisor to the scene. This does not mean the officer needs to stop all action. Maintain control of the scene until the supervisor arrives."
+            },
+            {
+              "heading": "Vehicle impounds",
+              "text": "are conducted at the end of the traffic stop by reaching out via the departmental radio to Public Works.",
+              "points": [
+                "Police 2L32, Public Works. [...] Requesting a flatbed on Palomino and Vespucci for a black Bravado Buffalo to be taken to impound."
+              ]
+            },
+            {
+              "heading": "",
+              "text": "Should Public Works not have an available tow truck, OPG (Official Police Garage) should be requested."
+            },
+            {
+              "heading": "",
+              "text": "(( OPG is an NPCed process. A /do should be printed detailing the tow of the vehicle. ))"
+            }
+          ],
+          "script": [
+            {
+              "heading": "Opening",
+              "lines": [
+                "Alright, let's talk traffic stops. You're gonna be doing a ton of these, so I want you to know how we run them from start to finish."
+              ]
+            },
+            {
+              "heading": "Contact and cover",
+              "lines": [
+                "Any time there's two of us on a stop, one of us is contact and the other is cover. We should already know who's who before we even get out of the car.",
+                "Contact is the one who actually deals with the people in the car. Talking to the driver, getting their license and registration, running them, writing the cite.",
+                "Cover's job is to watch. You're keeping eyes on the car, the people inside, and everything going on around us so nobody gets caught off guard.",
+                "So if you're cover, you're not getting pulled into the conversation. If contact has his head down writing, you're the one watching their hands."
+              ]
+            },
+            {
+              "heading": "Requesting an additional",
+              "lines": [
+                "Sometimes two of us isn't enough. When that happens, you add \"requesting additional\" to the end of your code 6 broadcast.",
+                "You'd want one if you're outnumbered by the people in the car, if the area just feels bad, or if their record comes back with flags like a known evader or assaulting officers.",
+                "Same thing if you saw them doing something more serious than a traffic violation, like you watched them toss something out the window.",
+                "It'd sound like this. \"2L32, code 6 on Palomino and Calais with a black Bravado Buffalo, index BCJ234. Occupied one times. Requesting one additional.\"",
+                "\"Occupied one times\" is just how many people are in the car. If there's three in there, it's occupied three times.",
+                "And don't ever feel weird about asking for another unit. Nobody's gonna think less of you, and it's a lot easier than trying to fix a stop that already went bad."
+              ]
+            },
+            {
+              "heading": "Gang encounters",
+              "lines": [
+                "Now, if you know there's a gang member in the car you're stopping, you don't just say code 6. You say code 6 George.",
+                "So it'd be, \"2L32, code 6 George on Palomino and Calais with a black Bravado Buffalo, index BCJ234. Occupied one times.\"",
+                "That lets everybody know what kind of stop you're on, especially the gang officers, so they can start heading your way."
+              ]
+            },
+            {
+              "heading": "Supervisor requests",
+              "lines": [
+                "If anybody in that car asks for a supervisor, you have to request one. That's not optional, even if you think they're just trying to be difficult.",
+                "That doesn't mean you stop everything though. You keep working your stop and keep control of the scene until the supervisor gets there.",
+                "So you get on the radio, request a supervisor to your location, let them know one's on the way, and keep going."
+              ]
+            },
+            {
+              "heading": "Vehicle impounds",
+              "lines": [
+                "Last thing is impounds. If the car's getting towed, that happens at the end of the stop, and you request it from Public Works over the departmental.",
+                "First you'd say, \"Police 2L32, Public Works.\" Once they come back to you, \"Requesting a flatbed on Palomino and Vespucci for a black Bravado Buffalo to be taken to impound.\"",
+                "If Public Works doesn't have a tow truck available, then you request OPG instead. That's the Official Police Garage.",
+                "/b OPG is NPCed, so if you go that route you'll print a /do describing the tow, like the car getting loaded onto an OPG flatbed and taken to impound."
+              ]
+            },
+            {
+              "heading": "Check for understanding",
+              "lines": [
+                "Alright, a few questions. On a two unit stop, what's the difference between contact and cover?",
+                "Give me a couple reasons you'd request an additional, then put out the broadcast for me like you're doing it for real.",
+                "You pull a car over and you know the passenger's a gang member. What do you put out?",
+                "The driver asks for a supervisor and you think he's just stalling. What do you do?",
+                "And say Public Works doesn't have a truck for your impound. What now?"
+              ]
+            }
+          ],
+          "trainerNotes": [
+            "Contact deals with the occupants. Cover watches the vehicle, occupants and scene for safety.",
+            "Additional: outnumbered, dangerous environment, danger flags on record (known evader, assaults LEOs), or criminal activity beyond a traffic infraction. \"Requesting one additional\" goes at the end of the code 6.",
+            "Known gang member in the vehicle means code 6 George instead of code 6.",
+            "Supervisor requests are mandatory, but the stop continues and the officer keeps control of the scene until one arrives.",
+            "Impounds go to Public Works over the departmental at the end of the stop. No truck available means request OPG and print a /do for the tow."
+          ]
+        },
+        {
+          "id": "preliminary-investigations",
+          "title": "Preliminary Investigations",
+          "summary": "",
+          "requirements": [
+            {
+              "heading": "Calls for Service",
+              "text": "They should understand what a call for service is, and what types of calls may be prioritized."
+            },
+            {
+              "heading": "Preliminary Investigations",
+              "text": "They should understand what a preliminary investigation is, and what needs to be done to complete a preliminary investigation. This includes:",
+              "points": [
+                "Locate, identify and preserve physical evidence.",
+                "Interview victims & witnesses.",
+                "Identify & detain potential suspects."
+              ]
+            },
+            {
+              "heading": "Evidence Processing",
+              "text": "They should be able to properly identify and collect evidence without risking contamination. This includes knowing when evidence should be collected, and what gloves to wear when doing so. They should understand how to collect and label bullet casings according to the department standard."
+            },
+            {
+              "heading": "Perimeter",
+              "text": "They should understand that basic units are usually tasked with establishing & manning a perimeter when a scene requires it. They should know where and how to put up crime scene tape to cordon an area."
+            }
+          ],
+          "script": [
+            {
+              "heading": "Opening",
+              "lines": [
+                "Next up is preliminary investigations. That's basically everything you do when you get sent to a call and you're the first one there."
+              ]
+            },
+            {
+              "heading": "Calls for service",
+              "lines": [
+                "First off, a call for service is just any time somebody needs us. Someone calls 911 or 9101, or flags us down, and a unit gets sent out to handle it.",
+                "The thing is, we don't always have enough units to cover everything at once, so calls get prioritized.",
+                "Anything where somebody's life is in danger goes first. Shots fired, an officer needing help, a robbery or assault happening right now, a bad crash with people hurt.",
+                "Stuff that already happened where nobody's in danger, like a car that got broken into last night, can wait. It still matters, it just isn't first in line.",
+                "So if you're tied up on something minor and an emergency call drops, don't be surprised if you get pulled off it."
+              ]
+            },
+            {
+              "heading": "Preliminary investigations",
+              "lines": [
+                "A preliminary investigation is the work the first officers on scene do before the case gets handed off or wrapped up. You're laying the groundwork for everything after.",
+                "There's three things you've got to get done. First is locate, identify and preserve any physical evidence.",
+                "That means finding it, figuring out what it is, and making sure nobody walks through it, moves it, or messes with it before it gets collected.",
+                "Second is interviewing victims and witnesses. Get their names and info, and get their story while it's still fresh in their head.",
+                "Try to keep your witnesses separated if you can. You want what they actually saw, not what the guy standing next to them said he saw.",
+                "Third is identifying and detaining any potential suspects. If somebody matches the description or is still on scene, you detain them while you figure out what happened."
+              ]
+            },
+            {
+              "heading": "Evidence processing",
+              "lines": [
+                "When it comes to collecting evidence, the big thing is contamination. If you mess it up, it can end up being worthless in court.",
+                "Gloves go on every time before you touch anything. Wear nitrile gloves and change them between items so you're not carrying anything from one piece to the next.",
+                "And you don't collect something just because it's there. If the scene's serious enough that detectives or forensics are coming out, you preserve it and leave it for them.",
+                "Shell casings come up a lot, so here's how we handle them. Don't pick one up until it's been marked and photographed right where it landed.",
+                "Pick it up with your gloved hand by the edges. Never stick a pen or anything else in it, and every single casing goes in its own bag.",
+                "Then you label each bag with the item number, what it is, where it was found, the date and time, and your name and serial number."
+              ]
+            },
+            {
+              "heading": "Perimeter",
+              "lines": [
+                "Last thing is perimeter. When a scene needs one, it's usually patrol units like us that set it up and hold it.",
+                "Put the tape up wide enough to cover all the evidence and then some. It's way easier to make a perimeter smaller later than it is to make it bigger.",
+                "Run the tape off solid things like poles, trees, or car mirrors, and keep out anyone who doesn't need to be in there, other cops included.",
+                "Whoever's posted on the tape keeps track of who comes in and out. If that's you, it's your job until somebody relieves you."
+              ]
+            },
+            {
+              "heading": "Check for understanding",
+              "lines": [
+                "Alright, a couple questions. You've got a burglary report from last night and a shots fired call drops at the same time. Which one goes first and why?",
+                "What are the three things you've got to get done on a preliminary investigation?",
+                "Walk me through how you'd collect and package a shell casing.",
+                "And when you're putting up crime scene tape, how big are you making it?"
+              ]
+            }
+          ],
+          "trainerNotes": [
+            "Life safety and in progress calls take priority over cold reports.",
+            "Prelim: locate, identify and preserve evidence; interview victims and witnesses; identify and detain potential suspects.",
+            "Perimeter: wider than the evidence, tape anchored to fixed objects, controlled entry, held until relieved.",
+            "Verify: the checklist refers to a department standard for gloves and labeling bullet casings. The script uses common practice (nitrile gloves, one casing per bag, item number, description, location, date/time, name and serial). Check it against the current standard and correct anything that differs."
+          ]
+        },
+        {
+          "id": "equipment",
+          "title": "Equipment",
+          "summary": "Probationary Officers should familiarize themselves with the Required Equipment section of the Departmental Manual.",
+          "requirements": [
+            {
+              "heading": "TASER",
+              "text": "The TASER x26 shall be carried in a department approved holster that is on the support side of the duty belt in either a cross draw or support side draw position. Should not replace a hands-on approach unless the subject is wielding an object that can cause significant bodily harm. (e.g. knife, baton,...)"
+            },
+            {
+              "heading": "O.C Spray",
+              "text": "O.C MK 3 spray shall be carried in the duty belt. Use of chemical agents such as Oleoresin Capsicum (OC) during crowd control incidents shall require approval from a Supervisor. When using chemical agents an officer shall consider environmental factors such as wind direction, officer safety and the potential ineffectiveness of the agent."
+            },
+            {
+              "heading": "Hobble Restraint Device",
+              "text": "The hobble restraint device shall be carried on the key ring holder of the officer's equipment belt. Exception for Motorcycle officers who shall carry the hobble restraint device in a uniform pants pocket. It shall be used to restrain the suspect's legs should they keep on resisting and utilizing their legs to cause damage or harm."
+            },
+            {
+              "heading": "General Duty Helmets",
+              "text": "Uniformed officers while assigned in vehicles shall keep their general duty helmets in their helmet bags and stored in the vehicle's trunk, and otherwise shall be kept in their station lockers. To be used in high-risk situations/canine tracks."
+            },
+            {
+              "heading": "",
+              "text": "Probationary Officers should also make note of the following when it pertains to Less Than Lethal (LTL) weapon usage:"
+            },
+            {
+              "heading": "",
+              "text": "Less-lethal devices may be used on violent or potentially violent suspects when deadly force is not justified or necessary and either conventional tactics are unlikely to work or approaching the suspect would be unsafe. Officers must ensure the person receives medical attention if needed after the device is used."
+            },
+            {
+              "heading": "",
+              "text": "The 40mm less-lethal launcher must be used from more than five feet away, with officers considering the projectiles arc and slow velocity when assessing the line-of-fire backdrop. The beanbag shotgun is intended to gain pain compliance from unruly or violent suspects and should generally be used from more than five feet away."
+            },
+            {
+              "heading": "",
+              "text": "Officers should aim for the suspect's navel area or belt line. Depending on target area availability, alternate targets may include, leg or arms. Officers shall not aim to hit a suspect's head, neck, spine, groin, or kidneys as fatal or serious injuries may occur."
+            },
+            {
+              "heading": "",
+              "text": "(( The 40mm Less-Lethal Launcher shall not be used as a replacement for a taser. 40mm Less-Lethal Launchers are more appropriate for the usages outlined above than for the purposes of ending foot pursuits, or motor pursuits where avoidable."
+            },
+            {
+              "heading": "",
+              "text": "LTL devices should not be spammed to gain compliance from the suspect. If a player fails to roleplay the effects of the LTL weapon, then a report should be filed instead of shooting them with the weapon again, unless stated by a supervisor. ))"
+            }
+          ],
+          "script": [
+            {
+              "heading": "Opening",
+              "lines": [
+                "Alright, equipment. You've already got all this stuff on your belt, but I want to make sure you know where it goes and when you're actually allowed to use it.",
+                "/b Give the Required Equipment section of the Department Manual a read when you get a chance. It covers all of this in more detail."
+              ]
+            },
+            {
+              "heading": "TASER",
+              "lines": [
+                "Starting with your taser. It's an X26, and it goes in a department approved holster on your support side. So if you're right handed, it's on your left.",
+                "You can carry it cross draw or support side draw, whichever works better for you. The point is it's never on the same side as your gun, so you don't grab the wrong one.",
+                "And the taser doesn't replace going hands on. If somebody's just resisting, you handle it hands on. The taser's for when they've got something that can really hurt you, like a knife or a baton."
+              ]
+            },
+            {
+              "heading": "OC spray",
+              "lines": [
+                "Your OC spray is the MK 3, and that goes on your duty belt too.",
+                "If you're ever in a crowd control situation, you need a supervisor's approval before you use it. You don't just start spraying into a crowd.",
+                "Any time you do spray, think about the wind, your own safety, and the fact that it might not even work on the guy. Spray into the wind and it's you and your partner crying."
+              ]
+            },
+            {
+              "heading": "Hobble",
+              "lines": [
+                "Your hobble goes on the key ring holder on your belt. Motor officers are the exception, they keep theirs in their pants pocket.",
+                "You use it when somebody keeps fighting with their legs, kicking at you or trying to hurt somebody. It ties their legs up so they can't keep doing it."
+              ]
+            },
+            {
+              "heading": "Helmet",
+              "lines": [
+                "Your general duty helmet stays in its bag in the trunk of your car while you're working. If you're not assigned to a car, it stays in your locker.",
+                "You only pull it out for high risk situations or if you're on a K9 track."
+              ]
+            },
+            {
+              "heading": "Less than lethal",
+              "lines": [
+                "Now, less than lethal. These are for violent or potentially violent people when deadly force isn't justified or necessary.",
+                "You'd use them when regular tactics probably aren't gonna work, or when walking up on the guy would be too dangerous.",
+                "And once you've used one on somebody, you make sure they get medical attention if they need it. That's on you.",
+                "The 40mm has to be used from more than five feet away. It's a slow round with an arc on it, so think about what's behind your target before you fire.",
+                "The beanbag shotgun is for getting compliance out of someone who's unruly or violent, and same thing there, you want more than five feet between you.",
+                "Where you aim really matters. You're going for the belly button area or the belt line. If you can't get that, then the legs or arms.",
+                "You never aim for the head, neck, spine, groin, or kidneys. You can seriously hurt or kill somebody that way, and then you've got a whole different problem.",
+                "/b Couple OOC things too. The 40mm isn't a replacement for the taser, and it's not meant for ending foot pursuits or vehicle pursuits if you can avoid it.",
+                "/b Also, don't spam LTL to get someone to comply. If a player doesn't RP the effects, file a report instead of shooting them again, unless a supervisor tells you otherwise."
+              ]
+            },
+            {
+              "heading": "Check for understanding",
+              "lines": [
+                "Alright, let me quiz you real quick. Where does your taser go, and why there?",
+                "You've got a crowd that's getting out of hand. Can you just start using OC on them?",
+                "Somebody's cuffed and still kicking at everybody. What are you grabbing?",
+                "Where are you aiming with the beanbag or the 40mm, and where are you never aiming?",
+                "And how close is too close for the 40mm?"
+              ]
+            }
+          ],
+          "trainerNotes": [
+            "TASER X26 on the support side, cross draw or support side draw, so it isn't confused with the firearm. Not a replacement for hands on unless the subject has an object that can cause significant bodily harm.",
+            "OC on crowds requires supervisor approval. Consider wind, officer safety and that it may not work.",
+            "Hobble on the key ring holder (motor officers: pants pocket), used when a suspect keeps resisting with their legs.",
+            "LTL aim: navel or belt line, then legs or arms. Never head, neck, spine, groin or kidneys. 40mm and beanbag from more than five feet."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "state-law",
+      "title": "State Law",
+      "items": [
+        {
+          "id": "us-constitution",
+          "title": "U.S. Constitution",
+          "summary": "",
+          "requirements": [
+            {
+              "heading": "1st Amendment (1791):",
+              "text": "Guarantees the right to the freedoms of speech, press, and religion. Protects the right to petition the government.",
+              "points": [
+                "There is exceptions to the first amendment that officers should know. This is referred to as unprotected speech.",
+                "Incitement involves speech intended and likely to provoke imminent lawless action. This exception supports FC 106. Incitement to Riot, FB 003. Domestic Terrorism and aspects of MC 125. Disturbing the Peace.",
+                "False Statements may be unprotected when knowingly made, made with a sufficiently culpable mental state or negligently made, depending on the applicable law. This exception is relevant to the “lying to an officer” provisions of MC 116. Resisting Arrest and MC 117. Lying to Government Agents.",
+                "Fighting Words and True Threats involve statements that provoke immediate violence or communicate a genuine threat of violence. Obvious hyperbole is generally protected. MB 214. Criminal Threats relies on this exception."
+              ]
+            },
+            {
+              "heading": "4th Amendment (1791):",
+              "text": "Citizens cannot be forced to subject themselves to seizure and search without a search warrant and probable cause."
+            },
+            {
+              "heading": "",
+              "text": "Exigent circumstances are defined as “circumstances that would cause a reasonable person to believe that entry (or other relevant prompt action) was necessary to prevent physical harm to the officers or other persons, the destruction of relevant evidence, the escape of the suspect, or some other consequence improperly frustrating legitimate law enforcement efforts.”"
+            },
+            {
+              "heading": "",
+              "text": "Fruit of the poisonous tree is a legal concept that states that if a piece of evidence is obtained illegally."
+            },
+            {
+              "heading": "5th Amendment (1791):",
+              "text": "Protects citizens against violations of due process in criminal proceedings."
+            }
+          ],
+          "script": [
+            {
+              "heading": "Opening",
+              "lines": [
+                "Alright, let's get into the Constitution. Not the whole thing, just the parts you're actually gonna run into out here, which is the 1st, 4th and 5th Amendments."
+              ]
+            },
+            {
+              "heading": "1st Amendment",
+              "lines": [
+                "The 1st Amendment protects freedom of speech, press and religion, plus people's right to petition the government. Basically, people can say what they want and complain about us all they want.",
+                "So somebody cussing you out or filming you and talking trash isn't a crime by itself. You've gotta have thick skin with that stuff.",
+                "But there are a few kinds of speech that aren't protected, and those are the ones you need to know.",
+                "First is incitement. That's speech meant to get people to break the law right then and there, and it actually has to be likely to happen. Just talking about it isn't enough.",
+                "That's what backs up charges like FC 106 Incitement to Riot, FB 003 Domestic Terrorism, and parts of MC 125 Disturbing the Peace.",
+                "Second is false statements. Lying isn't always protected, especially when somebody does it on purpose or carelessly enough, depending on the law.",
+                "That's where MC 116 Resisting Arrest and MC 117 Lying to Government Agents come in, like when somebody gives you a fake name to your face.",
+                "Third is fighting words and true threats. That's stuff said to start a fight right then, or an actual threat to hurt somebody.",
+                "Obvious exaggeration is still protected though. Someone saying their boss is gonna kill them for being late isn't a threat. MB 214 Criminal Threats is the charge that relies on this one."
+              ]
+            },
+            {
+              "heading": "4th Amendment",
+              "lines": [
+                "Now the 4th Amendment, which is the big one for us. People can't be forced into a search or seizure without a search warrant and probable cause.",
+                "There are exceptions, and one you'll deal with a lot is exigent circumstances. That's when a reasonable person would believe you had to act right away.",
+                "Like to keep somebody from getting hurt, to stop evidence from being destroyed, or to keep a suspect from getting away. In those cases you can act without waiting on a warrant.",
+                "But you have to be able to explain exactly why it couldn't wait. If you can't put that into words, it wasn't exigent.",
+                "Then there's fruit of the poisonous tree. If a piece of evidence gets obtained illegally, it gets thrown out, and so does anything you found because of it.",
+                "Say you do a bad search, find a key, and that key leads you to a stash house. The key's out, and so is everything in that house. One bad search can tank a whole case."
+              ]
+            },
+            {
+              "heading": "5th Amendment",
+              "lines": [
+                "Last is the 5th Amendment. It protects people's right to due process in criminal cases, meaning the government has to follow the rules and treat them fairly the whole way through.",
+                "It's also where the right to not incriminate yourself comes from, which is why we read Miranda before we question somebody who's in custody."
+              ]
+            },
+            {
+              "heading": "Check for understanding",
+              "lines": [
+                "Okay, couple questions. Somebody's standing on the sidewalk yelling at you and calling you every name in the book. Can you arrest him for it?",
+                "Now he turns to the crowd, tells them to start smashing windows, and they start picking up rocks. What changed?",
+                "Explain exigent circumstances to me in your own words and give me an example.",
+                "And what's fruit of the poisonous tree?"
+              ]
+            }
+          ],
+          "trainerNotes": [
+            "Yelling and insults alone are protected speech. Telling a crowd to smash windows when they're about to do it is incitement (imminent and likely).",
+            "Exigent: an emergency where a reasonable person would believe immediate action was needed to prevent harm, destruction of evidence, or escape.",
+            "Fruit of the poisonous tree: illegally obtained evidence, and anything derived from it, is inadmissible.",
+            "The checklist's fruit of the poisonous tree sentence is cut off on the source page. The script uses the standard definition."
+          ]
+        },
+        {
+          "id": "search-and-seizure",
+          "title": "Search and Seizure",
+          "summary": "",
+          "requirements": [
+            {
+              "heading": "Definitions:",
+              "text": "Probationary Officers must be able to differentiate between Terry Frisks, partial strip searches and full strip searches. The officer must know when a Terry Frisk may/has to be conducted.",
+              "points": [
+                "A Terry Frisk is an exterior patdown of a suspect’s clothing in order to locate a potential firearm. In order to conduct a Terry Frisk, an officer must:",
+                "Have articulable facts that the person could be armed with a weapon.",
+                "Limit the search to pat searching the outer garments of the suspect to feel for objects that might be weapons.",
+                "Only reach inside the clothing after feeling such objects.",
+                "A partial strip search shall be defined as a search where an officer is permitted to remove outer articles of clothing that would not inappropriately expose the subject of the search in order to conduct a more thorough search. Officers are permitted to utilize partial strip searches in the field.",
+                "A full strip search shall be defined as a search which permits an officer to remove all articles of clothing from the subject in order to conduct a thorough search. Officers shall only conduct full strip searches within an appropriate government facility such as a community police station belonging to the Department, and shall only be conducted within isolated, private areas."
+              ]
+            },
+            {
+              "heading": "Stipulations:",
+              "text": ""
+            },
+            {
+              "heading": "Plain Feel Doctrine:",
+              "text": "During a Terry Frisk, an officer may retrieve an object if its identity as contraband or evidence of a crime is immediately apparent and supported by probable cause, without further manipulation."
+            },
+            {
+              "heading": "Containers and Concealments:",
+              "text": "Frisks may extend to unlocked containers within the suspect’s lunging distance, provided they are immediately accessible to the suspect."
+            }
+          ],
+          "script": [
+            {
+              "heading": "Opening",
+              "lines": [
+                "Next is search and seizure. You need to know the difference between a Terry frisk, a partial strip search and a full strip search, and when you're allowed to do each one."
+              ]
+            },
+            {
+              "heading": "Terry frisk",
+              "lines": [
+                "A Terry frisk is a pat down of the outside of somebody's clothes, and the only reason you're doing it is to find a weapon. It's not a search for evidence.",
+                "To do one, you need articulable facts that the person could be armed. A bulge in the waistband, them turning that side away from you, a call about a man with a gun, that kind of thing.",
+                "A gut feeling isn't enough. If you can't explain why you thought they had a weapon, you can't frisk them.",
+                "You keep it to patting down the outer clothing, feeling for anything that could be a weapon.",
+                "You only reach inside their clothes once you feel something that could be a weapon. No digging through pockets just because."
+              ]
+            },
+            {
+              "heading": "Plain feel",
+              "lines": [
+                "Now, plain feel. If you're frisking somebody and you feel something that's obviously contraband or evidence, you can pull it out.",
+                "The catch is it has to be immediately apparent and backed by probable cause. If you have to squeeze it and roll it around to figure out what it is, you can't take it."
+              ]
+            },
+            {
+              "heading": "Containers",
+              "lines": [
+                "Your frisk can also extend to unlocked containers within their lunging distance, as long as they can actually get to them right then.",
+                "Like a backpack sitting right at their feet. If they could reach in and pull a weapon out of it, you can check it for weapons."
+              ]
+            },
+            {
+              "heading": "Partial strip search",
+              "lines": [
+                "A partial strip search is a step up from that. That's where you can take off outer clothing like a jacket, hoodie, hat or shoes to do a more thorough search.",
+                "Nothing that would expose them inappropriately though. Partials are fine to do out in the field."
+              ]
+            },
+            {
+              "heading": "Full strip search",
+              "lines": [
+                "A full strip search is where all their clothing comes off, and you never do that out in the field.",
+                "Fulls only happen inside a proper government facility, like one of our stations, and only somewhere isolated and private."
+              ]
+            },
+            {
+              "heading": "Check for understanding",
+              "lines": [
+                "Alright, a few questions. What do you need before you can Terry frisk somebody?",
+                "You're frisking a guy and you feel a hard, gun shaped object in his jacket pocket. Can you go in and get it?",
+                "Now say you feel a small soft baggie, you're not sure what it is, so you squeeze it a few times to figure it out. Can you pull that out?",
+                "What's the difference between a partial and a full strip search, and where can you do each one?"
+              ]
+            }
+          ],
+          "trainerNotes": [
+            "Terry frisk requires articulable facts that the person could be armed, outer clothing only, reach in only after feeling a possible weapon.",
+            "Gun shaped object: yes, it's a possible weapon. Squeezed baggie: no, manipulating it to identify it fails plain feel.",
+            "Partial: outer clothing, no inappropriate exposure, allowed in the field. Full: all clothing, only in a government facility in an isolated, private area."
+          ]
+        },
+        {
+          "id": "rs-pc",
+          "title": "RS/PC",
+          "summary": "",
+          "requirements": [
+            {
+              "heading": "Reasonable Suspicion",
+              "text": "is a belief based on specific, articulable facts that a crime has been, is being, or will be committed. This is the lower standard of proof used to justify temporary detentions. It does not require that a crime has occurred, just that there are specific facts or circumstances that lead an officer to believe criminal activity is present. Articulable facts consist of observations, that when separated are not apparent as criminal activity, but when combined provide reasonable suspicion that a crime has, is about to, or is occurring. An individual sweating alone is not a sign of criminal activity, but an individual sweating, in a high crime area, near where a violent firearms crime just occurred and keeping a hand over a bulge in their pocket could make a reasonable person suspicious that the individual was involved in a crime."
+            },
+            {
+              "heading": "Probable Cause",
+              "text": "requires a greater degree of certainty, not just founded on suspicion but on reasonable facts, evidence or reliable information. This is the higher standard of proof used for arrests, searches and warrants. A reasonable person must be able to determine that a crime has occurred through the presented facts and evidence for Probable Cause to be obtained. Reliable information is not an anonymous tip, but information provided from an informant, or an individual whose story can be corroborated with evidence or through other involved persons/witnesses by independent verification by the officer."
+            }
+          ],
+          "script": [
+            {
+              "heading": "Opening",
+              "lines": [
+                "Alright, this one's RS and PC, reasonable suspicion and probable cause. You're gonna use these every single shift, so it's important you get the difference down."
+              ]
+            },
+            {
+              "heading": "Reasonable suspicion",
+              "lines": [
+                "Reasonable suspicion is a belief based on specific, articulable facts that a crime has been, is being, or is about to be committed.",
+                "It's the lower standard, and it's what lets you temporarily detain somebody. A crime doesn't even have to have happened yet, you just need facts that point to criminal activity.",
+                "Articulable facts are basically things you saw that don't look criminal on their own, but when you put them all together, they add up.",
+                "Take a guy who's sweating. That alone means nothing, he could've just been out running.",
+                "But he's sweating, he's in a high crime area, right near where shots were just fired, and he keeps his hand over a bulge in his pocket. Now that's reasonable suspicion.",
+                "That's why being able to articulate it matters so much. In your report you list every one of those facts, not just that he looked suspicious."
+              ]
+            },
+            {
+              "heading": "Probable cause",
+              "lines": [
+                "Probable cause is a step above that. It's not just suspicion anymore, it's based on facts, evidence or reliable information.",
+                "PC is what you need for arrests, searches and warrants. A reasonable person has to be able to look at what you've got and agree that a crime happened.",
+                "And reliable information doesn't mean an anonymous tip. Somebody calling in without giving their name isn't enough on its own.",
+                "Reliable is an informant, or someone whose story you can back up with evidence or other witnesses, and you've checked it out yourself.",
+                "Easy way to remember it. RS lets you stop and detain somebody. PC lets you arrest and search."
+              ]
+            },
+            {
+              "heading": "Check for understanding",
+              "lines": [
+                "Alright, quick questions. What's the difference between RS and PC, and what does each one let you do?",
+                "Give me a few facts that wouldn't mean anything on their own, but together would give you RS.",
+                "Someone calls in anonymously and says the guy in the red shirt has drugs on him. Is that PC to arrest him?",
+                "Now say you walk up, see a baggie of pills hanging out of his pocket, and he tries to toss it. What do you have now?"
+              ]
+            }
+          ],
+          "trainerNotes": [
+            "RS: specific, articulable facts, lower standard, justifies temporary detention. PC: facts, evidence or reliable information that a reasonable person would agree shows a crime occurred; needed for arrests, searches and warrants.",
+            "Anonymous tip alone is not PC. Seeing the pills and the attempt to toss them is the officer's own observation, which gives PC."
           ]
         }
       ]
