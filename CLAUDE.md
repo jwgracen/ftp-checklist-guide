@@ -15,7 +15,7 @@ Static website for the LSPD Field Training Program on GTA World (a text-based he
 - `data/checklist.json` holds ALL content. Adding or editing checklist items only touches this file.
 - `index.html`, `styles.css`, `app.js` render it. Plain HTML/CSS/JS in the browser; the only npm packages are server side (`@vercel/functions`, `@neondatabase/serverless`).
 - UI: hash routing. `#/` is the home grid (hero stats, section filter chips, one compact card per item). `#/item/<id>` is the topic page (requirements and trainer notes on the left, script panel with copy progress on the right, previous/next at the bottom). `#/admin` is account management (admins only), `#/account` is change password. The top bar shows the signed-in user, an Admin link with a pending-request badge, and Sign out.
-- Card icons: mapped by item id in `ICON_BY_ID` in app.js, or set `"icon"` on an item to one of the keys in `ICONS` (radio, car, search, belt, scroll, hand, scale, doc). New items fall back to `doc`; add a fitting icon when adding items.
+- Card icons: mapped by item id in `ICON_BY_ID` in app.js, or set `"icon"` on an item to one of the keys in `ICONS` (radio, car, search, belt, scroll, hand, scale, gavel, doc). New items fall back to `doc`; add a fitting icon when adding items.
 
 ## Data shape
 `sections[]` → `{ id, title, items[] }`

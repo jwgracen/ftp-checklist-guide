@@ -670,6 +670,120 @@
             "RS: specific, articulable facts, lower standard, justifies temporary detention. PC: facts, evidence or reliable information that a reasonable person would agree shows a crime occurred; needed for arrests, searches and warrants.",
             "Anonymous tip alone is not PC. Seeing the pills and the attempt to toss them is the officer's own observation, which gives PC."
           ]
+        },
+        {
+          "id": "penal-code",
+          "title": "Penal Code",
+          "summary": "",
+          "requirements": [
+            {
+              "heading": "",
+              "text": "Probationary officers must understand the three categories of crime (infraction, misdemeanor and felony) and why they are separated as such. They must also learn the three classifications of crime (Class A, B & C) and what differentiates the three."
+            },
+            {
+              "heading": "",
+              "text": "They must be made aware of the second page of the San Andreas Penal Code, and the importance of it."
+            },
+            {
+              "heading": "",
+              "text": "They must be made aware of the San Andreas Legislation Index and why legislation found outside of the penal code matters to law enforcement. This is especially important when enforcing certain laws and maintaining other legal standards, such as SHAFT code violations, electronic surveillance and involuntary evaluation (health & safety code)."
+            }
+          ],
+          "script": [
+            {
+              "heading": "Opening",
+              "lines": [
+                "Alright, let's talk about the penal code. This is the book of laws we actually enforce, so you're gonna be living in it for your whole career.",
+                "I'm not gonna make you memorize every charge. What I want is for you to understand how it's laid out, so when something happens you know exactly where to look."
+              ]
+            },
+            {
+              "heading": "Categories of crime",
+              "lines": [
+                "Every crime falls into one of three categories. Infractions, misdemeanors and felonies. They're split up that way based on how serious the crime is, and that decides how we handle it.",
+                "Infractions are the lowest level. Think most traffic violations. Those are usually handled with a citation and a fine, nobody's going to jail over an infraction.",
+                "Misdemeanors are a step up. These are actual crimes, but on the less serious side. Stuff like petty theft or disturbing the peace.",
+                "Felonies are the serious ones. Grand theft, assault with a deadly weapon, robbery, murder. Those carry the heaviest penalties and they get booked.",
+                "Here's why that split matters to you. For misdemeanors and infractions, the penal code gives you officer discretion. You can choose not to arrest somebody if you don't think it's warranted.",
+                "Felonies don't get that discretion. If you've got PC for a felony, that person's going in.",
+                "Just know discretion cuts both ways. If you use poor discretion and somebody ends up getting hurt because of it, that can come back on you."
+              ]
+            },
+            {
+              "heading": "Classes A, B and C",
+              "lines": [
+                "Now, on top of the category, each crime also has a class. Class A, B or C.",
+                "C is the least serious inside that category, B is the middle, and A is the most serious. So a Class A misdemeanor is worse than a Class C misdemeanor, same idea for felonies.",
+                "That's why you'll see charges written like F(B) 303 Grand Theft or M(C) 304 Petty Theft. The letter in front is the category, the one in parentheses is the class, and then the code number and name.",
+                "The class is what decides how heavy the punishment is, so getting the right charge and the right class actually matters for the person you're booking.",
+                "Charges can also be upgraded. Three Class C misdemeanors of the same crime in one instance can go up to a Class B, and three Class B's can go up to a Class A.",
+                "Two Class A misdemeanors can be bumped up to a Class B felony. Felonies work the same way, three C's to a B, three B's to an A.",
+                "That's all up to your discretion, but if you upgrade a charge, you've got to document it in your paperwork."
+              ]
+            },
+            {
+              "heading": "The second page of the penal code",
+              "lines": [
+                "Now, a lot of new officers only ever look at the first page of the penal code, because that's where all the charges are. The second page is just as important though.",
+                "The first page tells you what's illegal. The second page tells you how the law actually works. Sentencing, procedure, arrests, warrants, defenses, all of that.",
+                "It covers sentencing enhancements. Charges stack for every separate act, but you can't charge someone twice for the same thing if one charge is completely covered by another.",
+                "There's also gang enhancements in there, which add extra time when a felony is committed for the benefit of a gang. And if someone violates their parole or probation, their criminal points get doubled.",
+                "The Alien Detention Clause is in there too. That's for when someone can't be identified at all, after you've tried every way to ID them. They can be held as a John Doe until we figure out who they are.",
+                "But if we know who they are and they just won't give their name, that's not alien detention. That's resisting.",
+                "It also lays out what makes someone a peace officer, and that our authority covers anywhere in the state where a crime's been committed, not just the city.",
+                "Then there's the arrest rules. You can arrest on a warrant, when you have PC that a crime happened in your presence, or when you have PC that someone committed a felony.",
+                "You can use reasonable force to make an arrest or stop an escape, and you don't have to back down just because they're resisting.",
+                "Citizen's arrests are in there too. A private person can detain someone for a felony done in front of them, and they have to call us right away. If we make that arrest, the paperwork has to name that citizen.",
+                "Same section covers the 48 hour investigative hold, and shopkeeper's privilege, which lets store employees detain shoplifters for a reasonable amount of time.",
+                "Then warrants. Arrest and search warrants come from a judge based on a sworn statement of probable cause. A search warrant has to be served within 10 days or it's void.",
+                "And electronic surveillance warrants only last 30 days. If they need more time, they've got to apply for an extension.",
+                "It also covers legal defenses, which you need to know so you understand when somebody might not be guilty. Self defense, defense of others, necessity, duress, and entrapment.",
+                "Entrapment's the big one for us. If an officer pressures or tricks a normally law abiding person into committing a crime they wouldn't have done otherwise, they can't be found guilty of it.",
+                "There's an officer safety title too, which backs up a lot of what we already went over. Detaining on RS, Terry frisks, exigent circumstances, plain view, and consent searches.",
+                "On consent, remember somebody can take it back at any time. Anything you found before they revoked it is still good, but you stop there.",
+                "It also says government employees can be recorded at all times while on duty. So when someone's filming you, that's their right. Just keep doing your job.",
+                "And last is road safety. Our exemption from traffic laws only applies when we're responding to an emergency with our lights on, and we still have to drive with due regard for everyone else.",
+                "That title covers impounds too. A car used in a crime, or whose owner got arrested, can be impounded. Same with anyone who racks up four or more traffic fines in a week.",
+                "It also covers right of way at intersections and implied consent. Anyone arrested for DUI has already agreed to a breath test at the station, and refusing it is a crime on its own.",
+                "Blood takes a warrant or exigent circumstances, and field sobriety tests are voluntary. Refusing those isn't a crime.",
+                "So bottom line, if you ever find yourself asking whether you're allowed to do something, the answer is usually on page two."
+              ]
+            },
+            {
+              "heading": "The Legislation Index",
+              "lines": [
+                "Now, the penal code isn't the only law out there. The state has passed a whole bunch of other laws, and all of them are listed in the San Andreas Legislation Index.",
+                "/b You can find the Legislation Index and both pages of the penal code on the forums under San Andreas State Laws.",
+                "The index is basically the table of contents for every state law. The constitution, the different codes, and every act the legislature has passed.",
+                "A lot of it doesn't really affect us day to day, like budget bills and street names. But a good chunk of it does, and some of it changes how we're allowed to enforce the law.",
+                "The penal code tells you the charge, but these other laws usually tell you the rules behind it. If you don't know them, you can end up making a bad arrest or messing up a case.",
+                "Take the SHAFT Act. That's the state's firearm law. It covers licensing, carrying, and how guns can be handled. When you're dealing with somebody's weapon, that's the law you're working off of.",
+                "Then there's the Electronic Surveillance and Privacy Act. Anything involving tapping phones, tracking, or monitoring somebody has to follow that act and needs the proper warrant.",
+                "The Health and Safety Code is another big one. That's where involuntary evaluations come from, like when someone's a danger to themselves or others because of their mental state and needs to be evaluated.",
+                "There's a few others you'll run into. The STEP Act for gangs, which is also where the gang enhancements get their definitions, plus the drug law, and the STREETS Act for traffic.",
+                "You don't need to read every one of these tonight. Just know the index exists, and if a call touches on firearms, surveillance, mental health, gangs or drugs, check it.",
+                "Laws also get amended and repealed, so if you're not sure something's still current, the index is where you check."
+              ]
+            },
+            {
+              "heading": "Check for understanding",
+              "lines": [
+                "Alright, let me ask you a few. What are the three categories of crime, and which ones can you use discretion on?",
+                "Between a Class A and a Class C misdemeanor, which one's more serious? And what's it mean if I write a charge as F(B)?",
+                "Somebody refuses to give you their name, but you already know who they are from their ID. Can you use the Alien Detention Clause?",
+                "Where would you look to find out how long a search warrant is good for?",
+                "And last one. You find a guy carrying a gun and you're not sure if he's allowed to. Where are you looking besides the penal code?"
+              ]
+            }
+          ],
+          "trainerNotes": [
+            "Categories: infraction, misdemeanor, felony. Discretion applies to infractions and misdemeanors (PC 1115), not felonies.",
+            "Class A is the most serious, Class C the least. F(B) means a Class B felony. Upgrades: 3 C to B, 3 B to A, 2 misdemeanor A to a felony B; documented in paperwork (PC 1116).",
+            "Alien Detention only applies when the person can't be identified after every means is tried. Identified but uncooperative is Resisting Arrest (PC 910).",
+            "Search warrant duration (10 days) is on page two of the penal code, Title XII (PC 1209).",
+            "Firearm question: the SHAFT Act, found through the San Andreas Legislation Index.",
+            "Penal code page 2 titles: IX Sentencing Enhancements and Alien Detention, X Criminal Procedure & Enforcement, XI Citizen Arrests & General Detainment, XII Arrest & Search Warrants, XIII Defenses, XIV Officer Safety, XV Road & Pedestrian Safety."
+          ]
         }
       ]
     }
