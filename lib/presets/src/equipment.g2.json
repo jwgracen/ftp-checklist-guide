@@ -1,0 +1,434 @@
+{
+ "topic": "equipment",
+ "headings": [
+  "Opening",
+  "TASER",
+  "OC spray",
+  "Hobble",
+  "Helmet",
+  "Less than lethal",
+  "Check for understanding"
+ ],
+ "variants": [
+  [
+   [
+    "Let's go over the gear you're carrying. Wearing it is one thing, but you also need to know its proper spot and the policy behind using it.",
+    "/b If you want the full write up, the Department Manual has a Required Equipment section. Worth reading on your own time."
+   ],
+   [
+    "We carry the X26 taser, and policy puts it in an approved holster on the side opposite your shooting hand.",
+    "You get to choose between a cross draw setup and a support side draw. Whichever you choose, the goal is keeping it well away from your handgun so the two never get swapped in a stressful moment.",
+    "The taser isn't a replacement for physically controlling someone. If they're just struggling, you handle them by hand. It's meant for subjects armed with something that could cause major injury, think a knife or a baton."
+   ],
+   [
+    "For pepper spray, we carry the O.C. MK 3, and it's worn on the duty belt.",
+    "Using it on a crowd isn't your call alone. A supervisor has to approve OC for any crowd control situation.",
+    "Before you deploy it anywhere, look at the wind, think about your own exposure, and keep in mind that some people simply aren't affected by it."
+   ],
+   [
+    "The hobble attaches to the key ring holder on your equipment belt. If you're a motor officer, you'll carry it in a pocket of your uniform pants instead.",
+    "You'd use it on a suspect who keeps resisting with their legs, kicking out to damage property or injure someone. It restrains the legs so that stops."
+   ],
+   [
+    "On days you're assigned a vehicle, your general duty helmet is stored in its bag in the trunk. On days you aren't, it stays in your locker at the station.",
+    "It's used during high risk incidents and on canine tracks."
+   ],
+   [
+    "Less lethal tools are for subjects who are violent or likely to become violent, in situations where lethal force isn't justified or isn't required.",
+    "They're the right choice when standard tactics probably won't resolve it, or when moving in close would be unsafe for you.",
+    "Whenever one is used, it's on you to see that the person gets medical attention if they need it.",
+    "The 40mm launcher is only fired from beyond five feet. Its rounds are slow and follow an arc, so you need to account for whatever sits behind your target.",
+    "The beanbag shotgun is designed to gain compliance from unruly or violent subjects through pain, and it's also generally fired from beyond five feet.",
+    "The preferred target is the abdomen near the navel or belt line. If that's not presented, aim for an arm or leg.",
+    "Under no circumstances do you aim for the head, neck, spine, groin or kidneys. Hitting those areas can be fatal or cause serious injury.",
+    "/b OOC, the 40mm shouldn't be used in place of the taser, and it shouldn't be used to end foot or vehicle pursuits where you can avoid it.",
+    "/b And LTL is not to be spammed to make someone comply. If a player doesn't roleplay the effects, file a report instead of firing again, unless a supervisor says otherwise."
+   ],
+   [
+    "Okay, let's go through it. Which side of the belt does the taser go on, and what's the logic?",
+    "If a crowd is turning disorderly, can you deploy OC on them on your own?",
+    "A suspect in handcuffs keeps kicking at officers. What do you use?",
+    "For the beanbag or 40mm, what's your target area, and what's prohibited?",
+    "How close are you allowed to be when firing the 40mm?"
+   ]
+  ],
+  [
+   [
+    "Equipment. Where it goes, when you use it.",
+    "/b Read the Required Equipment section in the Department Manual."
+   ],
+   [
+    "Taser. X26. Approved holster, support side.",
+    "Cross draw or support side draw. Never on your gun side.",
+    "Not a replacement for hands on. Only for someone with an object that can cause serious harm. Knife, baton."
+   ],
+   [
+    "OC. MK 3. Duty belt.",
+    "Crowd control use needs supervisor approval.",
+    "Consider wind, your own safety, and that it may not work."
+   ],
+   [
+    "Hobble. Key ring holder on your belt. Motor officers, pants pocket.",
+    "For someone who keeps resisting with their legs to cause harm. Restrains the legs."
+   ],
+   [
+    "Helmet. In its bag in the trunk when you're in a car. Locker otherwise.",
+    "High risk situations and K9 tracks only."
+   ],
+   [
+    "Less lethal. Violent or potentially violent subjects, when deadly force isn't justified or needed.",
+    "When conventional tactics won't work, or approaching is unsafe.",
+    "Medical attention afterward if needed. Your responsibility.",
+    "40mm. More than five feet. Slow round, arcs, check your backdrop.",
+    "Beanbag. Pain compliance, unruly or violent subjects. More than five feet.",
+    "Aim at the navel or belt line. Alternate, legs or arms.",
+    "Never head, neck, spine, groin, kidneys. Fatal or serious injury.",
+    "/b OOC. 40mm is not a taser replacement. Not for ending foot or vehicle pursuits if avoidable.",
+    "/b No LTL spam. Player doesn't RP the effects, file a report. Unless a supervisor says otherwise."
+   ],
+   [
+    "Questions. Taser location, and why?",
+    "Disorderly crowd. OC right away?",
+    "Cuffed subject kicking. What do you use?",
+    "Beanbag or 40mm target areas, and prohibited areas?",
+    "40mm minimum distance?"
+   ]
+  ],
+  [
+   [
+    "Imagine you're the supervisor reviewing a use of force report after one of your officers used their gear. Everything we cover today is what that supervisor would be checking.",
+    "/b The Required Equipment section of the Department Manual is what they'd be checking it against, so read it when you can."
+   ],
+   [
+    "First, they'd want to see the X26 was carried in an approved holster on the officer's support side, across from the firearm.",
+    "Cross draw or support side draw are both fine in their eyes. What they don't want to read is that an officer drew their gun when they meant to draw the taser.",
+    "They'd also want to see the taser wasn't used in place of hands on. If the report says the subject was only resisting, that's a problem. If it says the subject had a knife or a baton, that's justified."
+   ],
+   [
+    "They'd expect the MK 3 OC spray to have been on the duty belt.",
+    "If OC was used on a crowd, the very first thing they'd look for is whether a supervisor approved it beforehand.",
+    "And they'd want to see the officer accounted for wind, their own safety, and the chance it wouldn't affect the person."
+   ],
+   [
+    "For the hobble, they'd expect it was carried on the key ring holder, or in a pants pocket if it was a motor officer.",
+    "And they'd want the report to show the subject was resisting with their legs, kicking to cause damage or harm, before it was applied."
+   ],
+   [
+    "They'd expect the general duty helmet was in its bag in the trunk if the officer had a car, or in the locker if they didn't.",
+    "And if it was worn, they'd want to see it was a high risk situation or a K9 track."
+   ],
+   [
+    "For less lethal, the reviewer wants to see the subject was violent or potentially violent, and that deadly force wasn't justified or necessary.",
+    "They'd also want to see that normal tactics were unlikely to work, or that approaching the subject would have been unsafe.",
+    "And one of the first things they check, did the subject get medical attention afterward if they needed it?",
+    "If it was the 40mm, they'd confirm the officer was more than five feet away, and that they considered the slow, arcing round and the backdrop.",
+    "If it was the beanbag shotgun, they'd want to see it was used to gain compliance from someone unruly or violent, from more than five feet.",
+    "They'd check where the rounds landed. The navel or belt line is what they want to see, or the arms or legs if that wasn't available.",
+    "And if a round hit the head, neck, spine, groin or kidneys, that's a serious problem, because those hits can be fatal or cause serious injury.",
+    "/b OOC, staff would also notice if the 40mm was used like a taser, or to end a foot or vehicle pursuit when that could have been avoided.",
+    "/b And if LTL was spammed because a player didn't RP it, that's wrong. The right move is a report, unless a supervisor directed otherwise."
+   ],
+   [
+    "Now you're writing the report. Where was your taser, and why there?",
+    "A crowd got disorderly. What has to happen before you use OC on them?",
+    "The cuffed subject kept kicking. What did you use?",
+    "Where did you aim the beanbag or 40mm, and where would be a problem?",
+    "How far away did you have to be with the 40mm?"
+   ]
+  ],
+  [
+   [
+    "Let's do this hands on, right here next to the cruiser. I'll point at each item, you tell me what you think, and I'll fill in the rest.",
+    "/b Once we're done, look up Required Equipment in the Department Manual so you've seen it in writing."
+   ],
+   [
+    "Point to your taser. Good, that yellow X26 is in its approved holster on your off hand side, the opposite hip from your sidearm.",
+    "You've rigged it for a cross draw. A straight pull on the weak side would be just as legal. Either way, with it across from the pistol, your hand can't go to the wrong one.",
+    "So who gets tased? Not the guy who just yanks his wrist back. You wrestle him. The guy pulling a switchblade or swinging a nightstick, that's who the taser is for."
+   ],
+   [
+    "Now the pepper spray. That MK 3 rides on your duty belt.",
+    "Picture a dozen people shoving outside a nightclub. Before a single burst goes into that crowd, a supervisor has to approve it.",
+    "And before you spray anyone, feel which way the air's moving, keep your own face clear, and be ready for the one guy who shrugs it off."
+   ],
+   [
+    "Feel along your belt for the key ring holder. The hobble hangs there. Motor officers tuck theirs in a pants pocket.",
+    "If our prisoner's in the back seat cuffed and still kicking at the door or at us, that's when we strap his ankles together with it."
+   ],
+   [
+    "Open the trunk with me. That bag is your general duty helmet, and it stays there for any shift you're in a car. Walking a beat or on a desk? It's in your locker.",
+    "We pull it out for something high risk, or when the dogs are running a track."
+   ],
+   [
+    "Now the stuff between your hands and your gun. Less lethal is for somebody violent or getting there, when shooting isn't justified or simply isn't needed.",
+    "You'd reach for it when wrestling them clearly won't work, or walking into arm's reach would be asking to get hurt.",
+    "And when the dust settles, if they're hurt at all, we're the ones flagging down a medic for them.",
+    "Check the 40mm launcher. Five feet is the bare minimum, you need to be beyond that. The round floats and drops, so we look past them before firing.",
+    "The beanbag shotgun is meant to make an unruly or violent person give up through pain, and it wants that same five plus feet.",
+    "Where's your point of aim? Stomach, right around the belt buckle. Blocked by something? An arm or a leg.",
+    "And never above the shoulders, never the spine, never the groin, never the kidneys. Hits there can paralyze or kill.",
+    "/b OOC, the launcher isn't your backup taser, and it's not what we use to stop a runner or a car if there's another way.",
+    "/b And if someone won't RP getting hit, we don't keep firing. We report them, unless a supervisor tells us to keep at it."
+   ],
+   [
+    "Okay, show me what stuck. Tap your taser and tell me why it's on that hip.",
+    "There's a shoving match outside a nightclub. Can you start spraying?",
+    "Prisoner's cuffed and kicking the door. What are we grabbing?",
+    "Where are you putting beanbag or 40mm rounds, and where never?",
+    "How far away do you need to be with the launcher?"
+   ]
+  ],
+  [
+   [
+    "For equipment, I'll show you what wrong looks like next to what right looks like for each piece of gear.",
+    "/b The Required Equipment section of the Department Manual covers all of this in detail. Read it later."
+   ],
+   [
+    "Wrong is your taser on the same side as your gun. Right is the X26 in an approved holster on your support side.",
+    "Right is either a cross draw or a support side draw. Wrong is any setup where you could reach for the taser and come up with your gun.",
+    "Wrong is tasing someone who's only resisting. Right is going hands on, and saving the taser for someone with an object that could seriously hurt you, like a knife or baton."
+   ],
+   [
+    "Right is your MK 3 OC on the duty belt.",
+    "Wrong is spraying a crowd on your own. Right is getting a supervisor's approval for crowd control first.",
+    "Wrong is spraying without thinking. Right is checking the wind, protecting yourself, and remembering it might not work on the person."
+   ],
+   [
+    "Right is the hobble on your belt's key ring holder, or a pants pocket for motor officers. Wrong is not knowing where it is.",
+    "Right is using it when someone keeps resisting with their legs to cause harm. Wrong is wrestling their legs for twenty minutes instead."
+   ],
+   [
+    "Wrong is a helmet rolling around your back seat. Right is the general duty helmet in its bag in the trunk, or your locker if you're not in a car.",
+    "Right is wearing it for high risk situations and K9 tracks. Wrong is wearing it on routine calls."
+   ],
+   [
+    "Right is less lethal on violent or potentially violent people, when deadly force isn't justified or necessary. Wrong is using it when hands on would work.",
+    "Right is using it when conventional tactics won't work or approaching would be unsafe.",
+    "Wrong is walking away afterward. Right is making sure they get medical attention if they need it.",
+    "Wrong is firing the 40mm up close. Right is more than five feet, and accounting for its slow, arcing round and what's behind your target.",
+    "Right is using the beanbag shotgun for pain compliance on someone unruly or violent, also from more than five feet.",
+    "Right is aiming at the navel or belt line, and the legs or arms if that's not available. Wrong is aiming high.",
+    "Wrong, and dangerous, is aiming at the head, neck, spine, groin or kidneys. Right is never aiming there, because that can kill or seriously injure someone.",
+    "/b OOC, wrong is using the 40mm as a taser or to end foot and vehicle pursuits when avoidable. Right is using it how policy describes.",
+    "/b Wrong is spamming LTL when someone won't RP it. Right is filing a report, unless a supervisor tells you otherwise."
+   ],
+   [
+    "Show me the right way. Where's your taser, and why?",
+    "A crowd's getting out of hand. What's right before using OC?",
+    "Someone's cuffed and still kicking. What's right?",
+    "Where's right to aim the beanbag or 40mm, and where's wrong?",
+    "What's the right distance for the 40mm?"
+   ]
+  ],
+  [
+   [
+    "Day one as a P1, my FTO did a gear inspection on me before we even left the lot, and I flunked most of it. Here's that inspection, answers included.",
+    "/b That same night he made me read Required Equipment in the Department Manual. Do the same."
+   ],
+   [
+    "Strike one, my taser was holstered right next to my pistol. He moved it on the spot. The X26 belongs in an approved holster on your off side.",
+    "He let me pick between a cross draw and a weak side draw, but he made it clear the gun side was never an option. In a panic, your hand goes for whatever's closest.",
+    "Strike two came on my second shift, when I nearly zapped a guy who was only tugging his arm away. He grabbed my wrist. Pulling away gets wrestled. A knife or a club gets the taser."
+   ],
+   [
+    "Strike three, I'd left my pepper spray in the cupholder. He clipped the MK 3 onto my duty belt himself.",
+    "Then he told me about an officer who emptied a can into a concert crowd without asking anyone. For crowds, a supervisor has to sign off first.",
+    "He also made me promise to check the breeze, keep myself out of the mist, and never assume it'll drop someone. He'd soaked himself once and never forgot it."
+   ],
+   [
+    "Strike four, I didn't know what a hobble was. It hangs from the key ring holder on your belt. Motor guys keep it in a trouser pocket.",
+    "He showed me you put it on someone who keeps flailing their legs to break things or hurt people. It binds their ankles so they quit."
+   ],
+   [
+    "Strike five, my helmet was back in my locker while I was driving a patrol car. He said it rides bagged in the trunk whenever you've got a car, and only lives in the locker when you don't.",
+    "It doesn't come out for regular calls. High risk incidents and K9 tracks, that's it."
+   ],
+   [
+    "After the inspection, he walked me through less lethal. It's for anyone violent or heading that way, when killing force isn't justified or isn't needed.",
+    "You go to it when your normal tactics are going to fail, or when getting close would get you hurt.",
+    "The thing he hammered hardest, if you hit somebody with it, you make sure a medic looks at them if they need it.",
+    "On the launcher, he told me to keep more than five feet of daylight. The round loafs through the air and drops, so you'd better know who's standing behind the guy.",
+    "The beanbag shotgun, he said, gets somebody unruly or violent to give up through pain, with the same five foot cushion.",
+    "He drilled me on aiming at the gut by the belt buckle, and switching to an arm or leg when the gut's covered.",
+    "And he was dead serious about this one. No head, no neck, no spine, no groin, no kidneys, because those hits cripple or kill.",
+    "/b OOC, he told me the 40mm isn't a fancy taser, and not to use it to stop a runner or a vehicle when there was another way.",
+    "/b He also said not to keep blasting someone who won't RP the hit. Report them, unless a supervisor says to keep going."
+   ],
+   [
+    "Alright, here's the inspection he gave me. Which hip is your taser on, and why?",
+    "People are getting rowdy at a concert. Can you spray them?",
+    "Prisoner's cuffed and still kicking. What comes out?",
+    "Where do your beanbag and 40mm rounds go, and where never?",
+    "How much space do you need for the launcher?"
+   ]
+  ],
+  [
+   [
+    "Each piece of gear on your belt exists because somebody needs something from you in a bad moment. So let's go through it by who needs what.",
+    "/b The Department Manual's Required Equipment section has the official version. Read it after."
+   ],
+   [
+    "Your partner needs you to never confuse your taser and your gun. So the X26 goes in an approved holster on your support side.",
+    "Cross draw or support side draw, either works. What matters is your hand finds the right tool when everything's moving fast.",
+    "The person you're dealing with needs you to not escalate too early. If they're just resisting, they need hands on. The taser is for when they're holding something that can seriously hurt someone, like a knife or baton."
+   ],
+   [
+    "Your MK 3 OC needs to be on your duty belt, where you can reach it.",
+    "The people in a crowd need protection from getting sprayed for no reason. That's why crowd control use needs a supervisor's approval first.",
+    "And you need to protect yourself. Check the wind, think about your safety, and know it might not work on the person."
+   ],
+   [
+    "You need your hobble where you can grab it, so it's on your belt's key ring holder. Motor officers need theirs in a pants pocket.",
+    "Everyone around a kicking prisoner needs them stopped. When someone keeps resisting with their legs to cause harm, the hobble restrains them."
+   ],
+   [
+    "Your helmet needs to be protected and ready. So it stays in its bag in your trunk when you're in a car, and in your locker when you're not.",
+    "Your head needs it in high risk situations and on K9 tracks."
+   ],
+   [
+    "Sometimes a situation needs something between hands on and deadly force. That's less lethal, for violent or potentially violent people when deadly force isn't justified or necessary.",
+    "It's what you need when conventional tactics won't work, or approaching would be unsafe.",
+    "And the person needs medical attention afterward if they're hurt. Making sure they get it is on you.",
+    "The 40mm needs more than five feet of distance. And since its round is slow and arcs, the people behind your target need you to think about them.",
+    "The beanbag shotgun is for getting compliance from someone unruly or violent, and it also needs more than five feet.",
+    "The person you're shooting needs you to aim at the navel or belt line. If you can't, the legs or arms.",
+    "And they need you to never aim at the head, neck, spine, groin, or kidneys, because those hits can kill or seriously injure them.",
+    "/b OOC, the RP needs the 40mm used properly. It's not a taser replacement, and it's not for ending foot or vehicle pursuits if you can avoid it.",
+    "/b And the RP needs you not to spam LTL. If a player won't RP the effects, file a report, unless a supervisor tells you otherwise."
+   ],
+   [
+    "Let's check. Where does your partner need your taser to be, and why?",
+    "A crowd's getting out of hand. What needs to happen before you use OC?",
+    "Someone's cuffed and kicking. What does the situation need?",
+    "Where does the person need you to aim the beanbag or 40mm, and where not?",
+    "How much distance does the 40mm need?"
+   ]
+  ],
+  [
+   [
+    "Here's my list of gear tips. None of them are complicated, but every one of them has bitten somebody at some point.",
+    "/b First tip before we even start, block off time to read Required Equipment in the Department Manual."
+   ],
+   [
+    "Holster your X26 on your non shooting side. Policy wants it in an approved holster there, nowhere else.",
+    "Rig it however feels natural, cross draw or a weak side pull, as long as it's far from your pistol. Your hands get dumb under adrenaline.",
+    "Save it for weapons. A guy twisting away gets your hands. A guy with a blade, a bat or a baton gets the taser."
+   ],
+   [
+    "Keep the MK 3 clipped to your duty belt, not tossed in the car.",
+    "Crowds are a supervisor's call. Get the approval before you spray into a group.",
+    "Before every spray, know the wind, keep your face out of it, and have a backup plan for the guy it doesn't faze."
+   ],
+   [
+    "Know where your hobble is before you need it. Key ring holder on the belt, or a trouser pocket if you ride motors.",
+    "Reach for it when a prisoner won't stop kicking to hurt somebody or wreck something. It ties their legs together."
+   ],
+   [
+    "Bag your helmet and store it in the trunk whenever you have a car. Leave it in the locker the days you don't.",
+    "Strap it on for high risk calls and K9 tracks, and leave it alone otherwise."
+   ],
+   [
+    "Less lethal fills the gap between your hands and your firearm. It's for someone who's violent or turning that way, when lethal force isn't justified or needed.",
+    "Grab it when your normal tactics won't do it, or when stepping closer would put you in danger.",
+    "Never walk off after using it. If the person's hurt, see that they get treated.",
+    "Keep the 40mm out past five feet, always. Its round is a lobber, so scan behind your target before you fire.",
+    "The beanbag shotgun is for forcing compliance out of someone unruly or violent through pain. Same rule, beyond five feet.",
+    "Put rounds into the midsection near the belt. Arm or leg if the midsection's blocked.",
+    "Nothing above the collar, nothing on the spine, nothing in the groin or kidneys. Those are the spots that put people in wheelchairs or graves.",
+    "/b OOC tip, the launcher isn't a stand in for the taser, and don't use it to end a foot chase or a car chase if you have another way.",
+    "/b And if a player won't act out getting hit, put it in a report rather than firing again, unless a supervisor tells you to."
+   ],
+   [
+    "Quick check on the tips. Which hip is the taser on, and why that one?",
+    "A group of people starts getting rowdy. Spray or not?",
+    "Prisoner keeps kicking in cuffs. What do you reach for?",
+    "Where do your beanbag and launcher rounds go, and where never?",
+    "What's the minimum spacing for the 40mm?"
+   ]
+  ],
+  [
+   [
+    "I'm going to explain your gear by telling you what goes wrong when people break the rules on each piece. Every rule here came from somebody getting hurt.",
+    "/b The full rules are in the Required Equipment section of the Department Manual. Read them when you can."
+   ],
+   [
+    "Wear your taser on your gun side, and one day you'll draw a gun when you meant to draw a taser. That's why the X26 goes in an approved holster on your support side.",
+    "Cross draw or support side draw doesn't matter. Being on the opposite side from your gun is what matters.",
+    "Tase someone who was just resisting, and you've used too much force. That's why it doesn't replace hands on. It's for someone holding something that can seriously hurt you, like a knife or baton."
+   ],
+   [
+    "Your MK 3 OC goes on your duty belt, so it's there when you need it.",
+    "Spray a crowd without approval, and you've just hit a bunch of people who did nothing. That's why crowd control use needs a supervisor's approval.",
+    "Spray into the wind, and it's in your face. Assume it always works, and you'll be surprised by the guy who walks through it. So check the wind, protect yourself, and plan for it failing."
+   ],
+   [
+    "Forget where your hobble is, and you'll be holding a kicking prisoner's legs for half an hour. It's on your belt's key ring holder, or a pants pocket for motor officers.",
+    "Let someone keep kicking, and they'll hurt someone or break something. That's why you use the hobble when someone keeps resisting with their legs."
+   ],
+   [
+    "Leave your helmet loose in the car, and it gets damaged or lost. It goes in its bag in the trunk when you're in a car, and in your locker when you're not.",
+    "It's for high risk situations and K9 tracks, because that's when your head's actually in danger."
+   ],
+   [
+    "Use less lethal when you didn't need it and you've escalated for no reason. Use deadly force when less lethal would've worked, and someone's dead who didn't need to be. Less lethal is for violent or potentially violent people when deadly force isn't justified or necessary.",
+    "It fills the gap when regular tactics won't work, or when approaching would be unsafe.",
+    "Walk away from someone you hit with it, and they might be badly hurt with nobody noticing. That's why you make sure they get medical attention.",
+    "Fire the 40mm too close, and you can seriously injure someone. Ignore the arc, and you can hit someone behind them. So more than five feet, and check your backdrop.",
+    "The beanbag shotgun is for pain compliance on someone unruly or violent. Fire it too close and it does real damage, so more than five feet there too.",
+    "Aim high, and you risk the head. That's why you aim at the navel or belt line, or the legs or arms if that's not available.",
+    "Hit the head, neck, spine, groin or kidneys, and someone can die or be permanently hurt. So never aim there.",
+    "/b OOC, use the 40mm as a taser or to end pursuits, and you're misusing it. Don't, if you can avoid it.",
+    "/b Spam LTL, and the RP falls apart. If a player won't RP the effects, file a report instead, unless a supervisor tells you otherwise."
+   ],
+   [
+    "Okay, let's see if the reasons stuck. Where's your taser, and what happens if it's on the wrong side?",
+    "A crowd's getting out of hand. What has to happen before you use OC, and why?",
+    "Someone's cuffed and kicking. What do you use?",
+    "Where do you aim the beanbag or 40mm, and what happens if you aim wrong?",
+    "How close is too close for the 40mm?"
+   ]
+  ],
+  [
+   [
+    "Equipment questions come up a lot with new officers, so I'll go through the usual ones and answer them as we go. That'll cover this whole checklist item.",
+    "/b If you ever want to double check me, Required Equipment in the Department Manual has every answer."
+   ],
+   [
+    "People always ask, what hip does the taser ride on? Your off hand hip. The X26 sits in an approved holster over there.",
+    "Next is usually, does it matter how I set it up? Not really, cross draw or weak side draw are both fine. The only rule is keeping it away from your gun so you can't mix them up.",
+    "Then, can I tase someone who won't give me their hands? Not for that alone. Fighting you gets handled physically. A person armed with a blade or a club is who it's meant for."
+   ],
+   [
+    "Where does pepper spray go? The MK 3 clips onto your duty belt.",
+    "What about a crowd that's getting out of hand? You need a supervisor to approve OC on a crowd before you use it.",
+    "Anything to watch out for? The breeze, keeping yourself out of the cloud, and the fact that some people walk right through it."
+   ],
+   [
+    "Where's the hobble kept? Hanging from your key ring holder. Motor officers carry it in a trouser pocket.",
+    "When would I need it? When a prisoner keeps kicking to damage something or hurt someone. It cinches their legs together."
+   ],
+   [
+    "Where do I keep my helmet? Bagged up in the trunk whenever you've got a car, and in your locker whenever you don't.",
+    "When do I actually wear it? For high risk incidents and when you're on a K9 track."
+   ],
+   [
+    "What's less lethal meant for? Someone violent or ramping up to it, in a situation where lethal force isn't justified or isn't needed.",
+    "How do I know when? Your usual tactics are going to fail, or getting close enough to grab them would put you in danger.",
+    "Is there anything I owe them after? Yes. If they're hurt, get them medical care. That responsibility is yours.",
+    "How close is too close with the 40mm? Five feet or less. The round travels slowly and drops, so look past your target too.",
+    "What's the beanbag shotgun for? Getting someone unruly or violent to comply through pain, also fired from beyond five feet.",
+    "What should I aim for? Their stomach near the beltline. If that's blocked, an arm or a leg.",
+    "What's off limits? The head, neck, spine, groin and kidneys, because a hit there can kill or permanently injure.",
+    "/b Are there OOC rules? The launcher doesn't replace the taser, and it isn't for stopping runners or fleeing cars when there's another option.",
+    "/b What if a player won't RP the hit? Don't keep firing at them. Report it, unless a supervisor tells you otherwise."
+   ],
+   [
+    "My turn to ask. What hip is your taser on, and why?",
+    "A crowd's starting to get unruly. Can you use pepper spray?",
+    "Cuffed prisoner keeps kicking. What's the tool?",
+    "Where's your aim point for the beanbag or launcher, and where's off limits?",
+    "What's the minimum distance for the 40mm?"
+   ]
+  ]
+ ]
+}
