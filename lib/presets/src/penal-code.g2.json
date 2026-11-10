@@ -1,0 +1,703 @@
+{
+ "topic": "penal-code",
+ "headings": [
+  "Opening",
+  "Categories of crime",
+  "Classes A, B and C",
+  "The second page of the penal code",
+  "The Legislation Index",
+  "Check for understanding"
+ ],
+ "variants": [
+  [
+   [
+    "Here's the deal with the penal code. It's the backbone of this whole job. Whatever you enforce out there, the authority for it starts in these pages.",
+    "Don't stress about remembering charge numbers. What actually keeps you out of trouble is knowing how it's arranged, so you can pull up what you need fast."
+   ],
+   [
+    "The code splits offenses into three tiers depending on how bad they are. You've got infractions, then misdemeanors, then felonies, and how you handle each one depends on its tier.",
+    "Infractions are the minor stuff. Think an expired registration or cutting across two lanes without signaling. The driver gets cited, pays the fine, and goes on with their day. No cell.",
+    "Misdemeanors are where actual criminal conduct starts, though on the lighter side. Lifting a pack of batteries from a store, or a neighbor screaming in the street late at night.",
+    "Felonies are at the top. Armed robbery, assault with a weapon, stealing something big like a car, homicide. The harshest punishments are here, and those suspects get booked.",
+    "Here's the practical difference for you. Anything at the infraction or misdemeanor tier, you have discretion. If arresting doesn't fit the situation, you can choose not to.",
+    "Felonies don't work like that. Once you hold probable cause on one, the person is taken into custody. There's no deciding.",
+    "Keep in mind that discretion isn't free. A bad call that ends with someone injured is going to get traced back to the officer who made it."
+   ],
+   [
+    "On top of the tier, the code gives every offense a class. It's either A, B or C.",
+    "Within a tier, A sits at the top for seriousness, B is the middle ground, and C is the lightest. It works identically for felonies and misdemeanors.",
+    "You'll recognize them by how they're written. F(B) 303 Grand Theft, or M(C) 304 Petty Theft. That's the tier, the class in parentheses, the section number, then the name.",
+    "Get the class right, because that's what sets the punishment. Pick wrong, and someone's sentence is wrong because of you.",
+    "The code lets you raise repeated offenses too. If someone commits the same Class C misdemeanor three times in one incident, that can become one Class B. Three Class B's can become a Class A.",
+    "Two Class A misdemeanors are allowed to go up to a Class B felony. Felonies move the same way, three Class C's up to B, three Class B's up to A.",
+    "You decide whether to upgrade. Whatever you decide, if you upgrade, the reason goes in your report."
+   ],
+   [
+    "New officers tend to live on page one, since that's where every charge is listed. Don't make that mistake. Page two carries just as much weight.",
+    "Page one says what people can't do. Page two governs everything around it. How sentences work, procedure, arrest powers, warrants, and the defenses a person can use.",
+    "When it comes to charging, each separate act can get its own charge. You just can't charge one act twice if one of those charges already completely includes the other.",
+    "Felonies carried out on behalf of a gang get extra time added through gang enhancements. Suspects caught violating parole or probation have their criminal points doubled.",
+    "There's the Alien Detention Clause for people we can't identify, period. When every way of figuring out who they are has been tried, they get held as a John Doe until we know.",
+    "That doesn't cover someone being stubborn. If we've already identified the person and they won't say their name, it's resisting, not alien detention.",
+    "Page two also defines a peace officer, and makes clear our jurisdiction is the whole state. Wherever a crime has happened, we can act on it.",
+    "Your arrest authority comes from three places. A warrant, probable cause that a crime occurred while you were present, or probable cause that the person committed a felony.",
+    "To carry out the arrest or stop someone escaping, you're allowed reasonable force, and nothing says you have to retreat because the person is resisting.",
+    "A private citizen is allowed to detain somebody who commits a felony in their presence, but they have to contact police right away. If we arrest, our paperwork includes that citizen's name.",
+    "Two more in that area. The 48 hour investigative hold, and shopkeeper's privilege, which gives store staff the right to detain a shoplifter for a reasonable time.",
+    "For warrants, a judge issues both arrest and search warrants once there's a sworn statement showing probable cause. A search warrant that goes 10 days without being served is void.",
+    "Electronic surveillance warrants have a 30 day life, and they can only run longer with an extension.",
+    "Page two also lists the defenses. Self defense, defense of others, necessity, duress and entrapment. Knowing them helps you see when a person might not be guilty.",
+    "For us, entrapment is the one to understand. When an officer pressures or deceives someone who'd normally obey the law into a crime they wouldn't have done, there's no conviction.",
+    "The officer safety title puts a legal foundation under your everyday work. Detentions based on RS, Terry frisks, exigent circumstances, plain view, and searches by consent.",
+    "Consent can be withdrawn at any point, and when it is, you stop. Anything you'd found up to that moment is still valid.",
+    "Page two also states that government employees on duty can be recorded whenever. If you're being filmed, it's legal, so stay focused on the work.",
+    "Road safety is the final title. We're exempt from traffic laws only when responding to an emergency with lights activated, and we still have to drive with due regard for others.",
+    "It also handles impounds. A vehicle can be impounded if it was used in a crime or its owner was arrested, or if its owner has four or more traffic fines within a week.",
+    "Right of way is covered there, and so is implied consent. A driver arrested for DUI has consented to a breath test at the station already, and refusing it is a crime on its own.",
+    "A blood sample takes a warrant or exigent circumstances. Field sobriety tests are voluntary, and a person refusing them hasn't committed a crime.",
+    "So when you aren't sure if you're allowed to do something, check page two first. Usually that's where you'll find it."
+   ],
+   [
+    "The penal code is only one law among many. The state has a long list of other laws, and every one of them shows up in the San Andreas Legislation Index.",
+    "/b The index is posted on the forums under San Andreas State Laws, and both penal code pages are there with it.",
+    "The index is where every state law is laid out together. The constitution, each code, and all the acts the legislature has approved.",
+    "Some entries have nothing to do with patrol, things like spending bills and street name changes. Others directly shape how we're allowed to enforce the law.",
+    "The penal code tells you the crime, but other laws often decide the rules you have to follow around it. That's why officers who don't know them end up with bad arrests and lost cases.",
+    "The SHAFT Act is one you'll use a lot. It's the firearms law for the state, and it covers licensing, carrying and handling of guns. Any call with a firearm, that's your reference.",
+    "The Electronic Surveillance and Privacy Act controls wiretapping, tracking and every kind of monitoring, and none of it is allowed without the correct warrant.",
+    "The Health and Safety Code is what involuntary evaluations come from, used when a person's mental state makes them a danger to themselves or to other people.",
+    "Others you'll come across include the STEP Act, which handles gangs and defines gang enhancements, the drug law, and the STREETS Act, which covers traffic.",
+    "You don't need to go through all of it tonight. What I want is for you to check the index on any call involving guns, surveillance, mental health, gangs or drugs.",
+    "Laws also get changed or taken off the books. When you're unsure if one still applies, verify it in the index."
+   ],
+   [
+    "Alright, show me what you've got. What are the three tiers of crime, and which ones give you discretion?",
+    "Is a Class A misdemeanor more serious than a Class C misdemeanor, or less? And what does F(B) stand for?",
+    "You've got someone refusing their name, but you already know who they are from their ID. Do you use the Alien Detention Clause?",
+    "Where do you go to look up how many days a search warrant is valid?",
+    "You've got a guy with a gun and you're unsure if he's allowed to carry it. Which law besides the penal code do you check?"
+   ]
+  ],
+  [
+   [
+    "When I teach the penal code, I boil it down to three questions you ask yourself on every call. What tier is it, what class is it, and what does page two say about how I handle it.",
+    "Plus a bonus question, which is whether some other state law applies. We'll get to that at the end. And no, you don't need any of this memorized word for word."
+   ],
+   [
+    "Question one is the tier. Every offense is an infraction, a misdemeanor, or a felony, and which one depends on how harmful it is.",
+    "If your answer is infraction, you're probably dealing with traffic. Someone drove through a stop light or parked on a hydrant. Write the citation, they pay a fine, nobody goes to jail.",
+    "If your answer is misdemeanor, you're dealing with a crime, but a low level one. A shoplifted bottle of wine is petty theft. Two drunks shouting outside a bar is disturbing the peace.",
+    "If your answer is felony, you've got something serious. A stabbing, a holdup, a stolen car worth a lot, a killing. The penalties are the heaviest there are, and that person is getting booked.",
+    "The reason question one comes first is discretion. Infraction or misdemeanor, and you're allowed to decide an arrest isn't needed.",
+    "Felony, and the decision's already made for you. With probable cause, they're going to jail.",
+    "And whenever you do use that discretion, think it through. If you release someone and they end up hurting a person, you'll be explaining yourself."
+   ],
+   [
+    "Question two is the class. Each offense, inside its tier, has a class of A, B or C.",
+    "A is the most serious of the three, C is the least, and B is in the middle. Doesn't matter if it's a misdemeanor or a felony, the scale's the same.",
+    "The charge itself shows you both answers at once. M(C) 304 Petty Theft means misdemeanor tier, class C. F(B) 303 Grand Theft means felony tier, class B. Then the number and the name.",
+    "This question matters because class determines the punishment. If your answer's wrong, the sentence is wrong.",
+    "Sometimes the answer to question two changes. Three counts of one Class C misdemeanor in the same incident can be upgraded to a single Class B, and three Class B's to a Class A.",
+    "Two Class A misdemeanors can go even higher, to a Class B felony. Felonies upgrade on the same rule, three C's to a B and three B's to an A.",
+    "If you choose to upgrade, which is up to you, you document it in your report."
+   ],
+   [
+    "Question three is what page two says. A lot of new cops never ask this one, because page one, the charge list, feels like enough. It isn't.",
+    "Page one answers what's a crime. Page two answers how you deal with it. Sentencing, procedure, arresting, warrants, and the legal defenses.",
+    "Ask it when you're stacking charges. Every separate act can be its own charge, but if one charge fully covers another, you only charge the one act once.",
+    "Ask it on a gang case, because felonies committed for a gang carry gang enhancements that add time. Ask it when the suspect's on parole or probation, because their criminal points get doubled.",
+    "Ask it when nobody can figure out who your suspect is. If every attempt to ID them fails, the Alien Detention Clause lets you hold them as John Doe until they're identified.",
+    "And ask it when someone simply won't say their name, but you already know it. Page two's answer is resisting, not alien detention.",
+    "Ask it when you're out of the city. Page two defines what a peace officer is and says our authority applies wherever in the state the crime was committed.",
+    "Ask it before you arrest. The answer is you can arrest with a warrant, with probable cause of a crime committed in your presence, or with probable cause of a felony.",
+    "Ask it when they resist. You're permitted reasonable force to complete the arrest or stop an escape, and you aren't required to retreat.",
+    "Ask it when a citizen hands you a suspect. Citizens can detain for a felony committed in their presence, they must call police right away, and you list that citizen in your paperwork.",
+    "Ask it on a long investigation or a store call. Page two has the 48 hour investigative hold, and shopkeeper's privilege for stores holding shoplifters a reasonable amount of time.",
+    "Ask it about warrants. A judge issues arrest and search warrants based on sworn probable cause, and a search warrant goes void if it isn't served within 10 days.",
+    "Ask it on surveillance. Electronic surveillance warrants last 30 days, and an extension is needed to go past that.",
+    "Ask it when a suspect claims they had a reason. Page two lists self defense, defense of others, necessity, duress and entrapment, so you can recognize when someone might not be guilty.",
+    "Ask it about your own tactics too. Entrapment means if a cop coerces or tricks a normally lawful person into a crime they'd never otherwise commit, that person can't be convicted.",
+    "Ask it on every stop. The officer safety title covers RS detentions, Terry frisks, exigent circumstances, plain view, and consent searches.",
+    "Ask it when consent gets pulled. Consent can be revoked at any time, which ends the search, but what you found before is still usable.",
+    "Ask it when a camera comes out. Page two says government employees can be recorded at all times while on duty, so you keep doing your job.",
+    "Ask it before you drive code three. The exemption from traffic laws only applies on an emergency response with lights on, and you still have to show due regard for others.",
+    "Ask it before you tow a car. Impounds are allowed for a vehicle used in a crime, a vehicle whose owner was arrested, or an owner with four or more traffic fines in a week.",
+    "Ask it on a DUI. Page two covers right of way and implied consent, meaning anyone arrested for DUI already agreed to a breath test at the station, and refusing is a crime.",
+    "Ask it before drawing blood. Blood requires a warrant or exigent circumstances, and field sobriety tests are voluntary, so refusing those isn't a crime.",
+    "That's why question three never gets skipped. Most of what you're unsure you can do, page two answers."
+   ],
+   [
+    "Now the bonus question, whether another law applies. The penal code isn't everything. The state has many more laws, and they're all catalogued in the San Andreas Legislation Index.",
+    "/b Look on the forums under San Andreas State Laws. The index and both pages of the penal code are all posted there.",
+    "The index lists all state law in one place, from the constitution to each code to every act passed by the legislature.",
+    "A fair amount of it never comes up on patrol, like budgets and renamed streets. But some of it changes what you can and can't do.",
+    "You ask the bonus question because the penal code gives you the charge, while these laws frequently give you the rules. Skip it, and arrests fall apart.",
+    "Answer yes when there's a gun involved, because the SHAFT Act is the state's firearms law. It sets the rules for licensing, carrying and handling.",
+    "Answer yes when someone wants to monitor a suspect, because the Electronic Surveillance and Privacy Act governs wiretaps and tracking, and each needs the correct warrant.",
+    "Answer yes when someone's mentally unwell and a danger to themselves or others, because involuntary evaluations come from the Health and Safety Code.",
+    "Answer yes on gang calls, drug calls and traffic too. There's the STEP Act, which also defines the gang enhancements, the drug law, and the STREETS Act.",
+    "You don't have to read all of it tonight. Just ask the bonus question whenever a call involves guns, surveillance, mental health, gangs or drugs.",
+    "And remember the answer can change, since laws get amended and repealed. The index tells you what's in effect."
+   ],
+   [
+    "Let's run your three questions. What are the three tiers of crime, and on which ones do you get discretion?",
+    "Class A or Class C misdemeanor, which is more serious? And what does F(B) mean?",
+    "A suspect won't give you his name, but you've already identified him from his ID. Does the Alien Detention Clause apply?",
+    "Where's the place to check how long a search warrant lasts?",
+    "You run into a man carrying a gun and don't know if he's legal. Bonus question, which law outside the penal code are you looking at?"
+   ]
+  ],
+  [
+   [
+    "I like to think of the penal code as a map of the city. You don't need to know every street by heart, you just need to know how to read the map.",
+    "So I'm not asking you to memorize charges. I want you able to find your way around it, so you know which neighborhood an answer lives in."
+   ],
+   [
+    "The map has three districts, sorted by how much damage happens there. Infractions, misdemeanors and felonies.",
+    "The quiet district is infractions, and most traffic violations live there. Someone doing 50 in a 35 on Vinewood Boulevard gets a ticket and a fine. Nobody leaves that district in handcuffs.",
+    "The middle district is misdemeanors. These are crimes, but small ones. Someone swiping a hat off a rack downtown, or a party crowd screaming in the street at 4am.",
+    "The rough district is felonies. Car theft, armed robbery, a stabbing, a murder. Those come with the biggest penalties, and every one of them ends at booking.",
+    "Here's why the districts matter. In the quiet and middle districts, you've got officer discretion. If an arrest doesn't make sense, the law lets you hold off.",
+    "In the rough district, you don't. If you've got probable cause for a felony, you make the arrest.",
+    "Watch your step with that discretion, though. If you let someone go and they hurt somebody down the road, it can circle back to you."
+   ],
+   [
+    "Every district also has its own blocks, labeled A, B and C. Those are the classes.",
+    "On any block, C is the mildest, B is in between, and A is the worst. A Class A misdemeanor is more serious than a Class C, and felonies follow the same layout.",
+    "The address tells you where you are. F(B) 303 Grand Theft means the felony district, block B, section 303. M(C) 304 Petty Theft means the misdemeanor district, block C, section 304.",
+    "The block decides the punishment, so if you put someone on the wrong block, you've changed their sentence.",
+    "People can also move up a block. Three of the same Class C misdemeanor in one instance can go up to a Class B, and three Class B's to a Class A.",
+    "Two Class A misdemeanors can even move districts, up to a Class B felony. Felonies move blocks the same way, three C's to a B, three B's to an A.",
+    "Moving someone up is your decision, but any upgrade gets documented in your report."
+   ],
+   [
+    "Most new officers only ever look at the front of the map, page one, where the charges are. But the back of the map is page two, and it's the legend that explains how everything works.",
+    "Page one shows what's illegal. Page two explains the rules of the road. Sentencing, procedure, arrests, warrants and defenses.",
+    "On sentencing, every separate act gets its own charge. But if one charge completely covers another, you don't charge the same act twice.",
+    "Felonies done for a gang get gang enhancements, which add time. And for anyone on parole or probation who violates it, criminal points get doubled.",
+    "The Alien Detention Clause is for someone who's off the map entirely. If they can't be identified after every option is used, they're held as a John Doe until we figure out who they are.",
+    "If you already know exactly who they are and they just won't give their name, they're not off the map. That's resisting.",
+    "Page two also says who counts as a peace officer, and your map covers the entire state. Wherever a crime was committed, your authority goes with you.",
+    "The routes to an arrest are a warrant, probable cause of a crime committed in your presence, or probable cause of a felony.",
+    "You can use reasonable force to make the arrest or prevent an escape, and you aren't required to retreat if the person resists.",
+    "Civilians can make citizen's arrests for a felony done in their presence, and they have to notify police immediately. If we arrest, that citizen is named in our paperwork.",
+    "Same part of the map has the 48 hour investigative hold, and shopkeeper's privilege, which lets stores hold a shoplifter for a reasonable time.",
+    "Warrants are issued by a judge on a sworn statement of probable cause. A search warrant has an expiration date, and if it isn't served in 10 days, it's void.",
+    "Electronic surveillance warrants expire after 30 days, and anyone needing longer has to request an extension.",
+    "The legend lists defenses too, so you can recognize when someone might not be guilty. Self defense, defense of others, necessity, duress and entrapment.",
+    "Entrapment is where we can steer people wrong. If an officer pressures or fools a normally law abiding person into a crime they'd never commit, they can't be convicted.",
+    "There's an officer safety section that marks out the tools you already use. RS detentions, Terry frisks, exigent circumstances, plain view and consent searches.",
+    "Consent can be revoked at any moment, and when it is, the search stops. Whatever you found before then still holds up.",
+    "The legend also says government employees can be recorded on duty at all times. If someone films you, carry on with the job.",
+    "The road safety section is the last on the legend. We're only exempt from traffic laws when responding to an emergency with lights on, and even then we owe others due regard.",
+    "Impounds are marked there too. A car used in a crime, or whose owner was arrested, can be impounded, and so can the car of someone with four or more traffic fines in a week.",
+    "That section also covers right of way and implied consent. A person arrested for DUI already agreed to a breath test at the station, and refusing is a crime in itself.",
+    "Blood takes a warrant or exigent circumstances, and field sobriety tests are voluntary. Refusing them is not a crime.",
+    "So whenever you're lost on whether you're allowed to do something, flip the map over. The legend on page two usually has the answer."
+   ],
+   [
+    "The penal code is just one map, though. The state has a whole atlas of other laws, and the index to that atlas is the San Andreas Legislation Index.",
+    "/b You'll find the atlas on the forums under San Andreas State Laws. Both penal code pages are in the same spot.",
+    "The index lists every state law in one place. The constitution, the codes, and every act the legislature has ever passed.",
+    "Some of those maps you'll never use, like budgets and street renamings. But some of them change the routes you're allowed to take as a cop.",
+    "The penal code points you to the charge, but other laws often lay out the rules for getting there. Officers who never open those maps make bad arrests and lose cases.",
+    "When a gun's involved, open the SHAFT Act. It's the state firearms law, covering licensing, carrying and how firearms are handled.",
+    "When anyone wants to tap a phone, track a car or monitor someone, open the Electronic Surveillance and Privacy Act. It requires the proper warrant for all of it.",
+    "When someone's mental state makes them a danger to themselves or others, open the Health and Safety Code. That's where involuntary evaluations come from.",
+    "A few more you'll pull out regularly. The STEP Act for gangs, which defines the gang enhancements, the drug law, and the STREETS Act for traffic.",
+    "You don't need the whole atlas memorized tonight. Just open the index when a call involves firearms, surveillance, mental health, gangs or drugs.",
+    "And maps get redrawn. Laws are amended and repealed, so check the index to be sure you're using a current one."
+   ],
+   [
+    "Okay, let's see if you can read the map. What are the three categories of crime, and in which ones do you have discretion?",
+    "Class A or Class C misdemeanor, which is the more serious block? And what does F(B) tell you?",
+    "Someone refuses to give their name, but you've already identified them from their ID. Is that alien detention?",
+    "Where do you check how long a search warrant is valid?",
+    "You stop someone carrying a gun and you're not sure he's allowed to. Other than the penal code, which law do you open?"
+   ]
+  ],
+  [
+   [
+    "I've trained a lot of new officers, and I've watched every one of them trip over the penal code in the same few places. So I'm going to teach it by showing you where they fell.",
+    "The first trap is thinking you need it all in your head. You don't. The officers who do well just know which part to open."
+   ],
+   [
+    "I had a trainee once who couldn't tell me what kind of offense he was looking at. Start there. The code sorts everything into three piles by how much harm is done. Infractions, misdemeanors, felonies.",
+    "Another one tried to drag a guy to jail for an illegal U turn. That's an infraction, the traffic level. The fix is a written citation and a fine, and the driver never sees the inside of a cell.",
+    "I've had rookies shrug off misdemeanors like they're nothing. They're crimes, just smaller ones. A woman stuffing makeup in her purse at the pharmacy, or a man hollering threats across the street at his neighbor.",
+    "And I've seen people go soft on felonies. Taking someone's truck, pulling a knife at an ATM, smashing a bottle over a guy's head, ending a life. Those carry the stiffest sentences, and the suspect is booked.",
+    "One trainee arrested every shoplifter he met because nobody told him he had a choice. On misdemeanors and infractions, if jail isn't called for, you're free to handle it another way.",
+    "Another let a man walk on a carjacking because the guy seemed sorry. Wrong. A felony with probable cause behind it means custody, and feelings don't change that.",
+    "The worst one I saw let a drunk go on a misdemeanor, and that drunk put someone in the hospital an hour later. The department asked her why, and she had no good answer. Judgment calls follow you."
+   ],
+   [
+    "A lot of rookies look right past the letter attached to each offense. Every one has an A, B or C.",
+    "I've even had people read it upside down. The A's are the worst offenses in their tier, the C's are the mildest, and the B's are between. Misdemeanor or felony, it's the same ladder.",
+    "Plenty can't decode a charge line either. When you read F(B) 303 Grand Theft, you're reading felony, ranked B, section 303. M(C) 304 Petty Theft is a misdemeanor ranked C, section 304.",
+    "I've seen sloppy rankings get kicked back by supervisors, and for good reason. The rank is what sets the penalty, and somebody pays it.",
+    "Trainees also miss chances to raise a charge. Catch someone doing the identical C level misdemeanor three times during one incident, and those can merge into a B. Three at B can merge into an A.",
+    "Hardly any of them know that a pair of A level misdemeanors can cross into felony territory at rank B. Felonies merge the same way, three C's up to B, three B's up to A.",
+    "And I've sent reports back because the upgrade wasn't explained. Raising a charge is optional, but if you do it, the report says so."
+   ],
+   [
+    "Here's the big one. I've met officers months into the job who never turned page one over. The charges are on the front. The back is the half they're missing.",
+    "The front tells you which acts are crimes. The back tells you the mechanics, how sentencing works, how procedures go, when arrests and warrants are proper, and what defenses exist.",
+    "I've watched a P1 charge one punch as two separate assaults. Don't. Different acts get their own charges, but a single act doesn't get hit twice when one charge already contains the other.",
+    "I've seen people forget to add a gang enhancement on a felony done for a gang, which tacks on extra time. Or miss that the suspect was on parole or probation, which doubles their criminal points.",
+    "One rookie tried holding a guy under the Alien Detention Clause after a two minute search for his name. That clause is for someone nobody can identify after every possible method. Then he's a John Doe until we know who he is.",
+    "Another tried it on a man whose license she'd already run, because he wouldn't speak. He wasn't unknown, he was being difficult, and that's resisting.",
+    "I had a trainee pull over at the city line in the middle of a chase, thinking his powers ended there. The back page says who's a peace officer, and that power reaches wherever in the state the crime occurred.",
+    "I've also seen arrests thrown out for having no basis. The three you can stand on are a warrant, probable cause for a crime you personally witnessed, or probable cause for a felony.",
+    "Some officers freeze when a suspect pulls away. You're permitted reasonable force to finish the arrest or keep them from fleeing, and resisting doesn't oblige you to step back.",
+    "One trainee didn't know what to do when a bystander pinned a burglar for him. A citizen may hold someone for a felony done in front of them, but they have to call us at once, and our report has to name them.",
+    "Same area of the page holds the 48 hour hold for investigations, plus shopkeeper's privilege, under which a store can keep a shoplifter for a reasonable time. Rookies forget both.",
+    "I've seen a search warrant go stale in someone's locker. Judges sign warrants on a sworn statement of probable cause, and a search warrant that sits unserved for 10 days is no good anymore.",
+    "Detectives have let wiretaps lapse, too. An electronic surveillance warrant dies at 30 days unless an extension gets approved.",
+    "I've watched officers ignore a suspect's explanation that was actually a legal defense. The list is self defense, defense of others, necessity, duress and entrapment. Know it, because some people aren't guilty.",
+    "And I've seen a case collapse over entrapment. When a cop leans on or deceives a person who'd normally follow the law into doing a crime they never would have, that person walks.",
+    "Some rookies second guess every pat down. Relax, the officer safety title puts it in writing. Reasonable suspicion stops, Terry frisks, exigency, plain view seizures, and consensual searches.",
+    "One kept digging after the driver said stop. Once consent is withdrawn, you're done searching. Anything you turned up before that point is still admissible.",
+    "I've had a trainee argue with a man recording him. Waste of breath. Public employees on the clock can be filmed at all times, so do the job and ignore the lens.",
+    "I've seen officers blow through intersections on a routine call. You only get a pass on traffic laws when you're heading to an emergency with your lights going, and you still have to drive safely around everyone.",
+    "A rookie once towed a car with no legal grounds. You can impound when the car was used in a crime, when its owner was just arrested, or when the owner has picked up four or more traffic fines in a week.",
+    "Some don't know implied consent, which sits right next to the right of way rules. A driver arrested for DUI already agreed to blow at the station, and refusing that is a crime by itself.",
+    "And I've seen one try to take blood with nothing. Blood takes a warrant or an emergency. Roadside sobriety tests are a request, and refusing them isn't against the law.",
+    "If you remember nothing else from this list, remember that the back page answers most of the am I allowed to questions you'll have."
+   ],
+   [
+    "The last trap is believing the penal code is the only law in the state. It's not even close. The San Andreas Legislation Index catalogs all the rest.",
+    "/b It's in the San Andreas State Laws area of the forums, posted with both penal code pages.",
+    "Open it and you'll find every state law listed, the constitution, each code, and every act that's been voted in.",
+    "Rookies glance at it, see funding bills and road renamings, and close it. But mixed in are laws that directly control how you enforce.",
+    "That's how good officers end up with tossed arrests. They knew the charge from the penal code, but missed the act that said how they were supposed to go about it.",
+    "I've seen trainees fumble gun calls because they never read the SHAFT Act. It's the state law on firearms, and it covers who can be licensed, how guns can be carried, and how they're handled.",
+    "I've seen investigations ruined because someone tracked a phone without following the Electronic Surveillance and Privacy Act. Every wiretap or tracker needs the correct warrant under it.",
+    "And I've watched rookies not know what to do with someone in a mental crisis who's a danger to themselves or others. The Health and Safety Code is where involuntary evaluations come from.",
+    "Others get missed too. The STEP Act on gangs, where gang enhancements are defined, the drug statute, and the STREETS Act on traffic.",
+    "You don't have to read every act tonight. Just don't be the officer who skips the index on a call involving guns, surveillance, mental health, gangs or drugs.",
+    "And don't trust a law you learned months ago without checking. Lawmakers rewrite and repeal things, and the index shows you what still stands."
+   ],
+   [
+    "Let's make sure you don't end up on my list. Give me the three kinds of offense, and tell me where you're allowed to use judgment.",
+    "A Class A misdemeanor next to a Class C, which one's heavier? And read F(B) back to me.",
+    "A suspect clams up about his name, but you've got his license and already know who he is. Alien Detention Clause?",
+    "How long is a search warrant good for, and where do you find that?",
+    "Last one. You find a guy with a handgun and you don't know if he's carrying legally. Which law beyond the penal code are you reaching for?"
+   ]
+  ],
+  [
+   [
+    "Instead of reading the penal code to you, I'm going to walk you through one call and show you how every part of it gets used. It's a fight call at a house on Grove Street.",
+    "You'll notice I never have to recite a charge from memory. I just know where to look, and that's the skill I want you to leave with."
+   ],
+   [
+    "We roll up to Grove Street and find three problems. A car blocking a hydrant, a guy who swiped a beer from the neighbor's cooler, and a man who hit his brother with a pipe. One of each category.",
+    "The car on the hydrant is an infraction. That's where most traffic and parking violations sit. The owner gets a citation and a fine, and he's not going anywhere in cuffs.",
+    "The beer thief is a misdemeanor. It's a crime, just a minor one, petty theft. If the neighbors were screaming and causing a scene, disturbing the peace would be the same level.",
+    "The pipe is a felony, assault with a deadly weapon. Same tier as robbery, grand theft and murder. Heaviest penalties, and he's getting booked.",
+    "Now here's where judgment comes in. The beer thief and the hydrant owner, I have discretion on. If an arrest isn't warranted, I can handle it without one.",
+    "The guy with the pipe, I don't get a choice. I have probable cause for a felony, so he's under arrest.",
+    "But say I let the beer thief go, and an hour later he's back throwing punches at the neighbor. That decision is on me, and poor discretion comes back on the officer who made it."
+   ],
+   [
+    "When I sit down to write charges for Grove Street, each one also has a class. A, B or C.",
+    "C is the least serious within the category, B is the middle, and A is the most serious. A Class A misdemeanor is heavier than a Class C, and felonies follow the same rule.",
+    "On my report, the beer thief's charge reads M(C) 304 Petty Theft. If he'd stolen the car instead, it'd be F(B) 303 Grand Theft. Category, class, code number, name.",
+    "I take the class seriously, because it decides the punishment, and these guys deserve the right one.",
+    "Say the beer thief actually took three beers from three different coolers during the same incident. Three Class C misdemeanors of the same crime can be upgraded to a Class B. Three B's can go to an A.",
+    "Two Class A misdemeanors can be upgraded to a Class B felony, and felonies upgrade the same way, three C's to a B, three B's to an A.",
+    "If I upgrade him, it's my discretion, but I have to document it in the report."
+   ],
+   [
+    "Now, to finish the call properly, I need page two. Page one gave me the charges. Page two tells me how the law works from here.",
+    "Page two covers sentencing, procedure, arrests, warrants and defenses. Everything I need to handle what comes next on Grove Street.",
+    "The pipe guy hit his brother and then broke the brother's phone. Separate acts can each be charged, but I can't charge one act twice when one charge fully covers the other.",
+    "Turns out he's a gang member and did it over gang business. That's a gang enhancement, which adds time to the felony. And he's on probation, so his criminal points get doubled.",
+    "His buddy on the porch has no ID, no record, nothing. After I've tried every way to identify him, the Alien Detention Clause lets me hold him as a John Doe until he's identified.",
+    "But the brother, whose license I already ran, refuses to say his name. That's not alien detention. That's resisting.",
+    "The pipe guy runs, and I chase him out of the city into the county. Page two defines a peace officer, and my authority covers anywhere in the state where a crime was committed.",
+    "I can arrest him because I have PC he committed a felony. The other two bases for arrest are a warrant, or PC of a crime committed in my presence.",
+    "He swings at me when I catch him. I'm allowed reasonable force to arrest him or stop him escaping, and I don't have to retreat because he's resisting.",
+    "Meanwhile, a neighbor tackled a guy who stole a purse off the porch. That's a citizen's arrest for a felony in his presence, and he called us right away. I put the neighbor's name in my paperwork.",
+    "Page two also has the 48 hour investigative hold, and shopkeeper's privilege, which lets store employees hold a shoplifter for a reasonable time. Same section.",
+    "Detectives want to search the pipe guy's house. A judge issues the search warrant based on a sworn statement of probable cause. If it isn't served within 10 days, it's void.",
+    "They also want a wiretap on his gang. Electronic surveillance warrants last 30 days and need an extension to go further.",
+    "The pipe guy says his brother swung first. Page two lists defenses so I can tell when someone might not be guilty. Self defense, defense of others, necessity, duress and entrapment.",
+    "Entrapment doesn't apply here, but it's the big one for cops. If an officer pressures or tricks a normally law abiding person into a crime they'd never commit, there's no conviction.",
+    "Everything I did on scene, detaining on RS, frisking under Terry, entering on exigency, seizing what was in plain view, and searching with consent, is backed by page two's officer safety title.",
+    "The brother let me search his car, then changed his mind. Consent can be revoked anytime, so I stopped. What I found before that is still good.",
+    "A neighbor filmed the whole thing. Government employees can be recorded on duty at all times, so I kept working.",
+    "On the drive to Grove Street, I ran lights and sirens. Road safety says we're only exempt from traffic laws responding to an emergency with lights on, and we still owe due regard to others.",
+    "I impounded the pipe guy's car, since it was used in the crime and the owner was arrested. A car whose owner has four or more traffic fines in a week can be impounded too.",
+    "If the pipe guy had been drunk driving, implied consent would mean he already agreed to a breath test at the station, and refusing would be its own crime. Right of way is in that title too.",
+    "Blood would take a warrant or exigent circumstances. Field sobriety tests are voluntary, and refusing them isn't a crime.",
+    "Everything on that call, I could've answered by checking page two. Whenever you're unsure if you're allowed to do something, that's where to look."
+   ],
+   [
+    "Even after Grove Street, the penal code wasn't the only law I used. The state has many other laws, and they're all listed in the San Andreas Legislation Index.",
+    "/b The index is on the forums under San Andreas State Laws, with both penal code pages.",
+    "The index is a complete list of state law. The constitution, the codes, and every act passed by the legislature.",
+    "Lots of it had nothing to do with Grove Street, like budgets and street names. But some of it changed how I could enforce the law there.",
+    "The penal code gave me the charges, but other laws gave me the rules. Officers who don't know them end up with bad arrests and lost cases.",
+    "The pipe guy had a pistol in his waistband too. That brought in the SHAFT Act, the state firearms law covering licensing, carrying and handling.",
+    "The detectives' wiretap fell under the Electronic Surveillance and Privacy Act, which covers wiretaps, tracking and monitoring, and needs the right warrant.",
+    "The brother's wife was so distraught she was a danger to herself. The Health and Safety Code is where involuntary evaluations come from for someone in that state.",
+    "His gang membership brought in the STEP Act, which also defines gang enhancements. The drug law and the STREETS Act for traffic come up on calls like this too.",
+    "You don't need to read all of them tonight. Just check the index when a call involves guns, surveillance, mental health, gangs or drugs, like Grove Street did.",
+    "And laws get amended and repealed, so I'd always confirm in the index that what I'm using is still current."
+   ],
+   [
+    "Okay, your turn on Grove Street. What are the three categories of crime, and on which do you have discretion?",
+    "Which is more serious, a Class A or a Class C misdemeanor? And what does F(B) mean?",
+    "The brother won't give his name, but you already know who he is from his license. Is that alien detention?",
+    "Where would you look to find out how long that search warrant is good for?",
+    "The pipe guy's carrying a gun and you're not sure he's allowed to. What law, outside the penal code, do you check?"
+   ]
+  ],
+  [
+   [
+    "I teach the penal code as a set of if this, then that rules. If you can follow the logic, you can work out almost any situation on the street.",
+    "If you're worried about memorizing it, then stop worrying. Nobody does. You only need to know where to turn."
+   ],
+   [
+    "If you're sorting an offense, then you've got three choices. Infraction, misdemeanor or felony, depending on how serious it is.",
+    "If it's an infraction, then it's probably traffic, like a car with no front plate. Then you issue a citation, they pay a fine, and they don't go to jail.",
+    "If it's a misdemeanor, then it's a crime, but a lower level one. Then you're looking at something like a teenager pocketing earbuds, or a resident yelling and banging on doors at night.",
+    "If it's a felony, then it's serious. A gas station robbery, a stolen pickup, a beating with a crowbar, a murder. Then the penalties are the heaviest, and the suspect gets booked.",
+    "If it's an infraction or misdemeanor, then you have discretion. Then you can decide not to arrest when it isn't warranted.",
+    "If it's a felony and you have probable cause, then there's no decision. Then they're arrested.",
+    "If you use discretion badly and somebody ends up hurt, then expect it to come back on you."
+   ],
+   [
+    "If you know the category, then you still need the class. Then it's A, B or C.",
+    "If it's A, then it's the most serious in that category. If it's C, then it's the least. If it's B, then it's in the middle. That holds for felonies and misdemeanors.",
+    "If you see F(B) 303 Grand Theft, then that's a felony, class B, code 303. If you see M(C) 304 Petty Theft, then it's a misdemeanor, class C, code 304.",
+    "If the class is wrong, then the punishment is wrong, because the class is what decides it.",
+    "If someone commits the same Class C misdemeanor three times in one instance, then you can upgrade it to a Class B. If it's three Class B's, then you can upgrade to an A.",
+    "If there are two Class A misdemeanors, then they can become a Class B felony. If it's felonies, then it's three C's to a B and three B's to an A.",
+    "If you choose to upgrade, then you write it in your report. It's your call either way."
+   ],
+   [
+    "If you only read page one, then you've only read the charges. Then you're missing page two, which is just as important.",
+    "If page one is what's illegal, then page two is how the law operates. Then that means sentencing, procedure, arrests, warrants and defenses.",
+    "If someone commits separate acts, then each can be charged. If one charge already covers another completely, then you don't charge that act twice.",
+    "If a felony was done for a gang, then a gang enhancement adds time. If the suspect broke parole or probation, then their criminal points double.",
+    "If you truly can't identify someone after trying everything, then the Alien Detention Clause lets you hold them as a John Doe until they're identified.",
+    "If you already know who they are and they won't say their name, then it isn't alien detention. Then it's resisting.",
+    "If you're wondering about jurisdiction, then page two defines peace officers. Then your authority reaches anywhere in the state where a crime was committed.",
+    "If you have a warrant, then you can arrest. If you have PC that a crime happened in your presence, then you can arrest. If you have PC of a felony, then you can arrest.",
+    "If they resist, then you may use reasonable force to arrest them or stop an escape. Then you also don't have to retreat.",
+    "If a citizen sees a felony, then they can detain the person. Then they must notify police immediately, and if we arrest, then that citizen is named in our paperwork.",
+    "If you need more time on an investigation, then there's the 48 hour hold. If a store catches a shoplifter, then shopkeeper's privilege lets them detain for a reasonable time.",
+    "If you need a warrant, then a judge issues it based on a sworn statement of probable cause. If a search warrant isn't served in 10 days, then it's void.",
+    "If it's an electronic surveillance warrant, then it lasts 30 days. If they need longer, then they need an extension.",
+    "If a suspect gives you a reason for what they did, then think about the defenses. Self defense, defense of others, necessity, duress and entrapment.",
+    "If an officer pushed or tricked a normally law abiding person into a crime they'd never have committed, then that's entrapment. Then they can't be convicted.",
+    "If you're unsure whether your stop tactics are legal, then the officer safety title backs RS detentions, Terry frisks, exigency, plain view and consent searches.",
+    "If someone revokes consent, then the search stops. If you found something before that, then it still counts.",
+    "If someone films you on duty, then that's legal, since government employees can be recorded at all times. Then you keep working.",
+    "If you're responding to an emergency with lights on, then you're exempt from traffic laws. If you're not, then you aren't. Either way, you drive with due regard for others.",
+    "If a car was used in a crime or the owner was arrested, then it can be impounded. If the owner has four or more traffic fines in a week, then it can be impounded too.",
+    "If someone's arrested for DUI, then implied consent means they already agreed to a breath test at the station. If they refuse, then that's a crime. Right of way is in that title too.",
+    "If you want blood, then you need a warrant or exigent circumstances. If they refuse field sobriety tests, then nothing, since those are voluntary.",
+    "If you're ever unsure whether you can do something, then check page two first."
+   ],
+   [
+    "If the penal code doesn't answer it, then another law might. Then you check the San Andreas Legislation Index, which lists them all.",
+    "/b If you want to find it, then go to the forums under San Andreas State Laws. Both penal code pages are there too.",
+    "If you open it, then you'll see the constitution, the codes and every act the legislature has passed.",
+    "If the act is about a budget or a street name, then you can skip it. If it affects enforcement, then you need to know it.",
+    "If you only know the charge and not the rules around it, then you're risking a bad arrest and a lost case.",
+    "If there's a gun involved, then check the SHAFT Act. Then you'll find the rules on licensing, carrying and handling.",
+    "If someone wants to wiretap, track or monitor, then the Electronic Surveillance and Privacy Act applies, and then they need the proper warrant.",
+    "If a person's mental state makes them a danger to themselves or others, then the Health and Safety Code covers involuntary evaluations.",
+    "If it's gangs, then check the STEP Act, which defines gang enhancements. If it's drugs, then the drug law. If it's traffic, then the STREETS Act.",
+    "If you're thinking you need to read all of it tonight, then don't. If a call involves guns, surveillance, mental health, gangs or drugs, then check it.",
+    "If you're not sure a law is still in effect, then check the index, because laws get amended and repealed."
+   ],
+   [
+    "If you've followed the logic, then these are easy. What are the three categories of crime, and which ones allow discretion?",
+    "If you compare a Class A and Class C misdemeanor, then which is more serious? And what does F(B) mean?",
+    "If a suspect won't give his name but you've already identified him from his ID, then is it alien detention?",
+    "If you need to know how long a search warrant lasts, then where do you look?",
+    "If you find someone carrying a gun and you're not sure he's allowed, then what law outside the penal code do you check?"
+   ]
+  ],
+  [
+   [
+    "The penal code makes the most sense when you compare its pieces side by side, so that's how we'll do it. This versus that, all the way through.",
+    "Memorizing it versus knowing your way around it? The second one wins every time. That's what we're aiming for."
+   ],
+   [
+    "Three categories, and the difference between them is seriousness. Infractions versus misdemeanors versus felonies.",
+    "Infraction versus misdemeanor. An infraction is usually traffic, like an unsignaled lane change, and ends in a citation and a fine with no jail. A misdemeanor is an actual crime.",
+    "Misdemeanor versus felony. A misdemeanor is a lesser crime, like taking a candle from a gift shop or a loud brawl of words on a street corner. A felony is something like armed robbery or murder.",
+    "And felonies versus everything else. Grand theft, assault with a deadly weapon, robbery, homicide carry the heaviest penalties, and the person always gets booked.",
+    "Discretion versus no discretion. On infractions and misdemeanors, you can choose not to arrest if it isn't warranted.",
+    "On felonies versus those two, the difference is clear. Probable cause for a felony means an arrest, no choice.",
+    "Good discretion versus poor discretion. The good kind keeps people from being jailed for nothing. The poor kind gets someone hurt and lands on you."
+   ],
+   [
+    "Category versus class. The category is the broad tier, and the class is the rank inside it, A, B or C.",
+    "A versus C. A is the most serious and C is the least, with B in between. So a Class A misdemeanor is worse than a Class C, and felony classes compare the same way.",
+    "F(B) 303 Grand Theft versus M(C) 304 Petty Theft. One's a felony, class B, the other's a misdemeanor, class C. Each one ends with its code number and name.",
+    "Right class versus wrong class. The class sets the punishment, so getting it wrong means someone's sentence is wrong.",
+    "Three Class C misdemeanors versus one Class B. When the same crime is committed three times in one instance, they can be upgraded into the B. Three Class B's can become an A.",
+    "Two Class A misdemeanors versus a Class B felony. Those two can be upgraded into the felony. Felonies themselves go three C's to a B, three B's to an A.",
+    "Upgrading versus leaving it. Either is your discretion, but upgrading means documenting it in your report."
+   ],
+   [
+    "Page one versus page two. Page one is where the charges live, and most new officers stop there. Page two is equally important.",
+    "What versus how. Page one tells you what's illegal, and page two tells you how the law works. Sentencing, procedure, arrests, warrants, and defenses.",
+    "Separate acts versus the same act. Separate acts can each be charged, but you can't charge one act twice when one charge fully covers the other.",
+    "Ordinary felony versus a gang felony. A felony committed for a gang picks up a gang enhancement and more time. A suspect violating parole or probation versus one who isn't gets criminal points doubled.",
+    "Unidentifiable versus uncooperative. Someone who can't be identified after every option has been tried is held as a John Doe under the Alien Detention Clause until identified.",
+    "Someone we already identified who just won't give a name is different. That's resisting, not alien detention.",
+    "City versus state. Page two defines peace officers, and our authority isn't limited to the city. It covers anywhere in the state a crime has been committed.",
+    "Lawful arrest versus unlawful. Lawful means a warrant, PC of a crime committed in your presence, or PC of a felony.",
+    "Reasonable force versus retreating. You can use reasonable force to arrest or prevent an escape, and you don't have to retreat when someone resists.",
+    "Officer arrest versus citizen's arrest. A citizen can detain for a felony committed in their presence and must notify police immediately. If we arrest, that citizen is named in our paperwork.",
+    "Holding versus releasing. Page two has the 48 hour investigative hold, plus shopkeeper's privilege, letting stores detain shoplifters for a reasonable time.",
+    "Valid warrant versus void. A judge issues arrest and search warrants on a sworn statement of probable cause, and a search warrant not served within 10 days is void.",
+    "Search warrant versus electronic surveillance warrant. The surveillance one lasts 30 days, and needs an extension to go longer.",
+    "Guilty versus not guilty. Page two lists self defense, defense of others, necessity, duress and entrapment, so you recognize when someone might not be guilty.",
+    "Investigating versus entrapping. If an officer pressures or tricks a normally law abiding person into a crime they wouldn't have committed, they can't be convicted.",
+    "Guessing versus knowing your authority. The officer safety title backs RS detentions, Terry frisks, exigent circumstances, plain view, and consent searches.",
+    "Before revocation versus after. Consent can be revoked anytime. What you found before still counts, but after that, the search stops.",
+    "Filming versus interfering. Government employees can be recorded on duty at all times, so filming is fine and you keep working.",
+    "Emergency versus routine driving. We're only exempt from traffic laws responding to an emergency with lights on, and even then we drive with due regard for others.",
+    "Impound versus release. Impounds are allowed for a car used in a crime, a car whose owner was arrested, or a car whose owner has four or more traffic fines in a week.",
+    "Breath versus blood. Right of way and implied consent are in page two, and anyone arrested for DUI already agreed to a breath test at the station. Refusing it is a crime.",
+    "Blood needs a warrant or exigent circumstances. Field sobriety tests versus breath tests, the field tests are voluntary, and refusing those isn't a crime.",
+    "Guessing versus checking. When you wonder whether you're allowed to do something, check page two, since that's usually where the answer is."
+   ],
+   [
+    "The penal code versus every other law. The state has passed many laws beyond it, and they're all listed in the San Andreas Legislation Index.",
+    "/b Find it on the forums under San Andreas State Laws, next to both pages of the penal code.",
+    "The penal code versus the index. The code is one law, while the index lists all of them, the constitution, the codes, and every act passed.",
+    "Irrelevant versus relevant. Budgets and street names won't touch your shift, while other acts change how we enforce the law.",
+    "Charge versus rules. The penal code gives the charge, other laws often give the rules, and not knowing them is the difference between a solid case and a lost one.",
+    "The SHAFT Act versus a guess. Any time a gun's involved, this firearms law tells you the rules for licensing, carrying and handling.",
+    "Warrant versus no warrant. The Electronic Surveillance and Privacy Act says wiretaps, tracking and monitoring all need the proper one.",
+    "Voluntary versus involuntary. The Health and Safety Code is where involuntary evaluations come from, for someone whose mental state makes them a danger to themselves or others.",
+    "And more. The STEP Act for gangs, which defines gang enhancements, the drug law, and the STREETS Act for traffic.",
+    "Reading everything tonight versus checking when needed. Check the index when a call involves guns, surveillance, mental health, gangs or drugs.",
+    "Current versus outdated. Laws get amended and repealed, so the index is how you confirm a law is still in effect."
+   ],
+   [
+    "Now you compare. What are the three categories of crime, and which ones allow discretion versus not?",
+    "Class A versus Class C misdemeanor, which is more serious? And what does F(B) stand for?",
+    "Unidentified versus uncooperative. A guy won't give his name, but you know who he is from his ID. Which one is he?",
+    "Where do you look up how long a search warrant lasts?",
+    "You find a man carrying a gun and you're unsure he's allowed to. Penal code aside, which law do you check?"
+   ]
+  ],
+  [
+   [
+    "Okay, P1, think of this like the briefing you'd get at the start of shift. Penal code is the topic, I'll run down the headlines, you hold questions till the end.",
+    "Nobody on this floor can quote the whole thing, sergeants included. The expectation is that you can find what you need in under a minute."
+   ],
+   [
+    "Headline one. The code ranks offenses into three bands based on severity. From the bottom up, infractions, misdemeanors and felonies.",
+    "Infractions, the bottom band. This is your citation work. Window tint too dark, a cracked windshield, failing to stop for a school bus. The violator signs, pays later, and stays out of lockup.",
+    "Misdemeanors, the middle band. These are criminal, just low level. A guy palming a bottle of cologne at the mall, a couple screaming at each other in a motel lot at 3am.",
+    "Felonies, the top band. This is where the bad nights come from. Someone mugged at knifepoint, a truck stolen off a dealer lot, a shooting outside a club. Heaviest sentences on the books, and the suspect goes to booking.",
+    "Practical note. The bottom two bands are discretionary. If you judge that hauling someone in doesn't fit, you may resolve it without custody.",
+    "The top band is not. Probable cause on a felony equals a body in the back seat.",
+    "And remember, every time you exercise discretion, you're putting your name on it. If the person you released goes out and injures somebody, that's yours."
+   ],
+   [
+    "Headline two. Each offense is also graded A, B or C inside its band.",
+    "Grade A is the most severe within the band, grade C the least, grade B splits the difference. Applies across misdemeanors and felonies.",
+    "On your arrest paperwork you'll write charges in this format. F(B) 303 Grand Theft, M(C) 304 Petty Theft. Band, grade, section number, title.",
+    "The grade drives the sentence, so a grading error is a sentencing error. Take it seriously.",
+    "Upgrades. If a suspect commits the same grade C misdemeanor three times during one incident, you may combine them into a grade B. Three grade B's combine into a grade A.",
+    "A pair of grade A misdemeanors may be combined into a grade B felony. Felonies combine on the same rule of three, C to B, B to A.",
+    "Upgrades are at your discretion. If you upgrade, it must be justified in your report, and supervisors will check."
+   ],
+   [
+    "Headline three, and listen up on this one. The front page of the code is the charge list. The back page runs the system. Too many officers never read the back.",
+    "Front page, what's prohibited. Back page, how sentences are calculated, how procedure works, when you can arrest, how warrants work, and which defenses exist.",
+    "Charging. Each distinct act may be charged on its own. One act is never charged twice when a single charge already absorbs the other.",
+    "Enhancements. A felony committed in service of a gang draws a gang enhancement and added time. A subject in violation of parole or probation has criminal points doubled.",
+    "Unknown subjects. The Alien Detention Clause covers someone whose identity can't be established after all avenues are exhausted. Book them as John Doe pending identification.",
+    "Do not use it on a subject whose identity is already confirmed but who refuses to state it. That subject gets charged with resisting.",
+    "Jurisdiction. The back page defines a peace officer and gives us authority statewide, anywhere an offense took place.",
+    "Arrest authority. Three grounds. An active warrant, probable cause for an offense committed in your view, or probable cause for a felony.",
+    "Use of force. Reasonable force is authorized to effect the arrest or prevent escape. There's no duty to retreat from a resisting subject.",
+    "Citizen's arrest. A civilian may hold someone for a felony committed in their view, and must call it in without delay. Any arrest we make lists that civilian in the report.",
+    "Holds. The back page also provides the 48 hour investigative hold, and shopkeeper's privilege for retail staff to hold suspected shoplifters for a reasonable period.",
+    "Warrants. Issued by a judge on sworn probable cause. Search warrants expire 10 days after issue if not executed. Don't let them sit.",
+    "Electronic surveillance warrants. Thirty day lifespan. Investigators need an approved extension to continue.",
+    "Defenses. The back page recognizes self defense, defense of others, necessity, duress and entrapment. Keep them in mind, because not every suspect is guilty.",
+    "Entrapment. If an officer coerces or deceives an otherwise law abiding person into an offense they wouldn't have committed, no conviction. Stay well clear of that line.",
+    "Officer safety. A dedicated title authorizes reasonable suspicion stops, Terry frisks, exigent entry, plain view seizures and consensual searches.",
+    "Consent. Revocable at any moment. Cease the search when it's withdrawn. Evidence located before withdrawal remains valid.",
+    "Recording. On duty, public employees may be filmed at any time. Expect it, and stay on task.",
+    "Code three driving. Traffic law exemptions apply only on an emergency response with emergency lights active, and due regard for other road users is still required.",
+    "Impounds. Authorized for a vehicle used in an offense, a vehicle whose owner has been arrested, or a vehicle whose owner has four or more traffic fines within seven days.",
+    "DUI. The back page covers right of way and implied consent. A subject arrested for DUI has already consented to a station breath test, and refusal is a chargeable offense.",
+    "Blood draws require a warrant or exigency. Field sobriety tests are voluntary, and a refusal is not an offense.",
+    "Takeaway for headline three. When you're not sure if an action is authorized, the back page will most likely tell you."
+   ],
+   [
+    "Headline four. The penal code is one statute out of many. The full set is catalogued in the San Andreas Legislation Index.",
+    "/b Location: forums, San Andreas State Laws subforum. Index and both penal code pages are posted there.",
+    "The index catalogs everything. The state constitution, each code, and every act that's passed the legislature.",
+    "Expect a lot of irrelevant entries, budget appropriations, street designations. Expect some entries that directly constrain enforcement.",
+    "The penal code defines the offense, but other statutes frequently define the procedure. Officers who skip them end up with suppressed evidence and dismissed cases.",
+    "Firearms. The SHAFT Act governs licensing, carry and handling statewide. Reference it on any call with a weapon.",
+    "Surveillance. The Electronic Surveillance and Privacy Act governs wiretaps, trackers and monitoring of any kind. Correct warrant required.",
+    "Mental health. The Health and Safety Code authorizes involuntary evaluations for a subject whose mental state makes them a danger to self or others.",
+    "Also on your radar. The STEP Act on gangs, which defines gang enhancements, the controlled substances law, and the STREETS Act on traffic.",
+    "No one expects you to read the full index tonight. Consult it on any call with firearms, surveillance, mental health, gangs or narcotics.",
+    "Statutes get amended or repealed. Verify current status in the index before you rely on one."
+   ],
+   [
+    "End of briefing. Questions for you. List the three bands of offense, and tell me which are discretionary.",
+    "Grade A misdemeanor versus grade C, which is more severe? Decode F(B) for me.",
+    "Subject refuses his name, but his identity is already confirmed off his ID. Alien Detention Clause, yes or no?",
+    "Where do you confirm the lifespan of a search warrant?",
+    "Subject is carrying a firearm and his legal status is unclear. Which statute besides the penal code do you check?"
+   ]
+  ],
+  [
+   [
+    "Okay. Penal code. Don't panic, it looks huge, but it's really not that bad once you see how it's built.",
+    "And no, I won't make you memorize charges. Seriously. Just learn where stuff is. That's the whole trick."
+   ],
+   [
+    "Three kinds of crime. That's it. Infractions, misdemeanors, felonies. Sorted by how bad they are.",
+    "Infractions? Tiny. Mostly traffic. A guy with his bumper hanging off, a dude doing donuts in an empty lot. Hand him a ticket, he pays up, done. No jail, ever.",
+    "Misdemeanors? Little crimes, but crimes. Somebody stuffs a candy bar in their hoodie, petty theft. Somebody screaming their head off on the sidewalk, disturbing the peace.",
+    "Felonies? The big ones. Stealing a car, sticking someone up, hurting somebody with a weapon, killing somebody. Worst penalties out there, and yeah, they get booked.",
+    "Fun part. On the tiny and little ones, you get discretion. Don't think they need jail? You don't have to arrest.",
+    "Not fun part. Felony? Zero discretion. PC means jail.",
+    "Careful though. Let the wrong person go, they hurt somebody, and suddenly it's your problem."
+   ],
+   [
+    "Oh, and every crime has a letter too. A, B or C. That's the class.",
+    "A is worst, C is mildest, B is in between. Works the same whether it's a misdemeanor or a felony.",
+    "You'll see stuff like F(B) 303 Grand Theft. Felony, class B, number 303. Or M(C) 304 Petty Theft. Misdemeanor, class C, number 304. Easy.",
+    "Class picks the punishment. So pick the right one, because somebody's actually doing that time.",
+    "Same crime three times in one go at Class C? You can bump it to B. Three B's? Bump it to A.",
+    "Two Class A misdemeanors? Those can jump up to a Class B felony. Felonies bump the same way, three C's to B, three B's to A.",
+    "Your choice to bump it. But if you do, write it in the report. Every time."
+   ],
+   [
+    "Okay, real talk. Tons of new cops never flip past page one. That's the charges. Page two is just as important, I promise.",
+    "Page one's what's illegal. Page two's how the law actually works. Sentencing, procedure, arrests, warrants, defenses.",
+    "Charges stack, one for each separate thing they did. But one act, already fully covered by one charge? Don't charge it twice.",
+    "Did it for their gang? Gang enhancement, more time. On parole or probation and messed it up? Their criminal points double.",
+    "Alien Detention Clause. That's for the total mystery person, no way to ID them after trying everything. They're a John Doe until we figure it out.",
+    "Already know who they are and they're just being difficult about their name? Nope, not alien detention. That's resisting.",
+    "Page two says who's a peace officer too. And your authority? Whole state. Anywhere a crime happened.",
+    "When can you arrest? Got a warrant, got PC a crime happened right in front of you, or got PC they did a felony.",
+    "They fight? Reasonable force to arrest them or keep them from running. And you don't have to back off.",
+    "Citizens can arrest too. Felony right in front of them, they hold the person, they call us immediately. We arrest, that citizen goes in the paperwork.",
+    "Also in there, the 48 hour investigative hold. And shopkeeper's privilege, so stores can hold a shoplifter for a reasonable time.",
+    "Warrants. Judge signs them, based on a sworn statement of probable cause. Search warrant not served in 10 days? Dead. Void.",
+    "Electronic surveillance warrants get 30 days. Want more? Ask for an extension.",
+    "Defenses are listed too. Self defense, defense of others, necessity, duress, entrapment. Helps you spot when somebody might not be guilty.",
+    "Entrapment's our one to watch. Cop pushes or tricks a normally law abiding person into a crime they'd never do? Can't be convicted.",
+    "Officer safety title. Backs up the stuff you do daily. RS detentions, Terry frisks, exigency, plain view, consent searches.",
+    "Consent? They can take it back whenever. Search stops. Stuff you already found still counts though.",
+    "Someone filming you? Totally allowed. Government employees can be recorded on duty at all times. Keep working.",
+    "Road safety. You only get to break traffic laws going to an emergency with your lights on. And still drive with due regard for everybody.",
+    "Impounds. Car used in a crime, or the owner got arrested? Tow it. Owner with four or more traffic fines in a week? Tow that too.",
+    "Right of way's in there, plus implied consent. Arrested for DUI? They already agreed to a breath test at the station. Refuse? That's a crime.",
+    "Blood needs a warrant or exigent circumstances. Field sobriety tests? Voluntary. Saying no isn't a crime.",
+    "So, wondering if you're allowed to do something? Page two. Almost always."
+   ],
+   [
+    "Plot twist. The penal code isn't the only law. The state's passed tons more, and the San Andreas Legislation Index lists every single one.",
+    "/b Forums, San Andreas State Laws. Index is there, both penal code pages too.",
+    "The index is the whole list. Constitution, codes, every act the legislature's ever passed.",
+    "Lots of it's boring and won't matter to you. Budgets, street names. But some of it totally changes how we enforce stuff.",
+    "Penal code gives you the charge. These laws often give you the rules. Don't know them? Bad arrests, lost cases.",
+    "Gun involved? SHAFT Act. State firearms law. Licensing, carrying, handling.",
+    "Tapping phones, tracking, watching people? Electronic Surveillance and Privacy Act. Need the right warrant.",
+    "Someone whose mental state makes them a danger to themselves or others? Health and Safety Code. That's where involuntary evaluations come from.",
+    "Few more. STEP Act for gangs, which is also where gang enhancements come from. The drug law. STREETS Act for traffic.",
+    "Read it all tonight? Nah. Just check the index when a call's got guns, surveillance, mental health, gangs or drugs.",
+    "Oh, and laws change. Amended, repealed. Not sure it's still a thing? Check the index."
+   ],
+   [
+    "Quiz time, don't sweat it. Three kinds of crime, and which ones give you discretion?",
+    "Class A or Class C misdemeanor, which is worse? What's F(B) mean?",
+    "Guy won't say his name, but his ID already told you who he is. Alien detention?",
+    "How long's a search warrant good for, where do you look?",
+    "Dude's carrying a gun, you don't know if he's legal. Besides the penal code, what law?"
+   ]
+  ],
+  [
+   [
+    "Let me teach the penal code through situations. I'll give you a what would you do, then explain the rule behind it.",
+    "First situation. You're on a call and you can't remember a charge number. What do you do? You look it up. Nobody memorizes the code, and you're not expected to."
+   ],
+   [
+    "What would you do if you had three suspects, one for a traffic offense, one for a small theft, one for a stabbing? You'd sort them first, infraction, misdemeanor, felony, based on how serious each one is.",
+    "The traffic one, say a woman who made a right on red where it's posted no turn. Infraction. You'd cite her with a fine, and she wouldn't go to jail.",
+    "The small theft, say a man who grabbed a pack of gum from a corner store. Misdemeanor, petty theft. Same tier as somebody disturbing the peace at a block party.",
+    "The stabbing is a felony, along with things like grand theft, robbery and murder. The heaviest penalties, and that suspect's going to booking.",
+    "What would you do with the gum thief if he's apologetic and pays for it? You could let him go. Misdemeanors and infractions give you discretion not to arrest if it isn't warranted.",
+    "What would you do with the stabbing suspect if he begs you not to arrest him? Arrest him anyway. With PC for a felony, there's no discretion.",
+    "And what if you let the gum thief go, then he robs someone an hour later? That's the risk. Poor discretion can come back on you."
+   ],
+   [
+    "What would you do if you had to tell two misdemeanors apart? Look at the class, A, B or C.",
+    "Which would you treat as more serious? A. C is the least serious within its category, B is in between. Same with felonies.",
+    "What would you write on the charge sheet for that gum thief? Something like M(C) 304 Petty Theft. A stolen car would look like F(B) 303 Grand Theft. Category, class, code number, name.",
+    "Why would you double check that class? Because it decides the punishment, and the person you're booking lives with it.",
+    "What would you do if he stole the same thing three times on one call, each a Class C misdemeanor? You could upgrade it to a Class B. Three B's could become an A.",
+    "What would you do with two Class A misdemeanors? You could upgrade them to a Class B felony. Felonies work the same way, three C's to a B, three B's to an A.",
+    "And if you upgrade, what would you do next? Document it in your report. The upgrade is your discretion, but it has to be on paper."
+   ],
+   [
+    "What would you do if you weren't sure whether you could do something on a call? Most rookies only check page one, the charges. You'd check page two.",
+    "Why? Page one tells you what's illegal, and page two tells you how the law works. Sentencing, procedure, arrests, warrants and defenses.",
+    "What would you do if a suspect broke a window, then stole a TV? Two separate acts, two charges. But you wouldn't charge one act twice where one charge fully covers the other.",
+    "What if he did it for his gang, and he's on parole? Add the gang enhancement for more time, and his parole violation doubles his criminal points.",
+    "What would you do with someone who has no ID and comes back with nothing after you've tried every way to identify him? Hold him as a John Doe under the Alien Detention Clause until he's identified.",
+    "What if he won't say his name, but you've already got his ID? That's not alien detention. You'd charge him with resisting.",
+    "What would you do if a chase took you into Blaine County? Keep going. Page two defines peace officers, and your authority covers anywhere in the state a crime was committed.",
+    "What would you need before arresting someone? A warrant, PC that a crime was committed in your presence, or PC that they committed a felony.",
+    "What would you do if they fought you? Use reasonable force to arrest them or stop an escape. You have no duty to retreat when they resist.",
+    "What would you do if a citizen held a burglar for you? Accept the citizen's arrest. They can detain for a felony done in their presence, and must notify us immediately. Name them in your paperwork.",
+    "What would you do if a store guard was holding a shoplifter? That's shopkeeper's privilege, detaining for a reasonable time. It's in the same title as the 48 hour investigative hold.",
+    "What would you do if you needed to search a house? Get a judge to issue a search warrant on a sworn statement of probable cause, and serve it within 10 days, or it's void.",
+    "What would detectives do if their wiretap was nearing a month? Apply for an extension, because electronic surveillance warrants only last 30 days.",
+    "What would you do if a suspect said he only hit the guy because the guy pulled a knife? Consider it. Self defense, defense of others, necessity, duress and entrapment are all listed defenses.",
+    "What would you never do? Pressure or trick a normally law abiding person into a crime they'd never commit. That's entrapment, and they can't be convicted.",
+    "What would back you up on a stop? The officer safety title, which covers RS detentions, Terry frisks, exigent circumstances, plain view and consent searches.",
+    "What would you do if a driver revoked consent halfway through a search? Stop immediately. Whatever you found before that is still good.",
+    "What would you do if someone started filming you? Nothing. Government employees can be recorded on duty at all times, so keep working.",
+    "What would you do on the way to a shooting call? Run lights and drive with due regard for others. You're only exempt from traffic laws responding to an emergency with lights on.",
+    "What would you do with a getaway car? Impound it, since it was used in a crime. Same with the car of an arrested owner, or one whose owner got four or more traffic fines in a week.",
+    "What would you do if a DUI arrestee refused a breath test at the station? Charge the refusal. Implied consent means they already agreed, and refusing is a crime. Right of way rules are in that title too.",
+    "What would you do if you wanted his blood? Get a warrant or have exigent circumstances. And if he refused field sobriety tests? Nothing, they're voluntary and refusing isn't a crime.",
+    "So what would you do anytime you're unsure? Check page two. That's usually where the answer is."
+   ],
+   [
+    "What would you do if the penal code didn't answer your question? Check the San Andreas Legislation Index, which lists every other law the state has passed.",
+    "/b Where would you find it? On the forums under San Andreas State Laws, along with both pages of the penal code.",
+    "What would you see there? Every state law listed out, from the constitution and the codes to every act the legislature has passed.",
+    "Would you need all of it? No, plenty is budgets and street names. But some of it changes how you're allowed to enforce the law.",
+    "Why would that matter? The penal code gives you the charge, but these laws often give you the rules, and skipping them leads to bad arrests and lost cases.",
+    "What would you check on a man with a rifle in his truck? The SHAFT Act, the state firearms law covering licensing, carrying and handling.",
+    "What would detectives need to track a suspect's phone? To follow the Electronic Surveillance and Privacy Act, which covers wiretaps, tracking and monitoring with the proper warrant.",
+    "What would let you get a suicidal person evaluated against their will? The Health and Safety Code, for someone whose mental state makes them a danger to themselves or others.",
+    "What else would you run into? The STEP Act for gangs, which defines the gang enhancements, the drug law, and the STREETS Act for traffic.",
+    "Would you read all of it tonight? No. You'd check it when a call involves guns, surveillance, mental health, gangs or drugs.",
+    "And what would you do if you weren't sure a law still exists? Check the index, since laws get amended and repealed."
+   ],
+   [
+    "Now you tell me what you'd do. What are the three categories of crime, and which ones give you discretion?",
+    "Class A or Class C misdemeanor, which would you treat as more serious? And what does F(B) mean?",
+    "A man won't give you his name, but his ID already identified him. Would you use alien detention?",
+    "Where would you look up how long a search warrant is valid?",
+    "You stop someone carrying a gun and you don't know if he's allowed to. What law besides the penal code would you check?"
+   ]
+  ]
+ ]
+}
