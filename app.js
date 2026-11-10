@@ -8,7 +8,10 @@
   const toast = document.getElementById("toast");
 
   let data = null;
+  let me = null; // signed-in user from /api/auth?action=me
+  let pendingCount = 0;
   let sectionFilter = "all";
+  const userMenu = document.getElementById("userMenu");
   const sent = new Set(); // "itemId:lineIndex" for lines copied this visit
 
   // ---------- icons (stroke icons, 24x24) ----------
@@ -21,6 +24,10 @@
     hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 10.5V6a1.5 1.5 0 0 1 3 0v7"/><path d="M8 12.5l-1.6-1.6a1.5 1.5 0 0 0-2.2 2.1L8 17c1.3 1.8 3 3 5.5 3a4.5 4.5 0 0 0 4.5-4.5V13"/>',
     scale: '<path d="M12 4v16"/><path d="M8 20h8"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/>',
     doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5"/><path d="M10 16h5"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l3 3"/><path d="M15 8l2 2"/>',
   };
   const ICON_BY_ID = {
     "departmental-radio": "radio",
@@ -303,6 +310,169 @@
     txt.textContent = `${done} of ${total} lines sent`;
   }
 
+
+  // ---------- accounts ----------
+  async function api(url, opts) {
+    const res = await fetch(url, opts);
+    let body = {};
+    try { body = await res.json(); } catch (e) { /* ignore */ }
+    if (res.status === 401 && url.indexOf("action=password") === -1) { location.reload(); }
+    return { ok: res.ok, status: res.status, body };
+  }
+  const postJSON = (url, payload) =>
+    api(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+
+  const initials = (name) => (name || "?").replace(/[^A-Za-z0-9]/g, " ").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const fmtDate = (d) => (d ? new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "Never");
+
+  function renderUserMenu() {
+    if (!me) { userMenu.innerHTML = ""; return; }
+    userMenu.innerHTML = `
+      ${me.role === "admin" ? `<a class="um-btn" href="#/admin" title="Manage accounts">${icon("users")}<span class="um-txt">Admin</span>${pendingCount ? `<b class="um-badge">${pendingCount}</b>` : ""}</a>` : ""}
+      <a class="um-user" href="#/account" title="Your account">
+        <span class="avatar">${esc(initials(me.username))}</span>
+        <span class="um-name">${esc(me.username)}</span>
+      </a>
+      <button class="um-btn icon-only" id="signOut" title="Sign out">${icon("logout")}</button>`;
+  }
+
+  async function refreshPending() {
+    if (!me || me.role !== "admin") return;
+    const r = await api("/api/admin");
+    if (r.ok) {
+      pendingCount = r.body.users.filter((u) => u.status === "pending").length;
+      renderUserMenu();
+    }
+  }
+
+  function pageHead(iconName, title, text) {
+    return `<nav class="crumbs"><a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>All topics</a></nav>
+      <header class="detail-head">
+        <span class="detail-icon">${icon(iconName)}</span>
+        <div><div class="card-sec">Accounts</div><h1>${esc(title)}</h1><p>${esc(text)}</p></div>
+      </header>`;
+  }
+
+  let adminNotice = null; // { text, ok, temp }
+
+  async function renderAdmin() {
+    if (!me || me.role !== "admin") { location.hash = "#/"; return; }
+    app.innerHTML = pageHead("users", "Account management", "Approve new FTOs, manage admins, reset passwords and remove accounts.") + `<p class="loading">Loading accounts…</p>`;
+    const r = await api("/api/admin");
+    if (!r.ok) { app.querySelector(".loading").textContent = r.body.error || "Couldn't load accounts."; return; }
+    const users = r.body.users;
+    const pending = users.filter((u) => u.status === "pending");
+    const others = users.filter((u) => u.status !== "pending");
+    pendingCount = pending.length;
+    renderUserMenu();
+
+    const notice = adminNotice
+      ? `<div class="notice ${adminNotice.ok ? "ok" : "err"}"><span>${esc(adminNotice.text)}</span>${adminNotice.temp ? `<button class="btn" data-copy="${esc(adminNotice.temp)}">Copy password</button>` : ""}</div>`
+      : "";
+    adminNotice = null;
+
+    const pendingHtml = pending.length
+      ? pending.map((u) => `
+          <div class="req-card">
+            <span class="avatar lg">${esc(initials(u.username))}</span>
+            <div class="req-info">
+              <strong>${esc(u.username)}</strong>
+              <span>${u.note ? esc(u.note) : "<em>No details given</em>"}</span>
+              <small>Requested ${fmtDate(u.createdAt)}</small>
+            </div>
+            <div class="req-actions">
+              <button class="btn primary" data-admin="approve" data-user="${esc(u.username)}">Approve</button>
+              <button class="btn danger-ghost" data-admin="deny" data-user="${esc(u.username)}">Deny</button>
+            </div>
+          </div>`).join("")
+      : `<div class="empty-mini">No pending requests.</div>`;
+
+    const rows = others.map((u) => {
+      const isMe = u.username.toLowerCase() === me.username.toLowerCase();
+      const acts = [];
+      if (u.role === "admin") acts.push(`<button class="btn sm" data-admin="remove-admin" data-user="${esc(u.username)}">Remove admin</button>`);
+      else acts.push(`<button class="btn sm" data-admin="make-admin" data-user="${esc(u.username)}">Make admin</button>`);
+      if (!isMe) acts.push(`<button class="btn sm" data-admin="reset" data-user="${esc(u.username)}">Reset password</button>`);
+      if (!isMe && u.status === "approved") acts.push(`<button class="btn sm" data-admin="disable" data-user="${esc(u.username)}">Disable</button>`);
+      if (u.status === "disabled") acts.push(`<button class="btn sm" data-admin="enable" data-user="${esc(u.username)}">Enable</button>`);
+      if (!isMe) acts.push(`<button class="btn sm danger-ghost" data-admin="delete" data-user="${esc(u.username)}">Delete</button>`);
+      return `<tr class="${u.status === "disabled" ? "dim" : ""}">
+        <td><div class="who"><span class="avatar">${esc(initials(u.username))}</span><div><strong>${esc(u.username)}${isMe ? ' <span class="you">You</span>' : ""}</strong>${u.note ? `<small>${esc(u.note)}</small>` : ""}</div></div></td>
+        <td><span class="tag ${u.role}">${u.role === "admin" ? "Admin" : "Member"}</span></td>
+        <td><span class="tag st-${u.status}">${u.status === "approved" ? "Active" : "Disabled"}</span>${u.mustChange ? '<span class="tag warn">Temp password</span>' : ""}</td>
+        <td class="muted">${fmtDate(u.lastLogin)}</td>
+        <td><div class="row-actions">${acts.join("")}</div></td>
+      </tr>`;
+    }).join("");
+
+    app.innerHTML = pageHead("users", "Account management", "Approve new FTOs, manage admins, reset passwords and remove accounts.") + notice + `
+      <section class="panel">
+        <div class="panel-title"><span class="panel-ico">${icon("user")}</span>Pending requests <em class="count-pill">${pending.length}</em></div>
+        ${pendingHtml}
+      </section>
+      <section class="panel" style="margin-top:20px">
+        <div class="panel-title"><span class="panel-ico">${icon("users")}</span>Accounts <em class="count-pill">${others.length}</em></div>
+        <div class="table-wrap"><table class="users">
+          <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Last sign in</th><th></th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>
+      </section>`;
+  }
+
+  const CONFIRM = {
+    deny: (u) => `Deny the account request from ${u}?`,
+    delete: (u) => `Permanently delete ${u}'s account?`,
+    disable: (u) => `Disable ${u}? They'll be signed out and can't sign in until re-enabled.`,
+    reset: (u) => `Reset ${u}'s password? They'll be signed out and get a temporary password.`,
+    "remove-admin": (u) => `Remove admin access from ${u}?`,
+    "make-admin": (u) => `Give ${u} admin access? Admins can approve and remove accounts.`,
+  };
+
+  async function adminAction(action, username) {
+    if (CONFIRM[action] && !window.confirm(CONFIRM[action](username))) return;
+    const r = await postJSON("/api/admin", { action, username });
+    adminNotice = r.ok
+      ? { text: r.body.message, ok: true, temp: r.body.tempPassword || null }
+      : { text: r.body.error || "Something went wrong.", ok: false };
+    if (r.ok && action === "remove-admin" && username.toLowerCase() === me.username.toLowerCase()) {
+      me.role = "member";
+      renderUserMenu();
+      location.hash = "#/";
+      return;
+    }
+    renderAdmin();
+  }
+
+  function renderAccount(notice) {
+    const forced = me && me.mustChange;
+    app.innerHTML = (forced ? "" : pageHead("user", me.username, me.role === "admin" ? "Admin account" : "Member account")) + `
+      ${forced ? `<div class="notice warn"><span>You're signed in with a temporary password. Set your own password to continue.</span></div>` : ""}
+      ${notice ? `<div class="notice ${notice.ok ? "ok" : "err"}"><span>${esc(notice.text)}</span></div>` : ""}
+      <section class="panel narrow">
+        <div class="panel-title"><span class="panel-ico">${icon("key")}</span>Change password</div>
+        <form id="pwForm" class="stack">
+          <label>Current password${forced ? " <small>(the temporary one)</small>" : ""}<input name="current" type="password" autocomplete="current-password" required></label>
+          <label>New password <small>(8+ characters)</small><input name="password" type="password" autocomplete="new-password" required></label>
+          <label>Confirm new password<input name="confirm" type="password" autocomplete="new-password" required></label>
+          <button class="btn primary" type="submit">Update password</button>
+          <p class="hint">Changing your password signs you out everywhere else.</p>
+        </form>
+      </section>`;
+    document.getElementById("pwForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(e.target));
+      const r = await postJSON("/api/auth?action=password", f);
+      if (r.ok) {
+        const wasForced = me.mustChange;
+        me.mustChange = false;
+        if (wasForced) { location.hash = "#/"; showToast("Password updated"); return; }
+        renderAccount({ ok: true, text: "Password updated." });
+      } else {
+        renderAccount({ ok: false, text: r.body.error || "Couldn't update the password." });
+      }
+    });
+  }
+
   // ---------- routing ----------
   function currentId() {
     const m = location.hash.match(/^#\/item\/([\w-]+)/);
@@ -310,8 +480,12 @@
   }
 
   function render(scrollTop) {
+    const h = location.hash;
+    if (me && me.mustChange && h !== "#/account") { location.hash = "#/account"; return; }
     const id = currentId();
-    if (id) renderDetail(id);
+    if (h === "#/admin") renderAdmin();
+    else if (h === "#/account" && me) renderAccount();
+    else if (id) renderDetail(id);
     else renderGrid();
     if (scrollTop) window.scrollTo(0, 0);
   }
@@ -326,6 +500,10 @@
       document.getElementById("script").scrollIntoView({ behavior: "smooth" });
       return;
     }
+    const adm = e.target.closest("[data-admin]");
+    if (adm) { adminAction(adm.dataset.admin, adm.dataset.user); return; }
+    const cp = e.target.closest("[data-copy]");
+    if (cp) { await copy(cp.dataset.copy); showToast("Password copied"); return; }
     const chip = e.target.closest("[data-filter]");
     if (chip) {
       sectionFilter = chip.dataset.filter;
@@ -368,7 +546,7 @@
   searchInput.addEventListener("input", () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
-      if (currentId() && searchInput.value.trim()) {
+      if (location.hash !== "#/" && location.hash !== "" && searchInput.value.trim()) {
         location.hash = "#/"; // searching from a topic page jumps back to the grid
       } else {
         render(false);
@@ -387,17 +565,29 @@
     }
   });
 
+  userMenu.addEventListener("click", async (e) => {
+    if (e.target.closest("#signOut")) {
+      await fetch("/api/auth?action=logout", { method: "POST" });
+      location.href = "/";
+    }
+  });
+
   // ---------- load ----------
-  fetch("data/checklist.json", { cache: "no-cache" })
-    .then((r) => {
+  Promise.all([
+    fetch("data/checklist.json", { cache: "no-cache" }).then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.json();
-    })
-    .then((json) => {
+    }),
+    fetch("/api/auth?action=me", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ])
+    .then(([json, meRes]) => {
       data = json;
+      me = meRes && meRes.user ? meRes.user : null;
       if (json.title) document.getElementById("siteTitle").textContent = json.title;
       if (json.subtitle) document.getElementById("siteSubtitle").textContent = json.subtitle;
+      renderUserMenu();
       render(false);
+      refreshPending();
     })
     .catch(() => {
       app.innerHTML = `<div class="empty-state">Couldn't load the checklist data.</div>`;
