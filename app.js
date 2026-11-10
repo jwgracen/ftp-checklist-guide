@@ -27,12 +27,14 @@
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>',
+    siren: '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 18h14v3H5z"/><path d="M12 3V1.5"/><path d="M4.5 6L3.5 5"/><path d="M19.5 6l1-1"/><path d="M10 13.5a2 2 0 0 1 2-2"/>',
     gavel: '<path d="M13 4.5l6.5 6.5"/><path d="M10.5 7l6.5 6.5"/><path d="M12 5.8l5.2 5.2-3 3L9 8.8z"/><path d="M10.5 12.5L4 19"/><path d="M12 21h8"/>',
     key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l3 3"/><path d="M15 8l2 2"/>',
   };
   const ICON_BY_ID = {
     "departmental-radio": "radio",
     "traffic-stops": "car",
+    pursuits: "siren",
     "preliminary-investigations": "search",
     equipment: "belt",
     "us-constitution": "scroll",
