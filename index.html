@@ -3,33 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>P1 Checklist Teaching Guide · LSPD FTP</title>
-  <meta name="description" content="Field Training Program reference: every P1 checklist item with an in-character teaching script.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2l11 4v9c0 7-5 12-11 15C10 27 5 22 5 15V6z' fill='%23c9a227'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2l11 4v9c0 7-5 12-11 15C10 27 5 22 5 15V6z' fill='%23d4af37'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="bg-fx" aria-hidden="true"></div>
+
   <header class="topbar">
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle checklist menu">☰</button>
-    <div class="brand">
-      <svg class="shield" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l11 4v9c0 7-5 12-11 15C10 27 5 22 5 15V6z"/></svg>
-      <div>
-        <div class="brand-sub" id="siteSubtitle">LSPD Field Training Program</div>
-        <div class="brand-title" id="siteTitle">P1 Checklist Teaching Guide</div>
-      </div>
+    <div class="topbar-inner">
+      <a class="brand" href="#/">
+        <span class="badge-icon">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l11 4v9c0 7-5 12-11 15C10 27 5 22 5 15V6z"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-sub" id="siteSubtitle">LSPD Field Training Program</span>
+          <span class="brand-title" id="siteTitle">P1 Checklist Teaching Guide</span>
+        </span>
+      </a>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search topics, policies and scripts" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <a class="lock-btn" href="/__lock" title="Lock the site on this device">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span class="lock-txt">Lock</span>
+      </a>
     </div>
-    <div class="search">
-      <input id="search" type="search" placeholder="Search the checklist and scripts…" autocomplete="off">
-    </div>
-    <a class="lock-btn" href="/__lock" title="Lock the site on this device">🔒<span class="lock-txt"> Lock</span></a>
   </header>
 
-  <div class="layout">
-    <nav class="sidebar" id="sidebar" aria-label="Checklist sections"></nav>
-    <main id="main">
-      <p class="loading">Loading checklist…</p>
-    </main>
-  </div>
+  <main id="app">
+    <p class="loading">Loading checklist…</p>
+  </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

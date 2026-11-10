@@ -1,14 +1,42 @@
 // P1 Checklist Teaching Guide
 // All content lives in data/checklist.json. This file only renders it.
+// Routes: "#/" = card grid, "#/item/<id>" = topic page.
 
 (function () {
-  const main = document.getElementById("main");
-  const sidebar = document.getElementById("sidebar");
+  const app = document.getElementById("app");
   const searchInput = document.getElementById("search");
   const toast = document.getElementById("toast");
 
   let data = null;
-  const sent = new Set(); // "itemId:lineIndex" for lines already copied this visit
+  let sectionFilter = "all";
+  const sent = new Set(); // "itemId:lineIndex" for lines copied this visit
+
+  // ---------- icons (stroke icons, 24x24) ----------
+  const ICONS = {
+    radio: '<rect x="5" y="8" width="14" height="13" rx="2"/><path d="M9 8V3"/><path d="M9 12h6"/><circle cx="12" cy="17" r="1.5"/>',
+    car: '<path d="M5 17h14v-4l-2-5H7l-2 5z"/><path d="M5 13h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/><path d="M9 5h6"/><path d="M12 3v2"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M20 20l-5-5"/><path d="M8 10.5h5"/>',
+    belt: '<path d="M3 10h18v5H3z"/><rect x="9" y="8.5" width="6" height="8" rx="1"/><path d="M12 10.5v4"/>',
+    scroll: '<path d="M7 4h11a2 2 0 0 1 2 2v1h-4"/><path d="M16 7v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1h10"/><path d="M7 4a2 2 0 0 0-2 2v11"/><path d="M9 9h4"/><path d="M9 13h4"/>',
+    hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 10.5V6a1.5 1.5 0 0 1 3 0v7"/><path d="M8 12.5l-1.6-1.6a1.5 1.5 0 0 0-2.2 2.1L8 17c1.3 1.8 3 3 5.5 3a4.5 4.5 0 0 0 4.5-4.5V13"/>',
+    scale: '<path d="M12 4v16"/><path d="M8 20h8"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/>',
+    doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5"/><path d="M10 16h5"/>',
+  };
+  const ICON_BY_ID = {
+    "departmental-radio": "radio",
+    "traffic-stops": "car",
+    "preliminary-investigations": "search",
+    equipment: "belt",
+    "us-constitution": "scroll",
+    "search-and-seizure": "hand",
+    "rs-pc": "scale",
+  };
+  function icon(name) {
+    return `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.doc}</svg>`;
+  }
+  function itemIcon(item) {
+    return icon(item.icon || ICON_BY_ID[item.id] || "doc");
+  }
 
   // ---------- helpers ----------
   function esc(s) {
@@ -19,7 +47,6 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Escape text and wrap every match of `q` in <mark>.
   function hl(text, q) {
     if (!q) return esc(text);
     const lower = text.toLowerCase();
@@ -57,6 +84,9 @@
     }
   }
 
+  const allItems = () => data.sections.flatMap((s) => s.items.map((it) => ({ sec: s, item: it })));
+  const findItem = (id) => allItems().find((x) => x.item.id === id);
+
   function scriptLines(item) {
     const lines = [];
     (item.script || []).forEach((part) => (part.lines || []).forEach((l) => lines.push(l)));
@@ -65,129 +95,260 @@
 
   function itemText(item) {
     const parts = [item.title, item.summary || ""];
-    (item.requirements || []).forEach((r) => {
-      parts.push(r.heading || "", r.text || "", ...(r.points || []));
-    });
+    (item.requirements || []).forEach((r) => parts.push(r.heading || "", r.text || "", ...(r.points || [])));
     parts.push(...scriptLines(item), ...(item.trainerNotes || []));
     return parts.join(" \n ").toLowerCase();
   }
 
-  // ---------- rendering ----------
-  function renderSidebar(q) {
-    let html = "";
-    data.sections.forEach((sec) => {
-      const items = sec.items.filter((it) => !q || itemText(it).includes(q.toLowerCase()));
-      if (!items.length) return;
-      html += `<div class="nav-section"><div class="nav-section-title">${esc(sec.title)}</div>`;
-      items.forEach((it) => {
-        html += `<a class="nav-link" href="#${esc(it.id)}" data-id="${esc(it.id)}">${esc(it.title)}</a>`;
-      });
-      html += `</div>`;
-    });
-    sidebar.innerHTML = html || `<p class="empty" style="padding:0 8px">No matches.</p>`;
+  function countHits(item, q) {
+    if (!q) return 0;
+    const hay = itemText(item);
+    const needle = q.toLowerCase();
+    let n = 0;
+    let i = 0;
+    while ((i = hay.indexOf(needle, i)) !== -1) { n++; i += needle.length; }
+    return n;
   }
 
-  function renderItem(sec, item, q) {
-    const scriptMatch = q && scriptLines(item).some((l) => l.toLowerCase().includes(q.toLowerCase()));
-    const notesMatch = q && (item.trainerNotes || []).some((l) => l.toLowerCase().includes(q.toLowerCase()));
-    const totalLines = scriptLines(item).length;
+  // Short blurb for a card: the summary, or the topics it covers.
+  function blurb(item) {
+    if (item.summary) return item.summary;
+    const heads = (item.requirements || []).map((r) => (r.heading || "").replace(/[:.]$/, "")).filter(Boolean);
+    if (heads.length) return "Covers " + heads.slice(0, -1).join(", ") + (heads.length > 1 ? " and " : "") + heads[heads.length - 1] + ".";
+    return "";
+  }
+
+  function topicCount(item) {
+    return (item.requirements || []).filter((r) => r.heading).length || (item.requirements || []).length;
+  }
+
+  const pad = (n) => String(n).padStart(2, "0");
+
+  // ---------- grid view ----------
+  function renderGrid() {
+    const q = searchInput.value.trim();
+    const items = allItems();
+    const totalLines = items.reduce((n, x) => n + scriptLines(x.item).length, 0);
+
+    let html = `
+      <section class="hero">
+        <div class="hero-text">
+          <div class="eyebrow"><span class="dot"></span>Field Training Program · Probationary Officer Checklist</div>
+          <h1>Teach every checklist item <span class="gold">the right way.</span></h1>
+          <p>Every topic a P1 has to be signed off on, with the exact policy wording and an in character script you can paste straight into the game.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">${items.length}</div><div class="stat-label">Topics</div></div>
+          <div class="stat"><div class="stat-num">${data.sections.length}</div><div class="stat-label">Sections</div></div>
+          <div class="stat"><div class="stat-num">${totalLines}</div><div class="stat-label">Script lines</div></div>
+        </div>
+      </section>
+
+      <div class="chips" role="tablist">
+        <button class="chip ${sectionFilter === "all" ? "active" : ""}" data-filter="all">All topics <span>${items.length}</span></button>
+        ${data.sections
+          .map((s) => `<button class="chip ${sectionFilter === s.id ? "active" : ""}" data-filter="${esc(s.id)}">${esc(s.title)} <span>${s.items.length}</span></button>`)
+          .join("")}
+      </div>`;
+
+    let n = 0;
+    let shown = 0;
+    data.sections.forEach((sec) => {
+      const secItems = sec.items.map((it) => ({ it, idx: ++n }));
+      if (sectionFilter !== "all" && sectionFilter !== sec.id) return;
+      const visible = secItems.filter(({ it }) => !q || itemText(it).includes(q.toLowerCase()));
+      if (!visible.length) return;
+      shown += visible.length;
+      html += `<section class="group">
+        <div class="group-head">
+          <h2>${esc(sec.title)}</h2>
+          <span class="group-line"></span>
+          <span class="group-count">${visible.length} ${visible.length === 1 ? "topic" : "topics"}</span>
+        </div>
+        <div class="grid">`;
+      visible.forEach(({ it, idx }) => {
+        const lines = scriptLines(it).length;
+        const hits = countHits(it, q);
+        html += `<a class="card" href="#/item/${esc(it.id)}">
+          <div class="card-top">
+            <span class="card-icon">${itemIcon(it)}</span>
+            <span class="card-top-right">${hits ? `<span class="pill hit">${hits} ${hits === 1 ? "match" : "matches"}</span>` : ""}<span class="card-num">${pad(idx)}</span></span>
+          </div>
+          <h3>${hl(it.title, q)}</h3>
+          <p class="card-blurb">${esc(blurb(it))}</p>
+          <div class="card-foot">
+            <span class="pill">${topicCount(it)} topics</span>
+            <span class="pill">${lines} lines</span>
+            <span class="card-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>`;
+      });
+      html += `</div></section>`;
+    });
+
+    if (!shown) html += `<div class="empty-state">Nothing on the checklist matches "${esc(q)}".</div>`;
+    app.innerHTML = html;
+  }
+
+  // ---------- detail view ----------
+  function renderDetail(id) {
+    const found = findItem(id);
+    if (!found) { location.hash = "#/"; return; }
+    const { sec, item } = found;
+    const q = searchInput.value.trim();
+    const list = allItems();
+    const pos = list.findIndex((x) => x.item.id === id);
+    const prev = list[pos - 1];
+    const next = list[pos + 1];
+    const total = scriptLines(item).length;
 
     let reqs = "";
     (item.requirements || []).forEach((r) => {
-      reqs += `<div class="req">`;
-      // Heading punctuation: keep "Heading:" as is, run "Heading are conducted..." into the sentence,
-      // otherwise end the heading with a period.
       let head = "";
       if (r.heading) {
-        const h = r.heading;
         const runOn = r.text && /^[a-z]/.test(r.text);
-        const punct = /[:.]$/.test(h) || runOn ? "" : ".";
-        head = `<strong>${hl(h, q)}${punct}</strong>${r.text ? " " : ""}`;
+        const punct = /[:.]$/.test(r.heading) || runOn ? "" : ".";
+        head = `<strong>${hl(r.heading, q)}${punct}</strong>${r.text ? " " : ""}`;
       }
-      reqs += `<p>${head}${hl(r.text || "", q)}</p>`;
-      if (r.points && r.points.length) {
-        reqs += `<ul>${r.points.map((p) => `<li>${hl(p, q)}</li>`).join("")}</ul>`;
-      }
+      const ooc = /^\(\(/.test((r.text || "").trim()) || /\)\)$/.test((r.text || "").trim());
+      reqs += `<div class="req${r.heading ? " has-head" : ""}${ooc ? " ooc-req" : ""}">`;
+      if (head || r.text) reqs += `<p>${head}${hl(r.text || "", q)}</p>`;
+      if (r.points && r.points.length) reqs += `<ul>${r.points.map((p) => `<li>${hl(p, q)}</li>`).join("")}</ul>`;
       reqs += `</div>`;
     });
 
     let script = "";
-    if (totalLines) {
-      let n = 0;
-      script += `<details class="drop script" ${scriptMatch ? "open" : ""}>
-        <summary>What to say in-game <span class="count">· ${totalLines} lines</span></summary>
-        <div class="drop-body">
-          <div class="script-tools">
-            <button class="btn primary" data-action="copy-all" data-id="${esc(item.id)}">Copy full script</button>
-            <button class="btn" data-action="reset" data-id="${esc(item.id)}">Reset sent lines</button>
-          </div>
-          <p class="hint" style="color:var(--muted);font-size:13px;margin:0 0 4px">Click any line to copy it. Copied lines fade so you can keep your place.</p>`;
-      item.script.forEach((part) => {
-        if (part.heading) script += `<div class="part-title">${esc(part.heading)}</div>`;
-        (part.lines || []).forEach((line) => {
-          const key = item.id + ":" + n;
-          const ooc = /^\/(b|ooc|pm)\b/i.test(line.trim());
-          script += `<div class="line${ooc ? " ooc" : ""}${sent.has(key) ? " sent" : ""}" data-key="${esc(key)}" data-line="${esc(line)}" title="Click to copy">
-            <span class="num">${n + 1}</span>
-            <span class="txt">${hl(line, q)}</span>
-            <span class="copy-ico">${sent.has(key) ? "✓" : "copy"}</span>
-          </div>`;
-          n++;
-        });
+    let n = 0;
+    (item.script || []).forEach((part) => {
+      script += `<details class="part" open><summary><span>${esc(part.heading || "Script")}</span><em>${(part.lines || []).length}</em></summary><div class="part-lines">`;
+      (part.lines || []).forEach((line) => {
+        const key = item.id + ":" + n;
+        const ooc = /^\/(b|ooc|pm)\b/i.test(line.trim());
+        script += `<div class="line${ooc ? " ooc" : ""}${sent.has(key) ? " sent" : ""}" data-key="${esc(key)}" data-line="${esc(line)}" title="Click to copy">
+          <span class="num">${n + 1}</span>
+          <span class="txt">${hl(line, q)}</span>
+          <span class="copy-ico">${sent.has(key) ? "✓" : "Copy"}</span>
+        </div>`;
+        n++;
       });
       script += `</div></details>`;
-    }
-
-    let notes = "";
-    if (item.trainerNotes && item.trainerNotes.length) {
-      notes = `<details class="drop notes" ${notesMatch ? "open" : ""}>
-        <summary>Trainer notes &amp; answers</summary>
-        <div class="drop-body"><ul>${item.trainerNotes.map((t) => `<li>${hl(t, q)}</li>`).join("")}</ul></div>
-      </details>`;
-    }
-
-    return `<article class="item" id="${esc(item.id)}">
-      <div class="item-header"><div>
-        <div class="item-tag">${esc(sec.title)}</div>
-        <h2>${hl(item.title, q)}</h2>
-      </div></div>
-      ${item.summary ? `<p class="summary">${hl(item.summary, q)}</p>` : ""}
-      ${reqs}
-      ${script}
-      ${notes}
-    </article>`;
-  }
-
-  function render() {
-    const q = searchInput.value.trim();
-    renderSidebar(q);
-    let html = "";
-    data.sections.forEach((sec) => {
-      const items = sec.items.filter((it) => !q || itemText(it).includes(q.toLowerCase()));
-      if (!items.length) return;
-      html += `<h3 class="section-title">${esc(sec.title)}</h3>`;
-      items.forEach((it) => (html += renderItem(sec, it, q)));
     });
-    main.innerHTML = html || `<p class="empty">Nothing on the checklist matches "${esc(q)}".</p>`;
+
+    const notes = (item.trainerNotes || []).length
+      ? `<details class="panel notes" ${q && (item.trainerNotes || []).some((t) => t.toLowerCase().includes(q.toLowerCase())) ? "open" : ""}>
+           <summary><span class="panel-ico">${icon("doc")}</span>Trainer notes &amp; answers<span class="chev"></span></summary>
+           <ul>${item.trainerNotes.map((t) => `<li>${hl(t, q)}</li>`).join("")}</ul>
+         </details>`
+      : "";
+
+    app.innerHTML = `
+      <nav class="crumbs">
+        <a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>All topics</a>
+        <span>/</span><span>${esc(sec.title)}</span>
+      </nav>
+
+      <header class="detail-head">
+        <span class="detail-icon">${itemIcon(item)}</span>
+        <div>
+          <div class="card-sec">${esc(sec.title)} · ${pad(pos + 1)} of ${pad(list.length)}</div>
+          <h1>${hl(item.title, q)}</h1>
+          ${item.summary ? `<p>${hl(item.summary, q)}</p>` : ""}
+          <div class="head-meta">
+            <span class="pill">${topicCount(item)} topics</span>
+            <span class="pill">${total} script lines</span>
+            <a class="jump" href="#script" data-jump>Jump to script ↓</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="detail-grid">
+        <aside class="col-left">
+          <section class="panel">
+            <div class="panel-title"><span class="panel-ico">${icon("doc")}</span>Checklist requirements</div>
+            ${reqs}
+          </section>
+          ${notes}
+        </aside>
+
+        <section class="panel script-panel" id="script">
+          <div class="script-head">
+            <div>
+              <div class="panel-title"><span class="panel-ico">${icon("radio")}</span>What to say in-game</div>
+              <div class="hint">Click a line to copy it. Copied lines fade so you keep your place.</div>
+            </div>
+            <div class="script-tools">
+              <button class="btn primary" data-action="copy-all" data-id="${esc(item.id)}">Copy full script</button>
+              <button class="btn" data-action="reset" data-id="${esc(item.id)}">Reset</button>
+            </div>
+          </div>
+          <div class="progress"><div class="bar" id="bar"></div><span id="progressText"></span></div>
+          ${script}
+        </section>
+      </div>
+
+      <nav class="pager">
+        ${prev ? `<a class="pager-btn" href="#/item/${esc(prev.item.id)}"><small>Previous</small><span>${esc(prev.item.title)}</span></a>` : "<span></span>"}
+        ${next ? `<a class="pager-btn next" href="#/item/${esc(next.item.id)}"><small>Next</small><span>${esc(next.item.title)}</span></a>` : "<span></span>"}
+      </nav>`;
+
+    updateProgress(item.id, total);
   }
+
+  function updateProgress(id, total) {
+    const done = [...sent].filter((k) => k.startsWith(id + ":")).length;
+    const bar = document.getElementById("bar");
+    const txt = document.getElementById("progressText");
+    if (!bar) return;
+    bar.style.width = total ? (done / total) * 100 + "%" : "0";
+    txt.textContent = `${done} of ${total} lines sent`;
+  }
+
+  // ---------- routing ----------
+  function currentId() {
+    const m = location.hash.match(/^#\/item\/([\w-]+)/);
+    return m ? m[1] : null;
+  }
+
+  function render(scrollTop) {
+    const id = currentId();
+    if (id) renderDetail(id);
+    else renderGrid();
+    if (scrollTop) window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("hashchange", () => render(true));
 
   // ---------- events ----------
-  main.addEventListener("click", async (e) => {
+  app.addEventListener("click", async (e) => {
+    const jump = e.target.closest("[data-jump]");
+    if (jump) {
+      e.preventDefault();
+      document.getElementById("script").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const chip = e.target.closest("[data-filter]");
+    if (chip) {
+      sectionFilter = chip.dataset.filter;
+      renderGrid();
+      return;
+    }
     const btn = e.target.closest("[data-action]");
     if (btn) {
       const id = btn.dataset.id;
-      const item = data.sections.flatMap((s) => s.items).find((i) => i.id === id);
-      if (!item) return;
+      const found = findItem(id);
+      if (!found) return;
+      const total = scriptLines(found.item).length;
       if (btn.dataset.action === "copy-all") {
-        await copy(scriptLines(item).join("\n"));
+        await copy(scriptLines(found.item).join("\n"));
         showToast("Full script copied");
       } else if (btn.dataset.action === "reset") {
         [...sent].forEach((k) => { if (k.startsWith(id + ":")) sent.delete(k); });
-        document.querySelectorAll(`#${CSS.escape(id)} .line`).forEach((el) => {
+        app.querySelectorAll(".line").forEach((el) => {
           el.classList.remove("sent");
-          el.querySelector(".copy-ico").textContent = "copy";
+          el.querySelector(".copy-ico").textContent = "Copy";
         });
-        showToast("Lines reset");
+        updateProgress(id, total);
+        showToast("Progress reset");
       }
       return;
     }
@@ -197,6 +358,8 @@
       sent.add(line.dataset.key);
       line.classList.add("sent");
       line.querySelector(".copy-ico").textContent = "✓";
+      const id = line.dataset.key.split(":")[0];
+      updateProgress(id, scriptLines(findItem(id).item).length);
       showToast("Line copied");
     }
   });
@@ -204,29 +367,25 @@
   let searchTimer;
   searchInput.addEventListener("input", () => {
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(render, 120);
+    searchTimer = setTimeout(() => {
+      if (currentId() && searchInput.value.trim()) {
+        location.hash = "#/"; // searching from a topic page jumps back to the grid
+      } else {
+        render(false);
+      }
+    }, 120);
   });
 
-  document.getElementById("menuBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
-  sidebar.addEventListener("click", (e) => {
-    if (e.target.closest(".nav-link")) sidebar.classList.remove("open");
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement !== searchInput) {
+      e.preventDefault();
+      searchInput.focus();
+    } else if (e.key === "Escape" && document.activeElement === searchInput) {
+      searchInput.value = "";
+      searchInput.blur();
+      render(false);
+    }
   });
-
-  // Highlight the nav link for the card currently on screen.
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        document.querySelectorAll(".nav-link").forEach((a) => a.classList.toggle("active", a.dataset.id === en.target.id));
-      });
-    },
-    { rootMargin: "-80px 0px -70% 0px" }
-  );
-  const mo = new MutationObserver(() => {
-    observer.disconnect();
-    document.querySelectorAll(".item").forEach((el) => observer.observe(el));
-  });
-  mo.observe(main, { childList: true });
 
   // ---------- load ----------
   fetch("data/checklist.json", { cache: "no-cache" })
@@ -236,19 +395,11 @@
     })
     .then((json) => {
       data = json;
-      if (json.title) {
-        document.getElementById("siteTitle").textContent = json.title;
-      }
-      if (json.subtitle) {
-        document.getElementById("siteSubtitle").textContent = json.subtitle;
-      }
-      render();
-      if (location.hash) {
-        const el = document.querySelector(location.hash);
-        if (el) el.scrollIntoView();
-      }
+      if (json.title) document.getElementById("siteTitle").textContent = json.title;
+      if (json.subtitle) document.getElementById("siteSubtitle").textContent = json.subtitle;
+      render(false);
     })
     .catch(() => {
-      main.innerHTML = `<p class="empty">Couldn't load the checklist data.</p>`;
+      app.innerHTML = `<div class="empty-state">Couldn't load the checklist data.</div>`;
     });
 })();
