@@ -51,6 +51,384 @@
     "The driver asks for a supervisor and you think he's just stalling. What do you do?",
     "And say Public Works doesn't have a truck for your impound. What now?"
    ]
+  ],
+  [
+   [
+    "Traffic stops are next. You'll make more of these than anything else on patrol, so we're going to break down how one should run."
+   ],
+   [
+    "Any stop with two officers has a contact officer and a cover officer. Sort that out while you're still sitting in the car.",
+    "Contact is the one doing the talking. License, registration, running the occupants, writing the citation. All of that's on them.",
+    "Cover's job is security. Their eyes stay on the vehicle, on the people inside it, and on whatever's happening around the stop.",
+    "That means cover stays quiet. When contact's busy with the ticket book, cover is locked on the occupants' hands."
+   ],
+   [
+    "Some stops need more than two of us. In that case, the words \"requesting additional\" go at the tail end of your code 6.",
+    "Being outnumbered is a reason. So is a location that feels dangerous, or a record that comes back with flags like known evader or assaults on officers.",
+    "Seeing a crime bigger than the traffic violation counts too. Say you watch a baggie get shoved under the seat as you approach.",
+    "Format looks like this. \"2L32, code 6 on Alta St and Vespucci with a white Karin Sultan, index KTR551. Occupied two times. Requesting one additional.\"",
+    "Occupied two times means two people in the car. The number just matches your headcount.",
+    "Never feel embarrassed to ask for one. Sending an extra unit home is easy. Recovering from a stop that went sideways isn't."
+   ],
+   [
+    "Stopping a car with a known gang member inside changes your radio call. Instead of code 6, it's code 6 George.",
+    "\"2L32, code 6 George on Alta St and Vespucci with a white Karin Sultan, index KTR551. Occupied two times.\"",
+    "Every unit, and the gang unit in particular, now knows what you're standing next to and can start moving your way."
+   ],
+   [
+    "Any occupant can ask for a supervisor, and once they do, you have to request one. Even when it's obviously a stall.",
+    "Requesting one doesn't freeze the stop though. Keep working it, and keep the scene under your control until the supervisor rolls up.",
+    "So it's a quick radio call for a supervisor, a heads up to the driver, and back to work."
+   ],
+   [
+    "Impounds come last. The tow is requested once the stop is wrapping up, and it goes to Public Works over the departmental.",
+    "Start with \"Police 2L32, Public Works.\" Once they answer, \"Requesting a flatbed on Alta St and Vespucci for a white Karin Sultan to be taken to impound.\"",
+    "When Public Works has nothing available, request OPG. That stands for Official Police Garage.",
+    "/b OPG is run by NPCs, so print a /do describing the tow, something like the car getting winched onto an OPG flatbed and driven away."
+   ],
+   [
+    "Some questions for you. Who does what on a two officer stop, contact versus cover?",
+    "Tell me a couple of times you'd ask for an additional, then say the whole broadcast.",
+    "You light up a car and recognize the passenger as a gang member. What's the radio call?",
+    "Driver demands a supervisor and he's clearly just buying time. How do you handle it?",
+    "And Public Works has no tow truck free. Then what?"
+   ]
+  ],
+  [
+   [
+    "Quick question before we start. How many traffic stops do you figure you'll make on a normal shift? Plenty. That's why we're spending time on them."
+   ],
+   [
+    "If two of us walk up on a car, who's going to be talking to the driver? That's your contact officer. And the other one? Cover. We pick roles before the doors open.",
+    "What's contact handling? The occupants. Getting their license and registration, running them, writing them up.",
+    "And cover? Watching. The car, whoever's in it, and the area around us. Why? Because someone has to make sure nobody catches us off guard.",
+    "So should cover be making small talk with the driver? Not at all. Contact's looking at paperwork, so cover's looking at hands."
+   ],
+   [
+    "What do you do when two of us isn't enough? At the end of your code 6, you add \"requesting additional.\"",
+    "When's that called for? Outnumbered, a bad feeling about the area, or a record that flags them as a known evader or for assaulting officers.",
+    "What else? Any criminal activity past the traffic violation. Like seeing the passenger keep reaching under the seat.",
+    "How's that sound on the air? \"2L32, code 6 on Strawberry Ave and Davis with a gray Albany Primo, index PRM820. Occupied three times. Requesting one additional.\"",
+    "What does occupied three times tell people? That there are three bodies in that Primo.",
+    "Is anybody going to think less of you for asking? No. An extra unit beats a stop that turns ugly every time."
+   ],
+   [
+    "What changes if you know a gang member's riding in that car? You call it code 6 George instead of a plain code 6.",
+    "\"2L32, code 6 George on Strawberry Ave and Davis with a gray Albany Primo, index PRM820. Occupied three times.\"",
+    "Why bother? So the whole channel, and the gang officers most of all, know exactly what kind of stop it is and can head toward you."
+   ],
+   [
+    "Somebody in the car asks for a supervisor. Do you get to say no? You don't. You request one, even if it's a stalling tactic.",
+    "Does the stop pause while you wait? Also no. You keep working, and the scene stays under your control until they arrive.",
+    "So what does that look like? Supervisor request on the radio, let them know one's coming, and carry on with the stop."
+   ],
+   [
+    "And when does a tow happen? At the very end. Who do you call? Public Works, on the departmental.",
+    "Your opener is, \"Police 2L32, Public Works.\" After they come back, \"Requesting a flatbed on Strawberry Ave and Davis for a gray Albany Primo to be taken to impound.\"",
+    "What if Public Works can't spare a truck? Then you ask for OPG, the Official Police Garage.",
+    "/b And since OPG is NPCed, what do you do? Print a /do for the tow, like the Primo being dragged onto an OPG flatbed and taken off."
+   ],
+   [
+    "Okay, now I'm asking for real. What's the split between contact and cover on a two officer stop?",
+    "What are a couple of reasons for an additional? Then run the broadcast for me.",
+    "The car you just stopped has a known gang member in the back. What goes out?",
+    "He's asking for a supervisor and you're positive it's a stall. What do you do?",
+    "No tow truck from Public Works. What's the move?"
+   ]
+  ],
+  [
+   [
+    "Picture yourself on a traffic stop right now. I'll take you through it from the second your lights come on."
+   ],
+   [
+    "Let's say it's the two of us. Before anybody steps out, we've already agreed who's contact and who's cover.",
+    "Whoever's contact is up at the driver's window. Asking for the license and registration, running the people inside, writing the cite.",
+    "Whoever's cover is posted up watching the car, the passengers, and the street around us so nobody surprises us.",
+    "And that's why cover doesn't chime in. While contact's eyes are on the citation, cover's eyes are on those hands."
+   ],
+   [
+    "Now say we get up there and there's four guys packed in a car. Two of us, four of them. That's a time to tag \"requesting additional\" onto our code 6.",
+    "Same goes for an area that feels wrong, or a record that comes back as a known evader or someone who's assaulted officers.",
+    "Or picture we caught something way past a traffic violation, like a pistol getting passed back between the seats.",
+    "On the radio that's, \"2L32, code 6 on Forum Dr and Grove with a red Declasse Tornado, index TRN417. Occupied four times. Requesting one additional.\"",
+    "Occupied four times because there's four of them sitting in that Tornado.",
+    "We never hold off on asking. A spare unit costs us nothing. A stop that falls apart costs a lot."
+   ],
+   [
+    "Now picture that one of those four is a guy we know runs with a gang. We don't call code 6. We call code 6 George.",
+    "\"2L32, code 6 George on Forum Dr and Grove with a red Declasse Tornado, index TRN417. Occupied four times.\"",
+    "Everybody on the channel hears what kind of stop it is, and the gang officers know to head our way."
+   ],
+   [
+    "Picture the driver leaning out and saying he wants a supervisor. We request one. Even if he's only doing it to drag things out.",
+    "But we don't stand around waiting. We keep running our stop and we keep the scene under control until the supervisor shows.",
+    "One call on the radio, tell him a supervisor's on the way, and keep at it."
+   ],
+   [
+    "Picture it's the end of the stop and the Tornado's getting towed. That tow goes through Public Works on the departmental.",
+    "We'd say, \"Police 2L32, Public Works.\" They respond, and we follow with, \"Requesting a flatbed on Forum Dr and Grove for a red Declasse Tornado to be taken to impound.\"",
+    "If Public Works tells us there's no truck, we ask for OPG, the Official Police Garage.",
+    "/b Since OPG is an NPC process, we write a /do for the tow, like the Tornado being hooked onto an OPG flatbed and pulled away."
+   ],
+   [
+    "Now picture it again and answer. On our stop, what's contact doing, and what's cover doing?",
+    "Give me two reasons we'd call for an additional, and then put out that broadcast like we're there.",
+    "One of the people in the car is a known gang member. What do we say on the radio?",
+    "The driver asks for a supervisor and he's obviously stalling. What do we do?",
+    "Public Works has no truck. What's next?"
+   ]
+  ],
+  [
+   [
+    "Traffic stops. For each part, I'm going to give you the rule and then why it exists, because the why is what makes it stick."
+   ],
+   [
+    "The rule, one contact and one cover on any two officer stop, decided before getting out. Why? So you're not both doing the same job and nobody's watching.",
+    "Contact engages the occupants. Driver, license, registration, running them and writing the cite.",
+    "Cover watches the car, the people in it and the surrounding area. Why? To keep the scene secure and stop anyone from being blindsided.",
+    "Cover stays out of the conversation. Why? Because with contact's head down, somebody still needs eyes on those hands."
+   ],
+   [
+    "The rule, if you want more units, \"requesting additional\" goes at the end of your code 6. Why? So help is already rolling before things get bad.",
+    "You use it when you're outnumbered, the area feels dangerous, or the record has danger flags like known evader or assaults on officers.",
+    "Also when you've seen something criminal past the traffic infraction, like smelling weed and spotting an open bottle when you walk up.",
+    "On the radio, \"2L32, code 6 on Power St and Elgin with a silver Ubermacht Oracle, index ORC092. Occupied three times. Requesting one additional.\"",
+    "Occupied three times, because three people are in that Oracle. Why say it? So the units coming know how many people they're walking into.",
+    "Ask without hesitating. Why? Because an extra unit is always cheaper than a stop that goes wrong."
+   ],
+   [
+    "The rule, a known gang member in the car means code 6 George instead of code 6. Why? It flags the stop as higher risk.",
+    "\"2L32, code 6 George on Power St and Elgin with a silver Ubermacht Oracle, index ORC092. Occupied three times.\"",
+    "The gang officers especially will hear that, and they'll know to start heading toward you."
+   ],
+   [
+    "The rule, if an occupant asks for a supervisor, you request one. Why? Because it's an obligation, not a judgment call, even if they're stalling.",
+    "But the stop doesn't stop. Why? Because you're still responsible for that scene until the supervisor gets there.",
+    "So request one, let them know, and keep working."
+   ],
+   [
+    "The rule, impounds happen at the end of the stop through Public Works on the departmental. Why? The car is part of your scene until you're done with it.",
+    "\"Police 2L32, Public Works.\" When they answer, \"Requesting a flatbed on Power St and Elgin for a silver Ubermacht Oracle to be taken to impound.\"",
+    "The rule if Public Works has no truck, request OPG, the Official Police Garage. Why? The car still has to go somewhere.",
+    "/b OPG is NPCed, so you print a /do describing the tow, such as an OPG flatbed loading the Oracle and taking it to impound."
+   ],
+   [
+    "Let's see what you held onto. What does contact do, and what does cover do?",
+    "Two reasons you'd request an additional, and then the broadcast.",
+    "There's a known gang member in the car you stopped. What do you broadcast, and why?",
+    "The driver asks for a supervisor and you think he's stalling. What do you do?",
+    "Public Works can't send a truck. What do you request instead?"
+   ]
+  ],
+  [
+   [
+    "Alright, traffic stops. These are bread and butter, so let's nail down how we do them."
+   ],
+   [
+    "Two of us on a stop means somebody's contact and somebody's cover. Know which one you are before your boots hit the road.",
+    "Contact gets up there and deals with the people. Grab the license, grab the registration, run 'em, write the ticket.",
+    "Cover hangs back and watches. The car, who's in it, what's going on around it. Nobody sneaks up on us on your watch.",
+    "So cover isn't shooting the breeze with the driver. If contact's writing, you're staring at hands."
+   ],
+   [
+    "Every now and then two of us won't cut it. Just stick \"requesting additional\" at the end of your code 6 and someone'll head over.",
+    "That's for when they've got more people than we do, when the block's bad, or when their record lights up with known evader or assaulting cops.",
+    "Or if you catch them doing something way worse than running a stop sign. Like a bag flying out the passenger window.",
+    "On the radio, \"2L32, code 6 on Mirror Park Blvd and Nikola with a green Vapid Minivan, index MNV334. Occupied two times. Requesting one additional.\"",
+    "Occupied two times, two people in the van. That's all that means.",
+    "And look, nobody's keeping score on who asks for help. Better that than eating a stop that went bad."
+   ],
+   [
+    "Got a known gangbanger in the car? Then it's not a regular code 6, it's code 6 George.",
+    "\"2L32, code 6 George on Mirror Park Blvd and Nikola with a green Vapid Minivan, index MNV334. Occupied two times.\"",
+    "That way the whole channel knows what's up, and the gang unit can start rolling your way."
+   ],
+   [
+    "If anybody in there asks for a sup, you call one. Period. Even if you know he's just trying to burn time.",
+    "But you don't stand there twiddling your thumbs. Keep the stop going and keep it under control till the sup pulls up.",
+    "Call it out, tell him one's coming, and get back to it."
+   ],
+   [
+    "Towing's the last thing. Once you're done with the stop, hit up Public Works on the departmental.",
+    "\"Police 2L32, Public Works.\" They come back, then you say, \"Requesting a flatbed on Mirror Park Blvd and Nikola for a green Vapid Minivan to be taken to impound.\"",
+    "Public Works got no truck? Fine, ask for OPG. Official Police Garage.",
+    "/b OPG's NPCed, so throw out a /do for the tow. Something like the van getting loaded up on an OPG flatbed and hauled off."
+   ],
+   [
+    "Alright, your turn. Two of us on a stop, who's doing what?",
+    "Give me a couple reasons to ask for an additional, then hit me with the broadcast.",
+    "Known gangbanger in the passenger seat. What are you putting out?",
+    "Driver wants a sup and he's obviously just stalling. What do you do?",
+    "Public Works is out of trucks. What now?"
+   ]
+  ],
+  [
+   [
+    "For traffic stops you need five things down. Contact and cover, requesting an additional, gang stops, supervisor requests, and impounds."
+   ],
+   [
+    "Number one is contact and cover. Two officers on a stop, one takes each role, and that's settled before anyone gets out.",
+    "Contact engages the occupants. License, registration, running them, writing the citation.",
+    "Cover gives visual and tactical support. That's watching the vehicle, the occupants, and the scene around them.",
+    "Cover stays out of the conversation. Contact's on the paperwork, cover's on the hands."
+   ],
+   [
+    "Number two is requesting an additional. If you need more units, \"requesting additional\" goes on the end of your code 6.",
+    "There are four reasons. Outnumbered. Dangerous environment. Danger flags on their record, like known evader or assaults on officers.",
+    "And four, criminal activity beyond the traffic infraction, like a passenger trying to tuck a pistol between the seats.",
+    "Broadcast, \"2L32, code 6 on Hawick Ave and Alta with a blue Benefactor Schwartzer, index SCH778. Occupied two times. Requesting one additional.\"",
+    "Occupied two times is the head count. Five in the car would be occupied five times.",
+    "Ask right away. One extra unit never hurt anybody, and a stop that goes bad is a lot harder to fix."
+   ],
+   [
+    "Number three is gang stops. If you know there's a gang member in the vehicle, radio code 6 George instead of code 6.",
+    "\"2L32, code 6 George on Hawick Ave and Alta with a blue Benefactor Schwartzer, index SCH778. Occupied two times.\"",
+    "That tells every unit, particularly the gang officers, what kind of stop you're on so they can respond."
+   ],
+   [
+    "Number four is supervisor requests. Any occupant asks for one, you're required to request it, stall tactic or not.",
+    "That doesn't end your stop. You keep working and keep control of the scene until the supervisor arrives.",
+    "Make the request on the radio, let the occupant know, and continue."
+   ],
+   [
+    "Number five is impounds. They're done at the end of the stop by contacting Public Works on the departmental.",
+    "\"Police 2L32, Public Works.\" After they acknowledge, \"Requesting a flatbed on Hawick Ave and Alta for a blue Benefactor Schwartzer to be taken to impound.\"",
+    "If Public Works has no tow truck, request OPG, the Official Police Garage.",
+    "/b OPG is NPCed, so print a /do detailing the tow, like the Schwartzer being secured on an OPG flatbed and transported to impound."
+   ],
+   [
+    "Five questions, one per part. Number one, contact and cover, what does each do?",
+    "Number two, give me two reasons to request an additional and then the broadcast.",
+    "Number three, known gang member in the car you stopped. What do you radio?",
+    "Number four, the driver asks for a supervisor and you think it's a stall. What do you do?",
+    "Number five, Public Works has no truck. What do you request?"
+   ]
+  ],
+  [
+   [
+    "Traffic stops look easy, but rookies trip over the same handful of things on them. I'll teach you how they work and call out the usual slip ups as we go."
+   ],
+   [
+    "Slip up number one is two officers getting out with no plan. Before you leave the car, one of you is contact and one of you is cover.",
+    "Contact deals with the occupants. License, registration, running the driver, writing the cite.",
+    "Cover watches the vehicle, the occupants, and the surroundings, so the scene stays secure.",
+    "Where cover usually slips up is joining the conversation. If contact is writing, cover's job is hands, not small talk."
+   ],
+   [
+    "Another slip up is waiting until it's too late to call for help. If you need more units, \"requesting additional\" goes at the end of your code 6.",
+    "You'll want one if you're outnumbered, if the area feels dangerous, or if their record shows danger flags like known evader or assaults on officers.",
+    "Also if you see criminal activity past a traffic infraction, like a digital scale peeking out of the center console.",
+    "Done right, \"2L32, code 6 on Sinner St and Capital Blvd with a black Dinka Blista, index BLS205. Occupied three times. Requesting one additional.\"",
+    "New guys always forget the occupied part. It's how many people are in the car, so three people is occupied three times.",
+    "And the worst slip up is being too proud to ask. Nobody's judging you for it. A stop gone bad is the real problem."
+   ],
+   [
+    "I hear this one constantly. Somebody knows there's a gang member in the car and still calls a plain code 6. It should be code 6 George.",
+    "\"2L32, code 6 George on Sinner St and Capital Blvd with a black Dinka Blista, index BLS205. Occupied three times.\"",
+    "That tells every unit, the gang officers above all, what kind of stop you're on so they can head over."
+   ],
+   [
+    "Another common slip up is refusing a supervisor because you figure the person's stalling. If anyone in the car asks, you request one.",
+    "And the opposite slip up is shutting the whole stop down to wait. Don't. Keep control and keep working until the supervisor gets there.",
+    "Request one, tell them it's coming, and carry on."
+   ],
+   [
+    "With impounds, people slip up by calling the tow halfway through. It happens at the end, through Public Works on the departmental.",
+    "\"Police 2L32, Public Works.\" When they reply, \"Requesting a flatbed on Sinner St and Capital Blvd for a black Dinka Blista to be taken to impound.\"",
+    "And if Public Works has no truck, don't just leave the car sitting there. Request OPG, the Official Police Garage.",
+    "/b OPG is NPCed, and a lot of people forget this part. Print a /do describing the tow, like an OPG flatbed loading up the Blista and driving off."
+   ],
+   [
+    "Let's see if you'd dodge those slip ups. Contact and cover, what's each one's job?",
+    "Couple of reasons to request an additional, then give me the broadcast.",
+    "Known gang member riding in the car you stopped. What's the broadcast?",
+    "Driver wants a supervisor and you think he's stalling. What do you do?",
+    "Public Works can't send a truck. What do you do?"
+   ]
+  ],
+  [
+   [
+    "I like to think of a traffic stop like a play. Two actors, a stage crew, and it only works when everybody sticks to their part."
+   ],
+   [
+    "The two actors are contact and cover, and you cast those roles before you step out of the car.",
+    "Contact has the speaking part. They handle the driver and passengers, collect the license and registration, run them and write the cite.",
+    "Cover is security for the show. They're watching the car, the people inside it, and the whole stage around it so nothing catches anyone off guard.",
+    "So cover doesn't steal contact's lines. While contact is reading the paperwork, cover is watching hands."
+   ],
+   [
+    "Sometimes the cast is too small. If you need more units, put \"requesting additional\" at the end of your code 6.",
+    "That's when the car has you outnumbered, the area feels dangerous, or their record has flags like known evader or assaults on officers.",
+    "Or when you've seen something criminal beyond the traffic stuff, like a ski mask and gloves sitting on the back seat.",
+    "Your line would be, \"2L32, code 6 on Vinewood Blvd and Las Lagunas with a yellow Vapid Dominator, index DOM611. Occupied four times. Requesting one additional.\"",
+    "Occupied four times is your headcount. Four people sitting in that Dominator.",
+    "There's no shame in calling for more cast members. A crowded stage is fine. A show that falls apart isn't."
+   ],
+   [
+    "If one of the people in the car is a known gang member, the stop gets a different name. Code 6 George.",
+    "\"2L32, code 6 George on Vinewood Blvd and Las Lagunas with a yellow Vapid Dominator, index DOM611. Occupied four times.\"",
+    "Think of it as a heads up to the whole channel, especially the gang officers, so they can start making their way to you."
+   ],
+   [
+    "If anyone in the car asks for a supervisor, you bring one in. Even if it feels like they're just trying to stall the show.",
+    "But the show keeps going. You keep running the stop and keep control of the scene until the supervisor walks on.",
+    "Request one, let them know, and keep going."
+   ],
+   [
+    "Impounds are the final act. They happen at the end of the stop, and you request them from Public Works on the departmental.",
+    "\"Police 2L32, Public Works.\" Once they answer, \"Requesting a flatbed on Vinewood Blvd and Las Lagunas for a yellow Vapid Dominator to be taken to impound.\"",
+    "If Public Works can't send a truck, the understudy steps in. That's OPG, the Official Police Garage.",
+    "/b OPG is NPCed, so the tow gets written into a /do. Describe the Dominator being loaded onto an OPG flatbed and hauled to impound."
+   ],
+   [
+    "Let's run lines. What role does contact play, and what role does cover play?",
+    "Couple of reasons to call for an additional, then the broadcast.",
+    "The passenger in your stop is a known gang member. What's your line on the radio?",
+    "The driver asks for a supervisor and he's clearly stalling. What happens?",
+    "Public Works can't send a truck. Who do you call?"
+   ]
+  ],
+  [
+   [
+    "The next checklist item is traffic stops. They make up a large share of patrol work, so I want you to be confident in how they're conducted."
+   ],
+   [
+    "Every two officer stop has a designated contact officer and a designated cover officer, and those roles should be established before either officer exits the vehicle.",
+    "The contact officer engages directly with the driver and any passengers. This includes obtaining the license and registration, running the occupants and issuing any citation.",
+    "The cover officer is responsible for visual and tactical support, maintaining observation of the vehicle, its occupants and the scene to keep it secure.",
+    "For that reason the cover officer avoids being drawn into conversation. When contact is focused on paperwork, cover is focused on the occupants' hands."
+   ],
+   [
+    "If additional units are needed, the phrase \"requesting additional\" is appended to your code 6 broadcast.",
+    "That's appropriate when you're outnumbered by the occupants, when the environment appears dangerous, or when the record indicates danger, such as a known evader or prior assaults on officers.",
+    "It's also appropriate when you've observed criminal activity beyond the traffic infraction itself, for instance a weapon being passed between occupants.",
+    "The broadcast would read, \"2L32, code 6 on San Andreas Ave and Innocence with a maroon Albany Emperor, index EMP148. Occupied two times. Requesting one additional.\"",
+    "Occupied two times indicates the number of people in the vehicle.",
+    "There's never a reason to hesitate. An additional unit is far preferable to a stop that escalates."
+   ],
+   [
+    "When it's known that a gang member is in the vehicle being stopped, the officer radios code 6 George in place of code 6.",
+    "For example, \"2L32, code 6 George on San Andreas Ave and Innocence with a maroon Albany Emperor, index EMP148. Occupied two times.\"",
+    "This advises every unit, and the gang officers in particular, of the nature of the stop so that they can respond."
+   ],
+   [
+    "Should any occupant request a supervisor, you're obligated to request one to the scene, regardless of whether you believe it's a delay tactic.",
+    "That obligation doesn't require you to halt the stop. You continue and maintain control of the scene until the supervisor arrives.",
+    "Make the request by radio, inform the occupant, and proceed."
+   ],
+   [
+    "Impounds are conducted at the conclusion of the stop by contacting Public Works over the departmental radio.",
+    "You'd open with, \"Police 2L32, Public Works.\" Once they respond, \"Requesting a flatbed on San Andreas Ave and Innocence for a maroon Albany Emperor to be taken to impound.\"",
+    "Should Public Works have no tow truck available, OPG, the Official Police Garage, is requested instead.",
+    "/b OPG is an NPCed process, so a /do should be printed describing the tow, for example the vehicle being secured to an OPG flatbed and transported to impound."
+   ],
+   [
+    "Let's review what we covered. What are the respective responsibilities of the contact and cover officers?",
+    "Name two circumstances that justify requesting an additional, and provide the corresponding broadcast.",
+    "If the vehicle you've stopped contains a known gang member, what do you broadcast?",
+    "If the driver requests a supervisor and you believe he's stalling, how do you proceed?",
+    "If Public Works has no tow truck available, what do you request?"
+   ]
   ]
  ]
 }
