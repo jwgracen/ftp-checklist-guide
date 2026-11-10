@@ -1,0 +1,352 @@
+{
+ "topic": "us-constitution",
+ "headings": [
+  "Opening",
+  "1st Amendment",
+  "4th Amendment",
+  "5th Amendment",
+  "Check for understanding"
+ ],
+ "variants": [
+  [
+   [
+    "Let's tackle the Constitution. There are three amendments you'll run into constantly as a cop, so those are the ones we'll spend time on, the 1st, 4th and 5th."
+   ],
+   [
+    "Starting with the 1st. It covers speech, the press, religious freedom, and people's ability to petition their government. Criticizing police falls squarely inside that.",
+    "So when someone films you and narrates what a lousy cop you are, or swears at you nonstop, they haven't broken any law by doing it. Shrug it off.",
+    "That said, the 1st has limits, and there are certain kinds of speech it won't shield.",
+    "One is incitement, where a person deliberately tries to get people to break the law immediately, and it's genuinely likely they will. Angry rhetoric about someday doesn't qualify.",
+    "Anytime you're looking at a riot charge under FC 106, domestic terrorism under FB 003, or some forms of MC 125 Disturbing the Peace, incitement is usually part of the picture.",
+    "Another is false statements. A lie loses its cover when it's told on purpose, with a guilty mindset, or sometimes just carelessly, depending on which law you're applying.",
+    "It's what allows MC 116 Resisting Arrest and MC 117 Lying to Government Agents to reach someone who gives you a bogus identity during a stop.",
+    "The last is fighting words and true threats. Language designed to provoke a physical fight right then, or a statement that sincerely threatens violence.",
+    "Exaggeration doesn't qualify, though. If someone says their sister will murder them for denting her car, that's protected. The MB 214 Criminal Threats charge rests on this exception."
+   ],
+   [
+    "The 4th is where most of our legal risk lives. It says people can't be compelled to undergo a search or seizure without a search warrant backed by probable cause.",
+    "One recognized exception is exigent circumstances. It applies when any reasonable person, seeing what you saw, would agree you had to act immediately.",
+    "That means preventing someone from being injured, keeping evidence from being destroyed, or stopping a suspect from fleeing. In those moments, a warrant isn't required first.",
+    "But the burden's on you to explain why there wasn't time. If you can't lay that out clearly, a court won't accept it as exigent.",
+    "And if you get it wrong, you hit the fruit of the poisonous tree doctrine. Anything obtained illegally is excluded, along with everything it led you to.",
+    "Say an unlawful search uncovers a burner phone, and the messages on it lead you to a gun stash. The phone is excluded, and the stash goes with it."
+   ],
+   [
+    "Lastly, the 5th. It protects people's right to due process when they're facing criminal charges, so the government has to proceed lawfully and fairly.",
+    "It also gives people the right to refuse to incriminate themselves. That's the whole reason we give Miranda warnings before questioning someone in custody."
+   ],
+   [
+    "Let me check what landed. A woman is screaming insults at you outside a bar. Is that something you can arrest her for?",
+    "Now she points at a parked squad car and tells the crowd to tip it over, and a few of them start toward it. What's different?",
+    "Describe exigent circumstances in your own words, and give me a scenario where it would apply.",
+    "What does the fruit of the poisonous tree doctrine say?"
+   ]
+  ],
+  [
+   [
+    "Constitution, the short version. Out of the whole document, the 1st, 4th and 5th Amendments are what you'll actually use."
+   ],
+   [
+    "First up, the 1st. People get to talk, publish, worship and petition their government. Yes, that covers ripping on cops.",
+    "Being called names or recorded? Legal. Move on.",
+    "A few kinds of speech fall outside that shield, though.",
+    "Incitement. Deliberately stirring people to commit a crime this instant, with real odds they will. Hot air isn't enough.",
+    "Riot charges under FC 106, terrorism under FB 003, and some disturbing the peace under MC 125 all lean on it.",
+    "Lies. Told deliberately, with a guilty mind, or carelessly, a lie can lose protection, depending on the statute.",
+    "Feeding you a phony name? That opens up MC 116 for resisting and MC 117 for lying to a government agent.",
+    "Fighting words and true threats. Talk built to start a fight on the spot, or a serious promise of violence.",
+    "Overblown talk stays legal. \"The boss will skin me alive\" isn't a threat. MB 214, Criminal Threats, hinges on telling the difference."
+   ],
+   [
+    "The 4th. No forcing someone through a search or seizure without a warrant plus probable cause.",
+    "Key exception, exigency. Any reasonable person would say there was no time to wait.",
+    "Someone's about to get hurt, evidence is about to vanish, or a suspect is about to run. Act now, warrant later.",
+    "You'll need to explain why it couldn't wait. No explanation, no exigency.",
+    "Poisonous tree. Get evidence illegally and it's suppressed, along with everything it led to.",
+    "Bad search turns up a locker key, locker holds stolen laptops. Key gone, laptops gone."
+   ],
+   [
+    "The 5th. Due process in criminal cases. The state plays fair and by the book.",
+    "Plus no one has to incriminate themselves, hence Miranda before any custody interview."
+   ],
+   [
+    "Quick ones. Somebody's mouthing off at you nonstop. Can you take them to jail for it?",
+    "Then they wave a group toward a parked car and yell for them to smash it, and the group goes. Now what?",
+    "Exigency. Explain it simply and give me a case.",
+    "Poisonous tree. What happens?"
+   ]
+  ],
+  [
+   [
+    "Imagine you're the defense attorney looking at one of your arrests. The first thing they'd do is check whether you respected the Constitution, so let's make sure you do. Three amendments matter most, the 1st, 4th and 5th."
+   ],
+   [
+    "A defense attorney loves the 1st Amendment. It protects speech, the press, religion, and petitioning the government, and that includes people bad mouthing the police.",
+    "So if your report says you arrested someone because they called you names or filmed you, the attorney will have a field day. That's protected.",
+    "But they also know the 1st has gaps, a few kinds of speech it doesn't protect.",
+    "The first gap is incitement. Speech intended to cause immediate lawless action that's likely to happen. If your report only shows someone ranting, the attorney will say it wasn't incitement.",
+    "Incitement is what holds up FC 106 Incitement to Riot, FB 003 Domestic Terrorism, and parts of MC 125 Disturbing the Peace, so your report needs to show it clearly.",
+    "The second gap is false statements. They're unprotected when knowing, culpable, or negligent, depending on the law, and the attorney will look at which one applies.",
+    "That gap supports MC 116 Resisting Arrest and MC 117 Lying to Government Agents, when someone gives you a false name, for instance.",
+    "The third gap is fighting words and true threats, meaning speech that provokes immediate violence or conveys a genuine threat.",
+    "The attorney will argue hyperbole every time. Someone saying \"my boss is going to kill me\" is protected exaggeration. MB 214 Criminal Threats depends on you showing it was a real threat."
+   ],
+   [
+    "The 4th Amendment is where defense attorneys win most of their cases. It says no one can be forced into a search or seizure without a warrant and probable cause.",
+    "Exigent circumstances is an exception they'll test hard. It applies when a reasonable person would believe immediate action was necessary.",
+    "That covers preventing physical harm, stopping evidence from being destroyed, or preventing a suspect's escape. If those were real, you didn't need a warrant.",
+    "But the attorney will ask you to explain why it couldn't wait. If you can't articulate it, the judge will agree it wasn't exigent.",
+    "And then they'll invoke fruit of the poisonous tree. Evidence obtained illegally gets suppressed, along with everything derived from it.",
+    "Picture them getting an illegal search thrown out that found a hotel key card, which led you to a room full of stolen goods. Both disappear from the case."
+   ],
+   [
+    "They'll check the 5th Amendment too. It protects due process in criminal proceedings, so the government has to follow the rules and treat their client fairly.",
+    "And they'll check whether their client was read Miranda before being questioned in custody, because the 5th protects against self incrimination."
+   ],
+   [
+    "Now you're defending your own arrest. A man yelled insults at you on the sidewalk. Can you justify arresting him for that?",
+    "Then he told the people around him to go loot the phone store, and they started toward it. What changed, and how would you show it?",
+    "Explain exigent circumstances in a way a defense attorney couldn't pick apart, with an example.",
+    "What would the attorney mean by fruit of the poisonous tree?"
+   ]
+  ],
+  [
+   [
+    "Let's go through the Constitution together like we're actually on patrol tonight. We'll run into the 1st, the 4th and the 5th Amendments, so let's talk through each as they come up."
+   ],
+   [
+    "See that guy outside the convenience store filming us and yelling? The 1st Amendment protects his speech, the press, religion, and petitioning the government, including mouthing off about cops.",
+    "So we're not arresting him for that. Cussing at us and recording us isn't a crime by itself. We just let it go.",
+    "But let's talk about where the 1st stops, because there's some speech it doesn't cover.",
+    "Say he starts telling the people around him to go break into the store right now, and they're actually moving. That's incitement, meant to cause immediate lawlessness and likely to work.",
+    "That's what would support charges like FC 106 Incitement to Riot, FB 003 Domestic Terrorism, or parts of MC 125 Disturbing the Peace.",
+    "Now say we stop his friend and he gives us a fake name. False statements lose protection when they're knowing, culpable, or negligent, depending on the law.",
+    "That's where MC 116 Resisting Arrest and MC 117 Lying to Government Agents would come in for us.",
+    "And if he squares up and says he's going to beat us down right here? That's fighting words or a true threat, speech meant to start violence right then or a real threat.",
+    "But if he says his mom's going to kill him for being out this late? That's just exaggeration, and it's protected. MB 214 Criminal Threats only covers real threats."
+   ],
+   [
+    "Okay, let's say we get called to an apartment. The 4th Amendment says we can't force a search or seizure without a warrant and probable cause.",
+    "Now say we hear glass breaking and someone screaming inside. That's exigent circumstances, when a reasonable person would believe we had to act right now.",
+    "It covers preventing harm, stopping evidence from being destroyed, or keeping a suspect from escaping. So we go in without waiting on a warrant.",
+    "But when we write the report, we have to explain exactly why it couldn't wait. If we can't, it wasn't exigent.",
+    "And let's say we'd gone in without a good reason. Fruit of the poisonous tree means anything we found illegally gets thrown out, plus anything it led to.",
+    "So if that bad entry turned up a ledger, and the ledger led us to a drug supplier, the ledger and everything from the supplier are out."
+   ],
+   [
+    "And say we end up arresting someone. The 5th Amendment protects their due process, so we have to follow the rules and treat them fairly the whole way.",
+    "It also protects them from incriminating themselves, so before we question them in custody, we read them Miranda."
+   ],
+   [
+    "Okay, your turn. That guy filming us and yelling insults. Can we arrest him?",
+    "Now he tells the crowd to go break into the store, and they start toward the door. What changed?",
+    "Explain exigent circumstances to me, and give me an example from tonight.",
+    "What's fruit of the poisonous tree?"
+   ]
+  ],
+  [
+   [
+    "For the Constitution, I'll show you the wrong way and the right way to apply each amendment. We're covering the 1st, 4th and 5th."
+   ],
+   [
+    "The 1st protects speech, the press, religion and petitioning the government. Wrong is thinking it doesn't cover criticism of the police. Right is knowing it does.",
+    "Wrong is arresting someone for insulting you or filming you. Right is letting it go, because that's not a crime by itself.",
+    "Wrong is thinking all speech is protected. Right is knowing a few categories aren't.",
+    "Right is recognizing incitement, speech intended to cause immediate lawless action that's likely to happen. Wrong is calling every angry rant incitement.",
+    "Right is knowing incitement supports FC 106 Incitement to Riot, FB 003 Domestic Terrorism and parts of MC 125 Disturbing the Peace.",
+    "Right is knowing false statements can be unprotected when knowing, culpable, or negligent, depending on the law.",
+    "Right is connecting that to MC 116 Resisting Arrest and MC 117 Lying to Government Agents, like someone giving a false name.",
+    "Right is recognizing fighting words and true threats, speech meant to provoke immediate violence or a genuine threat.",
+    "Wrong is treating hyperbole like a threat. Right is knowing \"my wife will kill me\" is protected. MB 214 Criminal Threats relies on this distinction."
+   ],
+   [
+    "Right is knowing the 4th says nobody can be forced into a search or seizure without a warrant and probable cause.",
+    "Right is using exigent circumstances only when a reasonable person would believe immediate action was necessary. Wrong is calling everything exigent.",
+    "Right is applying it to preventing harm, stopping evidence destruction, or preventing escape.",
+    "Wrong is not being able to explain it later. Right is articulating exactly why it couldn't wait.",
+    "Right is understanding fruit of the poisonous tree. Illegally obtained evidence is excluded, and so is anything derived from it.",
+    "For example, wrong is an illegal search that finds a pawn slip. Right is knowing that slip, and the stolen rings it led to, are both thrown out."
+   ],
+   [
+    "Right is knowing the 5th protects due process in criminal proceedings, so the government follows the rules and treats people fairly.",
+    "Wrong is questioning someone in custody without Miranda. Right is reading it first, because the 5th protects against self incrimination."
+   ],
+   [
+    "Show me the right way. Someone's insulting you. What's right?",
+    "Now they tell a crowd to vandalize a bus stop, and the crowd starts toward it. What's right now?",
+    "What's the right way to describe exigent circumstances? Give me an example.",
+    "What's the right definition of fruit of the poisonous tree?"
+   ]
+  ],
+  [
+   [
+    "When I was a P1, I nearly arrested a guy for calling me a pig. My FTO stopped me, and then he gave me this exact talk on the 1st, 4th and 5th Amendments."
+   ],
+   [
+    "He told me the 1st protects speech, the press, religion and petitioning the government, and that includes people saying terrible things about cops.",
+    "So that guy calling me names and filming me hadn't committed a crime. My FTO said thick skin is part of the uniform.",
+    "Then he told me there are some kinds of speech that aren't protected, and those were the ones I should be watching for.",
+    "Incitement was the first. Speech intended to cause lawless action right then, that's actually likely to happen. He said the guy I almost arrested was just venting, not inciting.",
+    "He told me incitement is what backs up FC 106 Incitement to Riot, FB 003 Domestic Terrorism, and parts of MC 125 Disturbing the Peace.",
+    "Then false statements. They can lose protection if they're knowing, culpable, or negligent, depending on the law.",
+    "His example was a kid who gave him his older brother's name and date of birth. That's the kind of thing MC 116 for resisting and MC 117 for lying to a government agent were written for.",
+    "Then fighting words and true threats. Words meant to start violence right then, or a genuine threat to hurt someone.",
+    "But he said hyperbole is still protected. The guy saying his landlord would kill him over rent wasn't making a threat. MB 214 Criminal Threats relies on that difference."
+   ],
+   [
+    "Then he moved on to the 4th, which he said would matter more to me than anything. Nobody can be forced into a search or seizure without a warrant and probable cause.",
+    "The exception he said I'd lean on most was exigency. The test, he told me, is whether any reasonable person in my boots would've felt there was zero time to wait.",
+    "Like preventing harm, preventing evidence from being destroyed, or preventing a suspect's escape. Then I didn't need to wait for a warrant.",
+    "But he warned me I'd have to explain why it couldn't wait. If I couldn't articulate it, it wasn't exigent.",
+    "Then he got serious about the poisonous tree. Whatever you dig up through an illegal search gets suppressed, and every lead that grew out of it dies with it.",
+    "He told me about a case he lost early on. A bad search found a gym bag tag, which led to a locker full of stolen guns. Both got tossed."
+   ],
+   [
+    "Last was the 5th. He said it protects due process in criminal cases, so the government has to follow the rules and treat people fairly.",
+    "He also pointed out that the 5th lets people refuse to be a witness against themselves. That's why, with him, Miranda got read every single time before a custody interview."
+   ],
+   [
+    "Okay, same questions he asked me. A guy's calling you a pig to your face. Can you arrest him?",
+    "Then he tells the crowd to go smash up the food truck, and they start toward it. What changed?",
+    "Explain exigent circumstances in your own words, with an example.",
+    "What's fruit of the poisonous tree?"
+   ]
+  ],
+  [
+   [
+    "Let's look at the Constitution through the eyes of the people we deal with. Each amendment we're covering, the 1st, 4th and 5th, protects something they have a right to."
+   ],
+   [
+    "The public has the right to speak freely, publish, practice their religion and petition the government, under the 1st Amendment. That includes the right to criticize us.",
+    "So the person cursing at you or filming you is exercising a right. They haven't committed a crime by doing that.",
+    "But the community also has a right to be safe, which is why a few kinds of speech aren't protected.",
+    "Incitement threatens the community. It's speech intended to cause immediate lawless action that's likely to happen. Ranting alone doesn't count.",
+    "That's what supports FC 106 Incitement to Riot, FB 003 Domestic Terrorism, and parts of MC 125 Disturbing the Peace.",
+    "False statements can harm investigations, so they lose protection when knowing, culpable, or negligent, depending on the law.",
+    "That supports MC 116 Resisting Arrest and MC 117 Lying to Government Agents, such as giving a false name.",
+    "And everyone has a right not to be attacked or threatened, so fighting words and true threats, meant to start immediate violence or genuinely threatening it, aren't protected.",
+    "But people also have a right to exaggerate. \"My dad's going to kill me for this grade\" is protected. MB 214 Criminal Threats relies on this exception."
+   ],
+   [
+    "Under the 4th, people have the right not to be searched or seized without a warrant and probable cause.",
+    "The public also needs us to act in emergencies, which is why exigent circumstances exists. It applies when a reasonable person would believe immediate action was necessary.",
+    "That means protecting someone from harm, protecting evidence from destruction, or preventing a suspect from escaping, without waiting on a warrant.",
+    "But the person whose rights you set aside deserves an explanation. You have to articulate why it couldn't wait, or it wasn't exigent.",
+    "And if their rights were violated, fruit of the poisonous tree protects them. Illegally obtained evidence is excluded, along with anything derived from it.",
+    "For example, if an illegal search finds a rental car receipt, and the rental car has stolen cash in it, both are excluded."
+   ],
+   [
+    "Under the 5th, a person facing criminal charges has the right to due process. The government has to follow the rules and treat them fairly.",
+    "They also have the right not to incriminate themselves, which is why we read them Miranda before questioning them in custody."
+   ],
+   [
+    "Let's check. Someone's yelling insults at you. What right are they exercising, and can you arrest them?",
+    "Now they tell the crowd to go wreck a parked car, and people start toward it. What changed?",
+    "Explain exigent circumstances in your own words, with an example.",
+    "What does fruit of the poisonous tree protect?"
+   ]
+  ],
+  [
+   [
+    "Here's my short list of Constitution tips. Follow them and your arrests will survive a courtroom. They're grouped by the 1st, 4th and 5th Amendments."
+   ],
+   [
+    "Tip one, assume speech is protected until it clearly isn't. The 1st shields talking, publishing, religion and petitioning the government, critics of police included.",
+    "Tip two, never book someone for name calling or for pointing a camera at you. You'll lose that every time.",
+    "Tip three, learn the handful of carve outs, because those are where real charges come from.",
+    "Tip four, incitement needs both intent and likelihood. Someone urging people to commit a crime this second, who could actually pull it off. Yelling about the government doesn't cut it.",
+    "Tip five, when your report charges FC 106 for a riot, FB 003 for terrorism, or certain MC 125 offenses, describe the incitement in detail.",
+    "Tip six, lies can be chargeable. Knowing, culpable, or negligent falsehoods can lose protection, depending on the statute in play.",
+    "Tip seven, a fake name during a stop is your link to MC 116 for resisting or MC 117 for lying to a government agent.",
+    "Tip eight, fighting words and true threats aren't protected. That's speech built to start a fight immediately, or a sincere threat of harm.",
+    "Tip nine, don't overreact to figures of speech. \"I'm dying out here\" or \"my kid's gonna be the death of me\" is protected. MB 214 needs a real threat."
+   ],
+   [
+    "Tip ten, treat the 4th as your default. No compelled search or seizure without both a warrant and probable cause.",
+    "Tip eleven, save exigency for true emergencies, where any reasonable person would say you had to move right now.",
+    "That's to stop harm to someone, to keep evidence from being wiped out, or to keep a suspect from getting away.",
+    "Tip twelve, write down why it couldn't wait while it's fresh. If you can't explain it, a judge won't buy it.",
+    "Tip thirteen, remember the poisonous tree. Illegal evidence gets suppressed, and so does every lead it gave you.",
+    "For instance, an unlawful search finds a parking stub, the stub leads to a van full of stolen tools. Lose the stub, lose the van."
+   ],
+   [
+    "Tip fourteen, the 5th guarantees due process in criminal cases. Every step has to be lawful and fair to the accused.",
+    "Final tip, Miranda comes before you question anyone in custody. The 5th says nobody has to incriminate themselves."
+   ],
+   [
+    "Let's test the tips. A guy outside the liquor store keeps calling you every name in the book. Arrest?",
+    "He then shouts at his buddies to go set the dumpster on fire, and they start pulling out lighters. What changed?",
+    "Give me exigency in plain language, and a situation that fits.",
+    "What does the poisonous tree rule do to your evidence?"
+   ]
+  ],
+  [
+   [
+    "I'm going to explain the 1st, 4th and 5th Amendments by telling you what happens when officers ignore them. That's usually the fastest way to learn."
+   ],
+   [
+    "Ignore the 1st and you'll end up arresting people for speech that's protected, including speech criticizing police. It covers speech, the press, religion and petitioning government.",
+    "Arrest someone for insulting you or filming you, and you've made a bad arrest and earned a complaint. That's not a crime by itself.",
+    "But ignore the exceptions, and you'll miss real crimes. A few kinds of speech aren't protected.",
+    "Miss incitement, and a crowd riots while you stand there. Incitement is speech intended to cause immediate lawless action that's likely to happen.",
+    "It's what supports FC 106 Incitement to Riot, FB 003 Domestic Terrorism, and parts of MC 125 Disturbing the Peace.",
+    "Miss false statements, and someone walks off with a fake name. They're unprotected when knowing, culpable, or negligent, depending on the law.",
+    "That's how MC 116 Resisting Arrest and MC 117 Lying to Government Agents come into play.",
+    "Miss fighting words and true threats, and someone gets hurt. That's speech meant to provoke immediate violence or a genuine threat.",
+    "But treat hyperbole like a threat, and you've arrested someone for nothing. \"My boss will kill me\" is protected. MB 214 Criminal Threats depends on the difference."
+   ],
+   [
+    "Ignore the 4th, and your cases fall apart. Nobody can be forced into a search or seizure without a warrant and probable cause.",
+    "Exigent circumstances lets you act without one, when a reasonable person would believe immediate action was necessary.",
+    "Ignore a real emergency, and someone gets hurt, evidence gets destroyed, or a suspect gets away. That's what exigency is for.",
+    "But claim exigency without being able to explain it, and the court throws it out. You have to articulate why it couldn't wait.",
+    "And when a search is illegal, fruit of the poisonous tree kicks in. The evidence is excluded, and so is anything derived from it.",
+    "Imagine an illegal search finds a bus ticket, which leads you to a suspect's hideout full of evidence. Lose the ticket, and you lose the hideout too."
+   ],
+   [
+    "Ignore the 5th, and you've violated someone's due process. The government has to follow the rules and treat people fairly in criminal cases.",
+    "And skip Miranda before questioning someone in custody, and their statements can get thrown out, because the 5th protects against self incrimination."
+   ],
+   [
+    "Okay, let's see if the consequences stuck. Someone's insulting you. Arrest them, or not?",
+    "They tell a crowd to go tear down a fence, and the crowd starts moving. What changed?",
+    "Explain exigent circumstances, and what happens if you can't articulate it.",
+    "What happens under fruit of the poisonous tree?"
+   ]
+  ],
+  [
+   [
+    "New officers always come to me with the same Constitution questions, so let's knock them out one at a time. They cover everything you need on the 1st, 4th and 5th."
+   ],
+   [
+    "First thing people ask, is the 1st just free speech? It's more. Speech, publishing, religion, and petitioning the government, and yes, that covers criticizing police.",
+    "Next, can I lock someone up for cursing at me? You can't. Mouthing off at an officer, or recording one, isn't criminal in itself.",
+    "Then, so is anything someone says okay? Not quite. A short list of speech isn't protected.",
+    "What's incitement? Trying to get people to commit a crime right then, when it's realistically going to happen. Ranting about it doesn't qualify.",
+    "Where would I see that in charges? Riot cases under FC 106, terrorism cases under FB 003, and some MC 125 disturbing the peace cases.",
+    "Can someone get in trouble for lying? Sometimes. A lie can lose protection if it's deliberate, made with a guilty mind, or careless, depending on the statute.",
+    "When does that come up for us? A fake name on a stop is the classic one, which can bring MC 116 for resisting or MC 117 for lying to a government agent.",
+    "Are threats protected? Not fighting words or true threats, meaning talk meant to start a fight immediately or a serious statement of intent to hurt someone.",
+    "What if they're obviously exaggerating? Then it's protected. \"My girlfriend's gonna kill me\" doesn't count. MB 214 only covers real threats."
+   ],
+   [
+    "What does the 4th actually say? People can't be made to go through a search or seizure unless there's a warrant and probable cause.",
+    "Is there any way around that? Exigency. When a reasonable person would say acting immediately was necessary.",
+    "What counts? Somebody about to get hurt, evidence about to disappear, or a suspect about to escape. In those moments, you act and the warrant can wait.",
+    "Is there a catch? Yes. You'll have to explain why you couldn't wait. If you can't, it doesn't count.",
+    "What's the poisonous tree? Evidence you got illegally is suppressed, and so is anything you found because of it.",
+    "Got an example? An unlawful search turns up a car title, which points you to a stolen sports car. Both get suppressed."
+   ],
+   [
+    "And the 5th? It guarantees due process, so a criminal case has to move forward lawfully and fairly.",
+    "Is that where Miranda comes from? Right. The 5th says nobody has to incriminate themselves, so you read Miranda before questioning someone in custody."
+   ],
+   [
+    "Now I'm asking. Someone's calling you every name they can think of. Is that a crime?",
+    "Then they tell the crowd to go break the windows out of the cars on the block, and the crowd starts moving. What's changed?",
+    "Explain exigency to me like I'm brand new, and give me a scenario.",
+    "What happens to evidence under the poisonous tree rule?"
+   ]
+  ]
+ ]
+}
