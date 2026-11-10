@@ -90,8 +90,8 @@ export async function POST(request) {
       const role = first ? "admin" : "member";
       const status = first ? "approved" : "pending";
       try {
-        await sql`INSERT INTO users (username, display_name, password_hash, role, status, note, approved_by, last_login)
-                  VALUES (${name.toLowerCase()}, ${name}, ${hash}, ${role}, ${status}, ${note || null}, ${first ? "setup" : null}, ${first ? new Date().toISOString() : null})`;
+        await sql`INSERT INTO users (username, display_name, password_hash, role, status, note, approved_by, last_login, preset_group)
+                  VALUES (${name.toLowerCase()}, ${name}, ${hash}, ${role}, ${status}, ${note || null}, ${first ? "setup" : null}, ${first ? new Date().toISOString() : null}, ${first ? 1 : null})`;
       } catch (e) {
         return json({ error: "That username is already taken." }, 409);
       }

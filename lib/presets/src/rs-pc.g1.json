@@ -1,0 +1,37 @@
+{
+ "topic": "rs-pc",
+ "headings": [
+  "Opening",
+  "Reasonable suspicion",
+  "Probable cause",
+  "Check for understanding"
+ ],
+ "variants": [
+  [
+   [
+    "Alright, this one's RS and PC, reasonable suspicion and probable cause. You're gonna use these every single shift, so it's important you get the difference down."
+   ],
+   [
+    "Reasonable suspicion is a belief based on specific, articulable facts that a crime has been, is being, or is about to be committed.",
+    "It's the lower standard, and it's what lets you temporarily detain somebody. A crime doesn't even have to have happened yet, you just need facts that point to criminal activity.",
+    "Articulable facts are basically things you saw that don't look criminal on their own, but when you put them all together, they add up.",
+    "Take a guy who's sweating. That alone means nothing, he could've just been out running.",
+    "But he's sweating, he's in a high crime area, right near where shots were just fired, and he keeps his hand over a bulge in his pocket. Now that's reasonable suspicion.",
+    "That's why being able to articulate it matters so much. In your report you list every one of those facts, not just that he looked suspicious."
+   ],
+   [
+    "Probable cause is a step above that. It's not just suspicion anymore, it's based on facts, evidence or reliable information.",
+    "PC is what you need for arrests, searches and warrants. A reasonable person has to be able to look at what you've got and agree that a crime happened.",
+    "And reliable information doesn't mean an anonymous tip. Somebody calling in without giving their name isn't enough on its own.",
+    "Reliable is an informant, or someone whose story you can back up with evidence or other witnesses, and you've checked it out yourself.",
+    "Easy way to remember it. RS lets you stop and detain somebody. PC lets you arrest and search."
+   ],
+   [
+    "Alright, quick questions. What's the difference between RS and PC, and what does each one let you do?",
+    "Give me a few facts that wouldn't mean anything on their own, but together would give you RS.",
+    "Someone calls in anonymously and says the guy in the red shirt has drugs on him. Is that PC to arrest him?",
+    "Now say you walk up, see a baggie of pills hanging out of his pocket, and he tries to toss it. What do you have now?"
+   ]
+  ]
+ ]
+}

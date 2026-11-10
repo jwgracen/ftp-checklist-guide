@@ -1,0 +1,46 @@
+{
+ "topic": "us-constitution",
+ "headings": [
+  "Opening",
+  "1st Amendment",
+  "4th Amendment",
+  "5th Amendment",
+  "Check for understanding"
+ ],
+ "variants": [
+  [
+   [
+    "Alright, let's get into the Constitution. Not the whole thing, just the parts you're actually gonna run into out here, which is the 1st, 4th and 5th Amendments."
+   ],
+   [
+    "The 1st Amendment protects freedom of speech, press and religion, plus people's right to petition the government. Basically, people can say what they want and complain about us all they want.",
+    "So somebody cussing you out or filming you and talking trash isn't a crime by itself. You've gotta have thick skin with that stuff.",
+    "But there are a few kinds of speech that aren't protected, and those are the ones you need to know.",
+    "First is incitement. That's speech meant to get people to break the law right then and there, and it actually has to be likely to happen. Just talking about it isn't enough.",
+    "That's what backs up charges like FC 106 Incitement to Riot, FB 003 Domestic Terrorism, and parts of MC 125 Disturbing the Peace.",
+    "Second is false statements. Lying isn't always protected, especially when somebody does it on purpose or carelessly enough, depending on the law.",
+    "That's where MC 116 Resisting Arrest and MC 117 Lying to Government Agents come in, like when somebody gives you a fake name to your face.",
+    "Third is fighting words and true threats. That's stuff said to start a fight right then, or an actual threat to hurt somebody.",
+    "Obvious exaggeration is still protected though. Someone saying their boss is gonna kill them for being late isn't a threat. MB 214 Criminal Threats is the charge that relies on this one."
+   ],
+   [
+    "Now the 4th Amendment, which is the big one for us. People can't be forced into a search or seizure without a search warrant and probable cause.",
+    "There are exceptions, and one you'll deal with a lot is exigent circumstances. That's when a reasonable person would believe you had to act right away.",
+    "Like to keep somebody from getting hurt, to stop evidence from being destroyed, or to keep a suspect from getting away. In those cases you can act without waiting on a warrant.",
+    "But you have to be able to explain exactly why it couldn't wait. If you can't put that into words, it wasn't exigent.",
+    "Then there's fruit of the poisonous tree. If a piece of evidence gets obtained illegally, it gets thrown out, and so does anything you found because of it.",
+    "Say you do a bad search, find a key, and that key leads you to a stash house. The key's out, and so is everything in that house. One bad search can tank a whole case."
+   ],
+   [
+    "Last is the 5th Amendment. It protects people's right to due process in criminal cases, meaning the government has to follow the rules and treat them fairly the whole way through.",
+    "It's also where the right to not incriminate yourself comes from, which is why we read Miranda before we question somebody who's in custody."
+   ],
+   [
+    "Okay, couple questions. Somebody's standing on the sidewalk yelling at you and calling you every name in the book. Can you arrest him for it?",
+    "Now he turns to the crowd, tells them to start smashing windows, and they start picking up rocks. What changed?",
+    "Explain exigent circumstances to me in your own words and give me an example.",
+    "And what's fruit of the poisonous tree?"
+   ]
+  ]
+ ]
+}

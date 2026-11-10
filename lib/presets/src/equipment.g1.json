@@ -1,0 +1,56 @@
+{
+ "topic": "equipment",
+ "headings": [
+  "Opening",
+  "TASER",
+  "OC spray",
+  "Hobble",
+  "Helmet",
+  "Less than lethal",
+  "Check for understanding"
+ ],
+ "variants": [
+  [
+   [
+    "Alright, equipment. You've already got all this stuff on your belt, but I want to make sure you know where it goes and when you're actually allowed to use it.",
+    "/b Give the Required Equipment section of the Department Manual a read when you get a chance. It covers all of this in more detail."
+   ],
+   [
+    "Starting with your taser. It's an X26, and it goes in a department approved holster on your support side. So if you're right handed, it's on your left.",
+    "You can carry it cross draw or support side draw, whichever works better for you. The point is it's never on the same side as your gun, so you don't grab the wrong one.",
+    "And the taser doesn't replace going hands on. If somebody's just resisting, you handle it hands on. The taser's for when they've got something that can really hurt you, like a knife or a baton."
+   ],
+   [
+    "Your OC spray is the MK 3, and that goes on your duty belt too.",
+    "If you're ever in a crowd control situation, you need a supervisor's approval before you use it. You don't just start spraying into a crowd.",
+    "Any time you do spray, think about the wind, your own safety, and the fact that it might not even work on the guy. Spray into the wind and it's you and your partner crying."
+   ],
+   [
+    "Your hobble goes on the key ring holder on your belt. Motor officers are the exception, they keep theirs in their pants pocket.",
+    "You use it when somebody keeps fighting with their legs, kicking at you or trying to hurt somebody. It ties their legs up so they can't keep doing it."
+   ],
+   [
+    "Your general duty helmet stays in its bag in the trunk of your car while you're working. If you're not assigned to a car, it stays in your locker.",
+    "You only pull it out for high risk situations or if you're on a K9 track."
+   ],
+   [
+    "Now, less than lethal. These are for violent or potentially violent people when deadly force isn't justified or necessary.",
+    "You'd use them when regular tactics probably aren't gonna work, or when walking up on the guy would be too dangerous.",
+    "And once you've used one on somebody, you make sure they get medical attention if they need it. That's on you.",
+    "The 40mm has to be used from more than five feet away. It's a slow round with an arc on it, so think about what's behind your target before you fire.",
+    "The beanbag shotgun is for getting compliance out of someone who's unruly or violent, and same thing there, you want more than five feet between you.",
+    "Where you aim really matters. You're going for the belly button area or the belt line. If you can't get that, then the legs or arms.",
+    "You never aim for the head, neck, spine, groin, or kidneys. You can seriously hurt or kill somebody that way, and then you've got a whole different problem.",
+    "/b Couple OOC things too. The 40mm isn't a replacement for the taser, and it's not meant for ending foot pursuits or vehicle pursuits if you can avoid it.",
+    "/b Also, don't spam LTL to get someone to comply. If a player doesn't RP the effects, file a report instead of shooting them again, unless a supervisor tells you otherwise."
+   ],
+   [
+    "Alright, let me quiz you real quick. Where does your taser go, and why there?",
+    "You've got a crowd that's getting out of hand. Can you just start using OC on them?",
+    "Somebody's cuffed and still kicking at everybody. What are you grabbing?",
+    "Where are you aiming with the beanbag or the 40mm, and where are you never aiming?",
+    "And how close is too close for the 40mm?"
+   ]
+  ]
+ ]
+}

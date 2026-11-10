@@ -80,6 +80,19 @@ export async function POST(request) {
         return json({ ok: true, tempPassword: temp, message: `Temporary password for ${target.display_name}: ${temp}` });
       }
 
+      case "set-preset": {
+        const g = b.preset === null || b.preset === "" ? null : parseInt(b.preset, 10);
+        if (g !== null && g !== 1 && g !== 2) return json({ error: "Presets are 1 or 2." }, 400);
+        await sql`UPDATE users SET preset_group = ${g} WHERE id = ${target.id}`;
+        // A different preset means a different set of wordings, so start them fresh.
+        await sql`DELETE FROM preset_state WHERE user_id = ${target.id}`;
+        return json({ ok: true, message: g ? `${target.display_name} is now on Preset ${g}.` : `${target.display_name} no longer has a preset.` });
+      }
+
+      case "reset-presets":
+        await sql`DELETE FROM preset_state WHERE user_id = ${target.id}`;
+        return json({ ok: true, message: `All used wordings cleared for ${target.display_name}.` });
+
       case "delete":
         if (self) return json({ error: "You can't delete your own account." }, 400);
         if (lastAdmin) return json({ error: "You can't delete the last admin." }, 400);

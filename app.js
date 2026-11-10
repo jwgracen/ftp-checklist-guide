@@ -73,11 +73,12 @@
   }
 
   let toastTimer;
-  function showToast(msg) {
+  function showToast(msg, isError) {
     toast.textContent = msg;
+    toast.classList.toggle("error", !!isError);
     toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 1400);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), isError ? 3200 : 1400);
   }
 
   async function copy(text) {
@@ -98,16 +99,12 @@
   const allItems = () => data.sections.flatMap((s) => s.items.map((it) => ({ sec: s, item: it })));
   const findItem = (id) => allItems().find((x) => x.item.id === id);
 
-  function scriptLines(item) {
-    const lines = [];
-    (item.script || []).forEach((part) => (part.lines || []).forEach((l) => lines.push(l)));
-    return lines;
-  }
+  const lineCount = (item) => item.lineCount || 0;
 
   function itemText(item) {
     const parts = [item.title, item.summary || ""];
     (item.requirements || []).forEach((r) => parts.push(r.heading || "", r.text || "", ...(r.points || [])));
-    parts.push(...scriptLines(item), ...(item.trainerNotes || []));
+    parts.push(...(item.trainerNotes || []));
     return parts.join(" \n ").toLowerCase();
   }
 
@@ -139,7 +136,7 @@
   function renderGrid() {
     const q = searchInput.value.trim();
     const items = allItems();
-    const totalLines = items.reduce((n, x) => n + scriptLines(x.item).length, 0);
+    const totalLines = items.reduce((n, x) => n + lineCount(x.item), 0);
 
     let html = `
       <section class="hero">
@@ -178,7 +175,7 @@
         </div>
         <div class="grid">`;
       visible.forEach(({ it, idx }) => {
-        const lines = scriptLines(it).length;
+        const lines = lineCount(it);
         const hits = countHits(it, q);
         html += `<a class="card" href="#/item/${esc(it.id)}">
           <div class="card-top">
@@ -211,7 +208,6 @@
     const pos = list.findIndex((x) => x.item.id === id);
     const prev = list[pos - 1];
     const next = list[pos + 1];
-    const total = scriptLines(item).length;
 
     let reqs = "";
     (item.requirements || []).forEach((r) => {
@@ -226,23 +222,6 @@
       if (head || r.text) reqs += `<p>${head}${hl(r.text || "", q)}</p>`;
       if (r.points && r.points.length) reqs += `<ul>${r.points.map((p) => `<li>${hl(p, q)}</li>`).join("")}</ul>`;
       reqs += `</div>`;
-    });
-
-    let script = "";
-    let n = 0;
-    (item.script || []).forEach((part) => {
-      script += `<details class="part" open><summary><span>${esc(part.heading || "Script")}</span><em>${(part.lines || []).length}</em></summary><div class="part-lines">`;
-      (part.lines || []).forEach((line) => {
-        const key = item.id + ":" + n;
-        const ooc = /^\/(b|ooc|pm)\b/i.test(line.trim());
-        script += `<div class="line${ooc ? " ooc" : ""}${sent.has(key) ? " sent" : ""}" data-key="${esc(key)}" data-line="${esc(line)}" title="Click to copy">
-          <span class="num">${n + 1}</span>
-          <span class="txt">${hl(line, q)}</span>
-          <span class="copy-ico">${sent.has(key) ? "✓" : "Copy"}</span>
-        </div>`;
-        n++;
-      });
-      script += `</div></details>`;
     });
 
     const notes = (item.trainerNotes || []).length
@@ -266,7 +245,7 @@
           ${item.summary ? `<p>${hl(item.summary, q)}</p>` : ""}
           <div class="head-meta">
             <span class="pill">${topicCount(item)} topics</span>
-            <span class="pill">${total} script lines</span>
+            <span class="pill">~${lineCount(item)} script lines</span>
             <a class="jump" href="#script" data-jump>Jump to script ↓</a>
           </div>
         </div>
@@ -288,12 +267,11 @@
               <div class="hint">Click a line to copy it. Copied lines fade so you keep your place.</div>
             </div>
             <div class="script-tools">
-              <button class="btn primary" data-action="copy-all" data-id="${esc(item.id)}">Copy full script</button>
-              <button class="btn" data-action="reset" data-id="${esc(item.id)}">Reset</button>
+              <button class="btn primary" data-action="copy-all">Copy full script</button>
+              <button class="btn" data-action="reset">Reset</button>
             </div>
           </div>
-          <div class="progress"><div class="bar" id="bar"></div><span id="progressText"></span></div>
-          ${script}
+          <div id="scriptBody"><p class="loading">Loading script…</p></div>
         </section>
       </div>
 
@@ -302,16 +280,122 @@
         ${next ? `<a class="pager-btn next" href="#/item/${esc(next.item.id)}"><small>Next</small><span>${esc(next.item.title)}</span></a>` : "<span></span>"}
       </nav>`;
 
-    updateProgress(item.id, total);
+    S = null;
+    loadScript(item.id, 0);
   }
 
-  function updateProgress(id, total) {
-    const done = [...sent].filter((k) => k.startsWith(id + ":")).length;
+  // ---------- scripts & wording presets ----------
+  // S = { topic, ready, group, total, used: [n], active, variant, script: [{heading, lines}], error }
+  let S = null;
+  const keyPrefix = () => `${S.topic}:${S.variant || 0}:`;
+  const flatLines = () => (S && S.script ? S.script.flatMap((p) => p.lines) : []);
+  const isLocked = (v) => !!(S && S.ready && S.used.includes(v) && S.active !== v);
+  function firstFree() {
+    for (let i = 1; i <= S.total; i++) if (!S.used.includes(i)) return i;
+    return S.active || 1;
+  }
+
+  async function loadScript(topic, variant) {
+    const r = await api("/api/script?topic=" + encodeURIComponent(topic) + (variant ? "&variant=" + variant : ""));
+    if (currentId() !== topic) return; // navigated away meanwhile
+    const d = r.body || {};
+    if (!r.ok && r.status !== 409) { S = { topic, error: d.error || "Couldn't load the script." }; return renderScript(); }
+    if (d.ready === false) { S = { topic, ready: false, script: d.script, variant: 0 }; return renderScript(); }
+    if (!d.group) { S = { topic, ready: true, error: d.error }; return renderScript(); }
+    S = {
+      topic, ready: true, group: d.group, total: d.total, used: d.used || [], active: d.active || null,
+      variant: d.variant || variant || null, script: d.script || null, error: r.status === 409 ? d.error : null,
+    };
+    if (!variant) return loadScript(topic, S.active || firstFree());
+    renderScript();
+  }
+
+  function renderScript() {
+    const body = document.getElementById("scriptBody");
+    if (!body || !S) return;
+    const q = searchInput.value.trim();
+    let html = "";
+
+    if (S.ready && S.group) {
+      let opts = "";
+      let dots = "";
+      for (let i = 1; i <= S.total; i++) {
+        const locked = isLocked(i);
+        const label = `Preset ${i}` + (S.active === i ? "  (in use)" : locked ? "  (used)" : "");
+        opts += `<option value="${i}" ${i === S.variant ? "selected" : ""} ${locked ? "disabled" : ""}>${label}</option>`;
+        const cls = ["dot-btn", locked ? "used" : "", S.active === i ? "active" : "", S.variant === i ? "current" : ""].join(" ");
+        dots += `<button class="${cls}" data-preset="${i}" ${locked ? "disabled" : ""} title="Preset ${i}${locked ? " (used)" : S.active === i ? " (in use)" : ""}">${i}</button>`;
+      }
+      const left = S.total - S.used.length;
+      const status = S.active === S.variant
+        ? "In use. It stays available until you start a different preset."
+        : "This preset locks for future lessons once you copy from it.";
+      html += `<div class="preset-bar">
+          <label class="preset-select"><span>Preset</span><select id="presetSelect">${opts}</select></label>
+          <div class="preset-dots">${dots}</div>
+          <span class="preset-meta">${left} of ${S.total} unused</span>
+        </div>
+        <div class="preset-status ${S.active === S.variant ? "on" : ""}">${status}</div>`;
+    }
+
+    if (S.error) {
+      body.innerHTML = html + `<div class="notice err"><span>${esc(S.error)}</span></div>`;
+      return;
+    }
+
+    html += `<div class="progress"><div class="bar" id="bar"></div><span id="progressText"></span></div>`;
+    let n = 0;
+    (S.script || []).forEach((part) => {
+      html += `<details class="part" open><summary><span>${esc(part.heading || "Script")}</span><em>${part.lines.length}</em></summary><div class="part-lines">`;
+      part.lines.forEach((line) => {
+        const key = keyPrefix() + n;
+        const ooc = /^\/(b|ooc|pm)\b/i.test(line.trim());
+        html += `<div class="line${ooc ? " ooc" : ""}${sent.has(key) ? " sent" : ""}" data-key="${esc(key)}" data-line="${esc(line)}" title="Click to copy">
+          <span class="num">${n + 1}</span>
+          <span class="txt">${hl(line, q)}</span>
+          <span class="copy-ico">${sent.has(key) ? "✓" : "Copy"}</span>
+        </div>`;
+        n++;
+      });
+      html += `</div></details>`;
+    });
+    body.innerHTML = html;
+    updateProgress();
+  }
+
+  function updateProgress() {
     const bar = document.getElementById("bar");
     const txt = document.getElementById("progressText");
-    if (!bar) return;
+    if (!bar || !S) return;
+    const total = flatLines().length;
+    const done = [...sent].filter((k) => k.startsWith(keyPrefix())).length;
     bar.style.width = total ? (done / total) * 100 + "%" : "0";
     txt.textContent = `${done} of ${total} lines sent`;
+  }
+
+  // Copying is blocked on used presets. The first copy from a new preset marks it used.
+  function copyBlocked() {
+    if (!S || !S.script) return "Nothing to copy yet.";
+    if (isLocked(S.variant)) return `Preset ${S.variant} has already been used for this topic. Pick another preset.`;
+    return null;
+  }
+
+  // Called before the first copy from a preset. Returns true if copying may go ahead.
+  async function claimPreset() {
+    if (!S || !S.ready || !S.group || S.active === S.variant) return true;
+    const topic = S.topic;
+    const v = S.variant;
+    const r = await postJSON("/api/script", { topic, variant: v });
+    if (!S || S.topic !== topic) return false;
+    if (r.body && r.body.used) S.used = r.body.used;
+    if (r.body && r.body.active !== undefined) S.active = r.body.active;
+    if (!r.ok) {
+      showToast(r.body.error || "That preset can't be used right now.", true);
+      renderScript();
+      return false;
+    }
+    if (r.body.cycled) setTimeout(() => showToast("All 10 presets used. The cycle has restarted."), 1500);
+    return true;
   }
 
 
@@ -396,6 +480,7 @@
       const acts = [];
       if (u.role === "admin") acts.push(`<button class="btn sm" data-admin="remove-admin" data-user="${esc(u.username)}">Remove admin</button>`);
       else acts.push(`<button class="btn sm" data-admin="make-admin" data-user="${esc(u.username)}">Make admin</button>`);
+      if (u.presetGroup) acts.push(`<button class="btn sm" data-admin="reset-presets" data-user="${esc(u.username)}">Reset presets</button>`);
       if (!isMe) acts.push(`<button class="btn sm" data-admin="reset" data-user="${esc(u.username)}">Reset password</button>`);
       if (!isMe && u.status === "approved") acts.push(`<button class="btn sm" data-admin="disable" data-user="${esc(u.username)}">Disable</button>`);
       if (u.status === "disabled") acts.push(`<button class="btn sm" data-admin="enable" data-user="${esc(u.username)}">Enable</button>`);
@@ -403,6 +488,11 @@
       return `<tr class="${u.status === "disabled" ? "dim" : ""}">
         <td><div class="who"><span class="avatar">${esc(initials(u.username))}</span><div><strong>${esc(u.username)}${isMe ? ' <span class="you">You</span>' : ""}</strong>${u.note ? `<small>${esc(u.note)}</small>` : ""}</div></div></td>
         <td><span class="tag ${u.role}">${u.role === "admin" ? "Admin" : "Member"}</span></td>
+        <td><select class="mini-select" data-preset-user="${esc(u.username)}">
+          <option value="" ${!u.presetGroup ? "selected" : ""}>None</option>
+          <option value="1" ${u.presetGroup === 1 ? "selected" : ""}>Preset 1</option>
+          <option value="2" ${u.presetGroup === 2 ? "selected" : ""}>Preset 2</option>
+        </select></td>
         <td><span class="tag st-${u.status}">${u.status === "approved" ? "Active" : "Disabled"}</span>${u.mustChange ? '<span class="tag warn">Temp password</span>' : ""}</td>
         <td class="muted">${fmtDate(u.lastLogin)}</td>
         <td><div class="row-actions">${acts.join("")}</div></td>
@@ -417,7 +507,7 @@
       <section class="panel" style="margin-top:20px">
         <div class="panel-title"><span class="panel-ico">${icon("users")}</span>Accounts <em class="count-pill">${others.length}</em></div>
         <div class="table-wrap"><table class="users">
-          <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Last sign in</th><th></th></tr></thead>
+          <thead><tr><th>User</th><th>Role</th><th>Preset</th><th>Status</th><th>Last sign in</th><th></th></tr></thead>
           <tbody>${rows}</tbody>
         </table></div>
       </section>`;
@@ -430,6 +520,7 @@
     reset: (u) => `Reset ${u}'s password? They'll be signed out and get a temporary password.`,
     "remove-admin": (u) => `Remove admin access from ${u}?`,
     "make-admin": (u) => `Give ${u} admin access? Admins can approve and remove accounts.`,
+    "reset-presets": (u) => `Unlock every used preset for ${u} on every topic?`,
   };
 
   async function adminAction(action, username) {
@@ -514,35 +605,54 @@
       renderGrid();
       return;
     }
+    const presetBtn = e.target.closest("[data-preset]");
+    if (presetBtn && S) { loadScript(S.topic, parseInt(presetBtn.dataset.preset, 10)); return; }
     const btn = e.target.closest("[data-action]");
-    if (btn) {
-      const id = btn.dataset.id;
-      const found = findItem(id);
-      if (!found) return;
-      const total = scriptLines(found.item).length;
+    if (btn && S) {
       if (btn.dataset.action === "copy-all") {
-        await copy(scriptLines(found.item).join("\n"));
+        const blocked = copyBlocked();
+        if (blocked) { showToast(blocked, true); return; }
+        const firstUse = S.active !== S.variant;
+        if (!(await claimPreset())) return;
+        await copy(flatLines().join("\n"));
         showToast("Full script copied");
+        if (firstUse) renderScript();
       } else if (btn.dataset.action === "reset") {
-        [...sent].forEach((k) => { if (k.startsWith(id + ":")) sent.delete(k); });
-        app.querySelectorAll(".line").forEach((el) => {
-          el.classList.remove("sent");
-          el.querySelector(".copy-ico").textContent = "Copy";
-        });
-        updateProgress(id, total);
+        const prefix = keyPrefix();
+        [...sent].forEach((k) => { if (k.startsWith(prefix)) sent.delete(k); });
+        renderScript();
         showToast("Progress reset");
       }
       return;
     }
     const line = e.target.closest(".line");
     if (line) {
+      const blocked = copyBlocked();
+      if (blocked) { showToast(blocked, true); return; }
+      const firstUse = S.active !== S.variant;
+      if (!(await claimPreset())) return;
       await copy(line.dataset.line);
       sent.add(line.dataset.key);
+      showToast("Line copied");
+      if (firstUse) { renderScript(); return; }
       line.classList.add("sent");
       line.querySelector(".copy-ico").textContent = "✓";
-      const id = line.dataset.key.split(":")[0];
-      updateProgress(id, scriptLines(findItem(id).item).length);
-      showToast("Line copied");
+      updateProgress();
+    }
+  });
+
+  app.addEventListener("change", (e) => {
+    if (e.target.id === "presetSelect" && S) { loadScript(S.topic, parseInt(e.target.value, 10)); return; }
+    const sel = e.target.closest("[data-preset-user]");
+    if (sel) {
+      const user = sel.dataset.presetUser;
+      const val = sel.value;
+      if (!window.confirm(val ? `Assign ${user} to Preset ${val}? This clears their used presets.` : `Remove ${user}'s preset?`)) { renderAdmin(); return; }
+      postJSON("/api/admin", { action: "set-preset", username: user, preset: val || null }).then((r) => {
+        adminNotice = r.ok ? { text: r.body.message, ok: true } : { text: r.body.error || "Something went wrong.", ok: false };
+        if (r.ok && user.toLowerCase() === me.username.toLowerCase()) me.presetGroup = val ? parseInt(val, 10) : null;
+        renderAdmin();
+      });
     }
   });
 

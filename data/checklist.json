@@ -42,68 +42,12 @@
               ]
             }
           ],
-          "script": [
-            {
-              "heading": "Opening",
-              "lines": [
-                "Alright, next thing on your checklist is the departmental radio. This is different from our normal channel, so I want to make sure you've got it down.",
-                "Our regular radio is just us. The departmental is the shared channel that lets us talk to the other agencies in the county when we need them.",
-                "/b You can see every faction that has access to the departmental with /depfactions. Go ahead and run it real quick so you know who's on there.",
-                "So you've got us, the Sheriff's guys, Fire Metro, PHMC, and whoever else shows up on that list. That's who you can reach on there."
-              ]
-            },
-            {
-              "heading": "Transmitting",
-              "lines": [
-                "The big rule on the departmental is you always say your agency and your callsign at the start of your first transmission.",
-                "Nobody on Fire's side knows who 2L32 is. So you'd say something like, \"Police 2L32 for Fire Metro.\" Who you are first, then who you're calling.",
-                "Once they come back to you and you're talking, you don't have to keep repeating it every time. It's just that first call so they know who's talking."
-              ]
-            },
-            {
-              "heading": "Requesting medical",
-              "lines": [
-                "Medical is the one you'll use the most. Anytime you need medical, whether it's Fire Metro or PHMC, you go through the EMS departmental frequency.",
-                "If you're calling Fire Metro, you've got to tell them what you need. If something's burning, you ask for an engine. If somebody's hurt, you ask for an RA, which is a rescue ambulance.",
-                "So it'd sound like, \"Police 2L32 for Fire Metro, requesting an RA to Strawberry Ave and Davis, one male with a gunshot wound to the leg.\"",
-                "PHMC is a little different because they've got a few departments. You have to tell them which one you're trying to get.",
-                "EMS is for a medical emergency out in the field. ER is if you're trying to reach the emergency room at the hospital. And the Coroners are for when somebody's passed and the body needs to be processed.",
-                "So for example, \"Police 2L32 for PHMC Coroners, requesting a unit to Grove Street for a deceased male.\" Just be specific so they're not guessing."
-              ]
-            },
-            {
-              "heading": "Crime broadcasts",
-              "lines": [
-                "Last part is crime broadcasts. You put one out when a crime just happened and the suspects got away, so every unit out there knows who to look for.",
-                "There's a certain order of info that has to be in it, so listen up. First is what the crime was, like a robbery or an assault with a deadly weapon.",
-                "Then how many minutes ago it happened, and where it happened.",
-                "Then what they left in. Give the vehicle if they had one, and if they ran off on foot, say they're on foot.",
-                "Then the last direction you know they were heading.",
-                "After that, the suspects. How many of them, sex, and descent. So like two male Hispanics, or one female White.",
-                "Then anything that stands out about them. What they're wearing, tattoos, hair, a limp, anything that'd make somebody stand out.",
-                "Then any weapons they used or that you know they've got on them. That one's important because it's what keeps the next officer safe when they roll up.",
-                "And last, the general type of property they took, like cash, jewelry, or a phone.",
-                "Put together it'd sound something like this. \"All units, robbery with a handgun, five minutes ago, at the 24/7 on Innocence Blvd.\"",
-                "\"Suspects left in a black Sultan, last seen northbound on Strawberry Ave. Two male Blacks, early twenties.\"",
-                "\"Suspect one in a red hoodie and black jeans, suspect two in a white tee with a neck tattoo. Suspect one's armed with a black handgun. Taken was cash from the register.\"",
-                "Keep it in that order and keep it calm. If you're all over the place, people miss stuff."
-              ]
-            },
-            {
-              "heading": "Check for understanding",
-              "lines": [
-                "Alright, let me ask you a few real quick. What's the first thing you say when you call another agency on the departmental?",
-                "If you've got a car on fire and someone hurt inside, what are you asking Fire Metro for?",
-                "And if you need a body picked up, who are you calling and on what frequency?",
-                "Last one. Give me a quick crime broadcast for a guy who stole a purse off someone at Legion Square two minutes ago and ran off on foot."
-              ]
-            }
-          ],
           "trainerNotes": [
             "Answers: agency and callsign first. An engine AND an RA from Fire Metro. PHMC Coroners over the EMS frequency.",
             "The purse broadcast should hit crime, time, location, on foot, direction, suspect description, clothing, weapons (or none seen), and property, in that order.",
             "Swap 2L32 for the trainee's own callsign and use whatever streets fit the scene."
-          ]
+          ],
+          "lineCount": 30
         },
         {
           "id": "traffic-stops",
@@ -148,76 +92,14 @@
               "text": "(( OPG is an NPCed process. A /do should be printed detailing the tow of the vehicle. ))"
             }
           ],
-          "script": [
-            {
-              "heading": "Opening",
-              "lines": [
-                "Alright, let's talk traffic stops. You're gonna be doing a ton of these, so I want you to know how we run them from start to finish."
-              ]
-            },
-            {
-              "heading": "Contact and cover",
-              "lines": [
-                "Any time there's two of us on a stop, one of us is contact and the other is cover. We should already know who's who before we even get out of the car.",
-                "Contact is the one who actually deals with the people in the car. Talking to the driver, getting their license and registration, running them, writing the cite.",
-                "Cover's job is to watch. You're keeping eyes on the car, the people inside, and everything going on around us so nobody gets caught off guard.",
-                "So if you're cover, you're not getting pulled into the conversation. If contact has his head down writing, you're the one watching their hands."
-              ]
-            },
-            {
-              "heading": "Requesting an additional",
-              "lines": [
-                "Sometimes two of us isn't enough. When that happens, you add \"requesting additional\" to the end of your code 6 broadcast.",
-                "You'd want one if you're outnumbered by the people in the car, if the area just feels bad, or if their record comes back with flags like a known evader or assaulting officers.",
-                "Same thing if you saw them doing something more serious than a traffic violation, like you watched them toss something out the window.",
-                "It'd sound like this. \"2L32, code 6 on Palomino and Calais with a black Bravado Buffalo, index BCJ234. Occupied one times. Requesting one additional.\"",
-                "\"Occupied one times\" is just how many people are in the car. If there's three in there, it's occupied three times.",
-                "And don't ever feel weird about asking for another unit. Nobody's gonna think less of you, and it's a lot easier than trying to fix a stop that already went bad."
-              ]
-            },
-            {
-              "heading": "Gang encounters",
-              "lines": [
-                "Now, if you know there's a gang member in the car you're stopping, you don't just say code 6. You say code 6 George.",
-                "So it'd be, \"2L32, code 6 George on Palomino and Calais with a black Bravado Buffalo, index BCJ234. Occupied one times.\"",
-                "That lets everybody know what kind of stop you're on, especially the gang officers, so they can start heading your way."
-              ]
-            },
-            {
-              "heading": "Supervisor requests",
-              "lines": [
-                "If anybody in that car asks for a supervisor, you have to request one. That's not optional, even if you think they're just trying to be difficult.",
-                "That doesn't mean you stop everything though. You keep working your stop and keep control of the scene until the supervisor gets there.",
-                "So you get on the radio, request a supervisor to your location, let them know one's on the way, and keep going."
-              ]
-            },
-            {
-              "heading": "Vehicle impounds",
-              "lines": [
-                "Last thing is impounds. If the car's getting towed, that happens at the end of the stop, and you request it from Public Works over the departmental.",
-                "First you'd say, \"Police 2L32, Public Works.\" Once they come back to you, \"Requesting a flatbed on Palomino and Vespucci for a black Bravado Buffalo to be taken to impound.\"",
-                "If Public Works doesn't have a tow truck available, then you request OPG instead. That's the Official Police Garage.",
-                "/b OPG is NPCed, so if you go that route you'll print a /do describing the tow, like the car getting loaded onto an OPG flatbed and taken to impound."
-              ]
-            },
-            {
-              "heading": "Check for understanding",
-              "lines": [
-                "Alright, a few questions. On a two unit stop, what's the difference between contact and cover?",
-                "Give me a couple reasons you'd request an additional, then put out the broadcast for me like you're doing it for real.",
-                "You pull a car over and you know the passenger's a gang member. What do you put out?",
-                "The driver asks for a supervisor and you think he's just stalling. What do you do?",
-                "And say Public Works doesn't have a truck for your impound. What now?"
-              ]
-            }
-          ],
           "trainerNotes": [
             "Contact deals with the occupants. Cover watches the vehicle, occupants and scene for safety.",
             "Additional: outnumbered, dangerous environment, danger flags on record (known evader, assaults LEOs), or criminal activity beyond a traffic infraction. \"Requesting one additional\" goes at the end of the code 6.",
             "Known gang member in the vehicle means code 6 George instead of code 6.",
             "Supervisor requests are mandatory, but the stop continues and the officer keeps control of the scene until one arrives.",
             "Impounds go to Public Works over the departmental at the end of the stop. No truck available means request OPG and print a /do for the tow."
-          ]
+          ],
+          "lineCount": 26
         },
         {
           "id": "pursuits",
@@ -233,104 +115,6 @@
               "text": "This should be taught according to the Department Manual entry on VIT’s."
             }
           ],
-          "script": [
-            {
-              "heading": "Opening",
-              "lines": [
-                "Alright, pursuits. These are some of the most dangerous things we do, so I want you to know exactly how we run them before you ever end up in one.",
-                "We'll go over how to start one, who does what, the PIT and spike strips, and when a pursuit needs to end."
-              ]
-            },
-            {
-              "heading": "Starting a pursuit",
-              "lines": [
-                "The second somebody takes off on you, you put it out on the main radio frequency. Don't wait until you've been chasing them for a mile.",
-                "In that first broadcast you give your callsign, your location, a description of the vehicle and suspects, which way they're going, and why you're chasing them.",
-                "Then you request an air unit and a supervisor, and tell everyone which TAC channel the pursuit is going to.",
-                "So it'd sound something like, \"2L32, in pursuit northbound on Strawberry Ave from Davis. Black Bravado Buffalo, two occupants, wanted for armed robbery.\"",
-                "\"Requesting an air unit and a supervisor. Pursuit's going to TAC 1.\" After that, all the pursuit traffic happens on that TAC channel.",
-                "If you're not in the pursuit but you know something about that car, like it was involved in an earlier call, you put that out on the local TAC.",
-                "Just make sure you say which pursuit it's about, like, \"2L13, the vehicle in TAC 1 is also wanted for an attempted robbery from an earlier call.\""
-              ]
-            },
-            {
-              "heading": "Incident Commander",
-              "lines": [
-                "Once a supervisor joins, they head over, hop on the TAC channel, and declare themselves Incident Commander over base.",
-                "If there's more than one supervisor, whoever's highest in rank takes it. If they're the same rank, it goes by seniority.",
-                "From that point the IC runs the pursuit. They can pull units out, swap who's primary, bring in air, call it off, or decide if we're using a VIT.",
-                "So whatever the IC says goes. If they tell you to back off or end it, you do it right then, no arguing on the radio."
-              ]
-            },
-            {
-              "heading": "Who does what",
-              "lines": [
-                "The initiating unit is whoever started it. Your job is to catch the suspect without putting yourself or anyone else in unreasonable danger.",
-                "You also keep giving updates on where they're going. Frequent and clear, so everybody can follow along.",
-                "If the initiating unit is unmarked or on a motorcycle, they should let a marked unit take the lead when it's reasonable and fall to the back of the line.",
-                "Covert units with no lights or sirens don't get into pursuits unless it's exigent. Even then, they just follow and get a marked four wheeled unit to take over.",
-                "Secondary units are there to back up the primary and put out any important info if they need to.",
-                "And secondary units never go into the wrong lane of traffic at any point. That's how people get killed.",
-                "When air is up, they take over the broadcasts as long as they've got eyes on the car. That lets the primary just focus on driving.",
-                "Air also helps the IC out, telling them what the suspect's doing and if there's a chance to cut them off or a reason to end it. Air gets used on every pursuit if it's available."
-              ]
-            },
-            {
-              "heading": "Vehicle Intervention Techniques",
-              "lines": [
-                "Now VITs. That's our spike strips and the PIT. You need a supervisor's approval before using either one, unless it's exigent and there's no time to ask.",
-                "And you only use a VIT when letting that car keep going would put people in danger of serious injury or death, or when that risk outweighs the risk of doing the VIT.",
-                "That decision gets made carefully, and public safety and officer safety come first."
-              ]
-            },
-            {
-              "heading": "Spike strips",
-              "lines": [
-                "Spike strips, or tire deflation devices, are for slowing or stopping a car by popping the tires.",
-                "Unless it's exigent, don't throw them down on bad terrain or anywhere the suspect could get hurt worse, like curves or roads with a steep drop on the side.",
-                "Same if you can't make sure other traffic, coming or going, is going to be safe.",
-                "Never use them on motorcycles or anything with two or three wheels, unless it's exigent.",
-                "Whoever puts the spikes down has to put the location out on the TAC, so nobody else runs them over. When the car's about to hit them, you can call that out too.",
-                "/b You have to fully RP taking the spike strips out of the trunk before you use them. Only call out their location on TeamSpeak if you can't type it in chat."
-              ]
-            },
-            {
-              "heading": "The PIT",
-              "lines": [
-                "The PIT is where you make contact with the rear quarter panel of the suspect's car, so it spins out and stops. Done right, your car barely gets damaged.",
-                "Where you do it matters most. The area should be clear of people and other occupied cars, and the road needs to be in good shape. No loose gravel or torn up road.",
-                "There's a few times you don't PIT unless it's exigent. If the car's way heavier than yours, like a bus, motor home, semi, or a dually pickup.",
-                "Or if it's something with a high center of gravity, it's carrying hazardous material, or it's a motorcycle, scooter, or three wheeler.",
-                "And you don't PIT someone who's known to be armed.",
-                "Other stuff like roadblocks, boxing them in, ramming, or driving right next to them is strongly discouraged. That's dangerous for everybody.",
-                "Those are only a last resort to save a life, and only with the IC's explicit authorization. And if the suspect's known to be armed, boxing in isn't allowed at all."
-              ]
-            },
-            {
-              "heading": "Ending a pursuit",
-              "lines": [
-                "Last thing, and this is important. The whole time you're in a pursuit, you should be asking yourself if it's still worth it.",
-                "Is it putting the public, us, or even the people in that car at unreasonable risk? Are the speeds way over the normal flow of traffic?",
-                "Can we just grab them later? Is the weather making it dangerous? How serious is the crime compared to the risk we're taking? Do we have air up?",
-                "If we lost them, or we don't know where they are anymore, that's a reason to end it.",
-                "Same goes for chasing someone for a long time when all they did was an infraction, evading, or reckless driving.",
-                "Ending a pursuit isn't failing. Nobody's getting in trouble for calling one off. Somebody getting killed over a traffic violation is how you end up in trouble.",
-                "The IC can also switch to tracking mode if it isn't exigent. Air tracks the car, and the ground units hang back, stay out of the suspect's sight, but stay close enough to move in.",
-                "In that case, ground units just put out whatever info air needs to keep tracking.",
-                "And if the car gets lost, the initiating officer puts out a crime broadcast right away if they can. Once we don't know where the car is, the pursuit search ends."
-              ]
-            },
-            {
-              "heading": "Check for understanding",
-              "lines": [
-                "Alright, a few questions. Somebody takes off on you, what's everything that goes in your first broadcast?",
-                "Who becomes Incident Commander if two supervisors show up?",
-                "You're a secondary unit and the suspect goes into oncoming traffic. Do you follow them?",
-                "You're chasing a semi truck and you think you've got a clean shot at a PIT. Can you take it?",
-                "Give me three reasons you might end a pursuit."
-              ]
-            }
-          ],
           "trainerNotes": [
             "First broadcast (main frequency): callsign, location, vehicle/suspect description, direction, reason, request air unit and a supervisor, and the TAC channel (DM 205.01).",
             "Most senior supervisor by rank becomes IC; if the same rank, by seniority in rank. They declare IC over BASE once on the TAC.",
@@ -338,7 +122,8 @@
             "No PIT on a semi: a significantly heavier vehicle, unless exigent. VITs need supervisor approval unless exigent (DM 205.03).",
             "Termination factors include unreasonable risk to public, officers or occupants; speeds far beyond traffic flow; can be apprehended later; weather; seriousness of the crime; air availability; suspect lost or location unknown; a prolonged pursuit for only an infraction, evading or reckless driving (DM 205.04).",
             "Spike strips: not on two or three wheeled vehicles, not in adverse terrain or where traffic safety can't be assured (absent exigency), location broadcast on L-TAC. Boxing in is prohibited when suspects are known to be armed."
-          ]
+          ],
+          "lineCount": 51
         },
         {
           "id": "preliminary-investigations",
@@ -367,72 +152,14 @@
               "text": "They should understand that basic units are usually tasked with establishing & manning a perimeter when a scene requires it. They should know where and how to put up crime scene tape to cordon an area."
             }
           ],
-          "script": [
-            {
-              "heading": "Opening",
-              "lines": [
-                "Next up is preliminary investigations. That's basically everything you do when you get sent to a call and you're the first one there."
-              ]
-            },
-            {
-              "heading": "Calls for service",
-              "lines": [
-                "First off, a call for service is just any time somebody needs us. Someone calls 911 or 9101, or flags us down, and a unit gets sent out to handle it.",
-                "The thing is, we don't always have enough units to cover everything at once, so calls get prioritized.",
-                "Anything where somebody's life is in danger goes first. Shots fired, an officer needing help, a robbery or assault happening right now, a bad crash with people hurt.",
-                "Stuff that already happened where nobody's in danger, like a car that got broken into last night, can wait. It still matters, it just isn't first in line.",
-                "So if you're tied up on something minor and an emergency call drops, don't be surprised if you get pulled off it."
-              ]
-            },
-            {
-              "heading": "Preliminary investigations",
-              "lines": [
-                "A preliminary investigation is the work the first officers on scene do before the case gets handed off or wrapped up. You're laying the groundwork for everything after.",
-                "There's three things you've got to get done. First is locate, identify and preserve any physical evidence.",
-                "That means finding it, figuring out what it is, and making sure nobody walks through it, moves it, or messes with it before it gets collected.",
-                "Second is interviewing victims and witnesses. Get their names and info, and get their story while it's still fresh in their head.",
-                "Try to keep your witnesses separated if you can. You want what they actually saw, not what the guy standing next to them said he saw.",
-                "Third is identifying and detaining any potential suspects. If somebody matches the description or is still on scene, you detain them while you figure out what happened."
-              ]
-            },
-            {
-              "heading": "Evidence processing",
-              "lines": [
-                "When it comes to collecting evidence, the big thing is contamination. If you mess it up, it can end up being worthless in court.",
-                "Gloves go on every time before you touch anything. Wear nitrile gloves and change them between items so you're not carrying anything from one piece to the next.",
-                "And you don't collect something just because it's there. If the scene's serious enough that detectives or forensics are coming out, you preserve it and leave it for them.",
-                "Shell casings come up a lot, so here's how we handle them. Don't pick one up until it's been marked and photographed right where it landed.",
-                "Pick it up with your gloved hand by the edges. Never stick a pen or anything else in it, and every single casing goes in its own bag.",
-                "Then you label each bag. The label goes date and time first, then the location, then the incident, with a straight line separating each part.",
-                "So for example, \"11/NOV/2026 01:00 | Carson Avenue | Homicide x2.\" That's the day, the month shortened, the year, then the time in 24 hour."
-              ]
-            },
-            {
-              "heading": "Perimeter",
-              "lines": [
-                "Last thing is perimeter. When a scene needs one, it's usually patrol units like us that set it up and hold it.",
-                "Put the tape up wide enough to cover all the evidence and then some. It's way easier to make a perimeter smaller later than it is to make it bigger.",
-                "Run the tape off solid things like poles, trees, or car mirrors, and keep out anyone who doesn't need to be in there, other cops included.",
-                "Whoever's posted on the tape keeps track of who comes in and out. If that's you, it's your job until somebody relieves you."
-              ]
-            },
-            {
-              "heading": "Check for understanding",
-              "lines": [
-                "Alright, a couple questions. You've got a burglary report from last night and a shots fired call drops at the same time. Which one goes first and why?",
-                "What are the three things you've got to get done on a preliminary investigation?",
-                "Walk me through how you'd collect a shell casing, and tell me exactly how you'd label it.",
-                "And when you're putting up crime scene tape, how big are you making it?"
-              ]
-            }
-          ],
           "trainerNotes": [
             "Life safety and in progress calls take priority over cold reports.",
             "Prelim: locate, identify and preserve evidence; interview victims and witnesses; identify and detain potential suspects.",
             "Perimeter: wider than the evidence, tape anchored to fixed objects, controlled entry, held until relieved.",
             "Casing label format: DATE TIME | LOCATION | INCIDENT, e.g. \"11/NOV/2026 01:00 | Carson Avenue | Homicide x2\".",
             "Verify: the checklist also mentions which gloves to wear. The script says nitrile gloves, changed between items. Check it against the current standard."
-          ]
+          ],
+          "lineCount": 27
         },
         {
           "id": "equipment",
@@ -480,75 +207,13 @@
               "text": "LTL devices should not be spammed to gain compliance from the suspect. If a player fails to roleplay the effects of the LTL weapon, then a report should be filed instead of shooting them with the weapon again, unless stated by a supervisor. ))"
             }
           ],
-          "script": [
-            {
-              "heading": "Opening",
-              "lines": [
-                "Alright, equipment. You've already got all this stuff on your belt, but I want to make sure you know where it goes and when you're actually allowed to use it.",
-                "/b Give the Required Equipment section of the Department Manual a read when you get a chance. It covers all of this in more detail."
-              ]
-            },
-            {
-              "heading": "TASER",
-              "lines": [
-                "Starting with your taser. It's an X26, and it goes in a department approved holster on your support side. So if you're right handed, it's on your left.",
-                "You can carry it cross draw or support side draw, whichever works better for you. The point is it's never on the same side as your gun, so you don't grab the wrong one.",
-                "And the taser doesn't replace going hands on. If somebody's just resisting, you handle it hands on. The taser's for when they've got something that can really hurt you, like a knife or a baton."
-              ]
-            },
-            {
-              "heading": "OC spray",
-              "lines": [
-                "Your OC spray is the MK 3, and that goes on your duty belt too.",
-                "If you're ever in a crowd control situation, you need a supervisor's approval before you use it. You don't just start spraying into a crowd.",
-                "Any time you do spray, think about the wind, your own safety, and the fact that it might not even work on the guy. Spray into the wind and it's you and your partner crying."
-              ]
-            },
-            {
-              "heading": "Hobble",
-              "lines": [
-                "Your hobble goes on the key ring holder on your belt. Motor officers are the exception, they keep theirs in their pants pocket.",
-                "You use it when somebody keeps fighting with their legs, kicking at you or trying to hurt somebody. It ties their legs up so they can't keep doing it."
-              ]
-            },
-            {
-              "heading": "Helmet",
-              "lines": [
-                "Your general duty helmet stays in its bag in the trunk of your car while you're working. If you're not assigned to a car, it stays in your locker.",
-                "You only pull it out for high risk situations or if you're on a K9 track."
-              ]
-            },
-            {
-              "heading": "Less than lethal",
-              "lines": [
-                "Now, less than lethal. These are for violent or potentially violent people when deadly force isn't justified or necessary.",
-                "You'd use them when regular tactics probably aren't gonna work, or when walking up on the guy would be too dangerous.",
-                "And once you've used one on somebody, you make sure they get medical attention if they need it. That's on you.",
-                "The 40mm has to be used from more than five feet away. It's a slow round with an arc on it, so think about what's behind your target before you fire.",
-                "The beanbag shotgun is for getting compliance out of someone who's unruly or violent, and same thing there, you want more than five feet between you.",
-                "Where you aim really matters. You're going for the belly button area or the belt line. If you can't get that, then the legs or arms.",
-                "You never aim for the head, neck, spine, groin, or kidneys. You can seriously hurt or kill somebody that way, and then you've got a whole different problem.",
-                "/b Couple OOC things too. The 40mm isn't a replacement for the taser, and it's not meant for ending foot pursuits or vehicle pursuits if you can avoid it.",
-                "/b Also, don't spam LTL to get someone to comply. If a player doesn't RP the effects, file a report instead of shooting them again, unless a supervisor tells you otherwise."
-              ]
-            },
-            {
-              "heading": "Check for understanding",
-              "lines": [
-                "Alright, let me quiz you real quick. Where does your taser go, and why there?",
-                "You've got a crowd that's getting out of hand. Can you just start using OC on them?",
-                "Somebody's cuffed and still kicking at everybody. What are you grabbing?",
-                "Where are you aiming with the beanbag or the 40mm, and where are you never aiming?",
-                "And how close is too close for the 40mm?"
-              ]
-            }
-          ],
           "trainerNotes": [
             "TASER X26 on the support side, cross draw or support side draw, so it isn't confused with the firearm. Not a replacement for hands on unless the subject has an object that can cause significant bodily harm.",
             "OC on crowds requires supervisor approval. Consider wind, officer safety and that it may not work.",
             "Hobble on the key ring holder (motor officers: pants pocket), used when a suspect keeps resisting with their legs.",
             "LTL aim: navel or belt line, then legs or arms. Never head, neck, spine, groin or kidneys. 40mm and beanbag from more than five feet."
-          ]
+          ],
+          "lineCount": 26
         }
       ]
     },
@@ -588,61 +253,13 @@
               "text": "Protects citizens against violations of due process in criminal proceedings."
             }
           ],
-          "script": [
-            {
-              "heading": "Opening",
-              "lines": [
-                "Alright, let's get into the Constitution. Not the whole thing, just the parts you're actually gonna run into out here, which is the 1st, 4th and 5th Amendments."
-              ]
-            },
-            {
-              "heading": "1st Amendment",
-              "lines": [
-                "The 1st Amendment protects freedom of speech, press and religion, plus people's right to petition the government. Basically, people can say what they want and complain about us all they want.",
-                "So somebody cussing you out or filming you and talking trash isn't a crime by itself. You've gotta have thick skin with that stuff.",
-                "But there are a few kinds of speech that aren't protected, and those are the ones you need to know.",
-                "First is incitement. That's speech meant to get people to break the law right then and there, and it actually has to be likely to happen. Just talking about it isn't enough.",
-                "That's what backs up charges like FC 106 Incitement to Riot, FB 003 Domestic Terrorism, and parts of MC 125 Disturbing the Peace.",
-                "Second is false statements. Lying isn't always protected, especially when somebody does it on purpose or carelessly enough, depending on the law.",
-                "That's where MC 116 Resisting Arrest and MC 117 Lying to Government Agents come in, like when somebody gives you a fake name to your face.",
-                "Third is fighting words and true threats. That's stuff said to start a fight right then, or an actual threat to hurt somebody.",
-                "Obvious exaggeration is still protected though. Someone saying their boss is gonna kill them for being late isn't a threat. MB 214 Criminal Threats is the charge that relies on this one."
-              ]
-            },
-            {
-              "heading": "4th Amendment",
-              "lines": [
-                "Now the 4th Amendment, which is the big one for us. People can't be forced into a search or seizure without a search warrant and probable cause.",
-                "There are exceptions, and one you'll deal with a lot is exigent circumstances. That's when a reasonable person would believe you had to act right away.",
-                "Like to keep somebody from getting hurt, to stop evidence from being destroyed, or to keep a suspect from getting away. In those cases you can act without waiting on a warrant.",
-                "But you have to be able to explain exactly why it couldn't wait. If you can't put that into words, it wasn't exigent.",
-                "Then there's fruit of the poisonous tree. If a piece of evidence gets obtained illegally, it gets thrown out, and so does anything you found because of it.",
-                "Say you do a bad search, find a key, and that key leads you to a stash house. The key's out, and so is everything in that house. One bad search can tank a whole case."
-              ]
-            },
-            {
-              "heading": "5th Amendment",
-              "lines": [
-                "Last is the 5th Amendment. It protects people's right to due process in criminal cases, meaning the government has to follow the rules and treat them fairly the whole way through.",
-                "It's also where the right to not incriminate yourself comes from, which is why we read Miranda before we question somebody who's in custody."
-              ]
-            },
-            {
-              "heading": "Check for understanding",
-              "lines": [
-                "Okay, couple questions. Somebody's standing on the sidewalk yelling at you and calling you every name in the book. Can you arrest him for it?",
-                "Now he turns to the crowd, tells them to start smashing windows, and they start picking up rocks. What changed?",
-                "Explain exigent circumstances to me in your own words and give me an example.",
-                "And what's fruit of the poisonous tree?"
-              ]
-            }
-          ],
           "trainerNotes": [
             "Yelling and insults alone are protected speech. Telling a crowd to smash windows when they're about to do it is incitement (imminent and likely).",
             "Exigent: an emergency where a reasonable person would believe immediate action was needed to prevent harm, destruction of evidence, or escape.",
             "Fruit of the poisonous tree: illegally obtained evidence, and anything derived from it, is inadmissible.",
             "The checklist's fruit of the poisonous tree sentence is cut off on the source page. The script uses the standard definition."
-          ]
+          ],
+          "lineCount": 22
         },
         {
           "id": "search-and-seizure",
@@ -674,66 +291,12 @@
               "text": "Frisks may extend to unlocked containers within the suspect’s lunging distance, provided they are immediately accessible to the suspect."
             }
           ],
-          "script": [
-            {
-              "heading": "Opening",
-              "lines": [
-                "Next is search and seizure. You need to know the difference between a Terry frisk, a partial strip search and a full strip search, and when you're allowed to do each one."
-              ]
-            },
-            {
-              "heading": "Terry frisk",
-              "lines": [
-                "A Terry frisk is a pat down of the outside of somebody's clothes, and the only reason you're doing it is to find a weapon. It's not a search for evidence.",
-                "To do one, you need articulable facts that the person could be armed. A bulge in the waistband, them turning that side away from you, a call about a man with a gun, that kind of thing.",
-                "A gut feeling isn't enough. If you can't explain why you thought they had a weapon, you can't frisk them.",
-                "You keep it to patting down the outer clothing, feeling for anything that could be a weapon.",
-                "You only reach inside their clothes once you feel something that could be a weapon. No digging through pockets just because."
-              ]
-            },
-            {
-              "heading": "Plain feel",
-              "lines": [
-                "Now, plain feel. If you're frisking somebody and you feel something that's obviously contraband or evidence, you can pull it out.",
-                "The catch is it has to be immediately apparent and backed by probable cause. If you have to squeeze it and roll it around to figure out what it is, you can't take it."
-              ]
-            },
-            {
-              "heading": "Containers",
-              "lines": [
-                "Your frisk can also extend to unlocked containers within their lunging distance, as long as they can actually get to them right then.",
-                "Like a backpack sitting right at their feet. If they could reach in and pull a weapon out of it, you can check it for weapons."
-              ]
-            },
-            {
-              "heading": "Partial strip search",
-              "lines": [
-                "A partial strip search is a step up from that. That's where you can take off outer clothing like a jacket, hoodie, hat or shoes to do a more thorough search.",
-                "Nothing that would expose them inappropriately though. Partials are fine to do out in the field."
-              ]
-            },
-            {
-              "heading": "Full strip search",
-              "lines": [
-                "A full strip search is where all their clothing comes off, and you never do that out in the field.",
-                "Fulls only happen inside a proper government facility, like one of our stations, and only somewhere isolated and private."
-              ]
-            },
-            {
-              "heading": "Check for understanding",
-              "lines": [
-                "Alright, a few questions. What do you need before you can Terry frisk somebody?",
-                "You're frisking a guy and you feel a hard, gun shaped object in his jacket pocket. Can you go in and get it?",
-                "Now say you feel a small soft baggie, you're not sure what it is, so you squeeze it a few times to figure it out. Can you pull that out?",
-                "What's the difference between a partial and a full strip search, and where can you do each one?"
-              ]
-            }
-          ],
           "trainerNotes": [
             "Terry frisk requires articulable facts that the person could be armed, outer clothing only, reach in only after feeling a possible weapon.",
             "Gun shaped object: yes, it's a possible weapon. Squeezed baggie: no, manipulating it to identify it fails plain feel.",
             "Partial: outer clothing, no inappropriate exposure, allowed in the field. Full: all clothing, only in a government facility in an isolated, private area."
-          ]
+          ],
+          "lineCount": 18
         },
         {
           "id": "rs-pc",
@@ -749,48 +312,11 @@
               "text": "requires a greater degree of certainty, not just founded on suspicion but on reasonable facts, evidence or reliable information. This is the higher standard of proof used for arrests, searches and warrants. A reasonable person must be able to determine that a crime has occurred through the presented facts and evidence for Probable Cause to be obtained. Reliable information is not an anonymous tip, but information provided from an informant, or an individual whose story can be corroborated with evidence or through other involved persons/witnesses by independent verification by the officer."
             }
           ],
-          "script": [
-            {
-              "heading": "Opening",
-              "lines": [
-                "Alright, this one's RS and PC, reasonable suspicion and probable cause. You're gonna use these every single shift, so it's important you get the difference down."
-              ]
-            },
-            {
-              "heading": "Reasonable suspicion",
-              "lines": [
-                "Reasonable suspicion is a belief based on specific, articulable facts that a crime has been, is being, or is about to be committed.",
-                "It's the lower standard, and it's what lets you temporarily detain somebody. A crime doesn't even have to have happened yet, you just need facts that point to criminal activity.",
-                "Articulable facts are basically things you saw that don't look criminal on their own, but when you put them all together, they add up.",
-                "Take a guy who's sweating. That alone means nothing, he could've just been out running.",
-                "But he's sweating, he's in a high crime area, right near where shots were just fired, and he keeps his hand over a bulge in his pocket. Now that's reasonable suspicion.",
-                "That's why being able to articulate it matters so much. In your report you list every one of those facts, not just that he looked suspicious."
-              ]
-            },
-            {
-              "heading": "Probable cause",
-              "lines": [
-                "Probable cause is a step above that. It's not just suspicion anymore, it's based on facts, evidence or reliable information.",
-                "PC is what you need for arrests, searches and warrants. A reasonable person has to be able to look at what you've got and agree that a crime happened.",
-                "And reliable information doesn't mean an anonymous tip. Somebody calling in without giving their name isn't enough on its own.",
-                "Reliable is an informant, or someone whose story you can back up with evidence or other witnesses, and you've checked it out yourself.",
-                "Easy way to remember it. RS lets you stop and detain somebody. PC lets you arrest and search."
-              ]
-            },
-            {
-              "heading": "Check for understanding",
-              "lines": [
-                "Alright, quick questions. What's the difference between RS and PC, and what does each one let you do?",
-                "Give me a few facts that wouldn't mean anything on their own, but together would give you RS.",
-                "Someone calls in anonymously and says the guy in the red shirt has drugs on him. Is that PC to arrest him?",
-                "Now say you walk up, see a baggie of pills hanging out of his pocket, and he tries to toss it. What do you have now?"
-              ]
-            }
-          ],
           "trainerNotes": [
             "RS: specific, articulable facts, lower standard, justifies temporary detention. PC: facts, evidence or reliable information that a reasonable person would agree shows a crime occurred; needed for arrests, searches and warrants.",
             "Anonymous tip alone is not PC. Seeing the pills and the attempt to toss them is the officer's own observation, which gives PC."
-          ]
+          ],
+          "lineCount": 16
         },
         {
           "id": "penal-code",
@@ -810,93 +336,6 @@
               "text": "They must be made aware of the San Andreas Legislation Index and why legislation found outside of the penal code matters to law enforcement. This is especially important when enforcing certain laws and maintaining other legal standards, such as SHAFT code violations, electronic surveillance and involuntary evaluation (health & safety code)."
             }
           ],
-          "script": [
-            {
-              "heading": "Opening",
-              "lines": [
-                "Alright, let's talk about the penal code. This is the book of laws we actually enforce, so you're gonna be living in it for your whole career.",
-                "I'm not gonna make you memorize every charge. What I want is for you to understand how it's laid out, so when something happens you know exactly where to look."
-              ]
-            },
-            {
-              "heading": "Categories of crime",
-              "lines": [
-                "Every crime falls into one of three categories. Infractions, misdemeanors and felonies. They're split up that way based on how serious the crime is, and that decides how we handle it.",
-                "Infractions are the lowest level. Think most traffic violations. Those are usually handled with a citation and a fine, nobody's going to jail over an infraction.",
-                "Misdemeanors are a step up. These are actual crimes, but on the less serious side. Stuff like petty theft or disturbing the peace.",
-                "Felonies are the serious ones. Grand theft, assault with a deadly weapon, robbery, murder. Those carry the heaviest penalties and they get booked.",
-                "Here's why that split matters to you. For misdemeanors and infractions, the penal code gives you officer discretion. You can choose not to arrest somebody if you don't think it's warranted.",
-                "Felonies don't get that discretion. If you've got PC for a felony, that person's going in.",
-                "Just know discretion cuts both ways. If you use poor discretion and somebody ends up getting hurt because of it, that can come back on you."
-              ]
-            },
-            {
-              "heading": "Classes A, B and C",
-              "lines": [
-                "Now, on top of the category, each crime also has a class. Class A, B or C.",
-                "C is the least serious inside that category, B is the middle, and A is the most serious. So a Class A misdemeanor is worse than a Class C misdemeanor, same idea for felonies.",
-                "That's why you'll see charges written like F(B) 303 Grand Theft or M(C) 304 Petty Theft. The letter in front is the category, the one in parentheses is the class, and then the code number and name.",
-                "The class is what decides how heavy the punishment is, so getting the right charge and the right class actually matters for the person you're booking.",
-                "Charges can also be upgraded. Three Class C misdemeanors of the same crime in one instance can go up to a Class B, and three Class B's can go up to a Class A.",
-                "Two Class A misdemeanors can be bumped up to a Class B felony. Felonies work the same way, three C's to a B, three B's to an A.",
-                "That's all up to your discretion, but if you upgrade a charge, you've got to document it in your paperwork."
-              ]
-            },
-            {
-              "heading": "The second page of the penal code",
-              "lines": [
-                "Now, a lot of new officers only ever look at the first page of the penal code, because that's where all the charges are. The second page is just as important though.",
-                "The first page tells you what's illegal. The second page tells you how the law actually works. Sentencing, procedure, arrests, warrants, defenses, all of that.",
-                "It covers sentencing enhancements. Charges stack for every separate act, but you can't charge someone twice for the same thing if one charge is completely covered by another.",
-                "There's also gang enhancements in there, which add extra time when a felony is committed for the benefit of a gang. And if someone violates their parole or probation, their criminal points get doubled.",
-                "The Alien Detention Clause is in there too. That's for when someone can't be identified at all, after you've tried every way to ID them. They can be held as a John Doe until we figure out who they are.",
-                "But if we know who they are and they just won't give their name, that's not alien detention. That's resisting.",
-                "It also lays out what makes someone a peace officer, and that our authority covers anywhere in the state where a crime's been committed, not just the city.",
-                "Then there's the arrest rules. You can arrest on a warrant, when you have PC that a crime happened in your presence, or when you have PC that someone committed a felony.",
-                "You can use reasonable force to make an arrest or stop an escape, and you don't have to back down just because they're resisting.",
-                "Citizen's arrests are in there too. A private person can detain someone for a felony done in front of them, and they have to call us right away. If we make that arrest, the paperwork has to name that citizen.",
-                "Same section covers the 48 hour investigative hold, and shopkeeper's privilege, which lets store employees detain shoplifters for a reasonable amount of time.",
-                "Then warrants. Arrest and search warrants come from a judge based on a sworn statement of probable cause. A search warrant has to be served within 10 days or it's void.",
-                "And electronic surveillance warrants only last 30 days. If they need more time, they've got to apply for an extension.",
-                "It also covers legal defenses, which you need to know so you understand when somebody might not be guilty. Self defense, defense of others, necessity, duress, and entrapment.",
-                "Entrapment's the big one for us. If an officer pressures or tricks a normally law abiding person into committing a crime they wouldn't have done otherwise, they can't be found guilty of it.",
-                "There's an officer safety title too, which backs up a lot of what we already went over. Detaining on RS, Terry frisks, exigent circumstances, plain view, and consent searches.",
-                "On consent, remember somebody can take it back at any time. Anything you found before they revoked it is still good, but you stop there.",
-                "It also says government employees can be recorded at all times while on duty. So when someone's filming you, that's their right. Just keep doing your job.",
-                "And last is road safety. Our exemption from traffic laws only applies when we're responding to an emergency with our lights on, and we still have to drive with due regard for everyone else.",
-                "That title covers impounds too. A car used in a crime, or whose owner got arrested, can be impounded. Same with anyone who racks up four or more traffic fines in a week.",
-                "It also covers right of way at intersections and implied consent. Anyone arrested for DUI has already agreed to a breath test at the station, and refusing it is a crime on its own.",
-                "Blood takes a warrant or exigent circumstances, and field sobriety tests are voluntary. Refusing those isn't a crime.",
-                "So bottom line, if you ever find yourself asking whether you're allowed to do something, the answer is usually on page two."
-              ]
-            },
-            {
-              "heading": "The Legislation Index",
-              "lines": [
-                "Now, the penal code isn't the only law out there. The state has passed a whole bunch of other laws, and all of them are listed in the San Andreas Legislation Index.",
-                "/b You can find the Legislation Index and both pages of the penal code on the forums under San Andreas State Laws.",
-                "The index is basically the table of contents for every state law. The constitution, the different codes, and every act the legislature has passed.",
-                "A lot of it doesn't really affect us day to day, like budget bills and street names. But a good chunk of it does, and some of it changes how we're allowed to enforce the law.",
-                "The penal code tells you the charge, but these other laws usually tell you the rules behind it. If you don't know them, you can end up making a bad arrest or messing up a case.",
-                "Take the SHAFT Act. That's the state's firearm law. It covers licensing, carrying, and how guns can be handled. When you're dealing with somebody's weapon, that's the law you're working off of.",
-                "Then there's the Electronic Surveillance and Privacy Act. Anything involving tapping phones, tracking, or monitoring somebody has to follow that act and needs the proper warrant.",
-                "The Health and Safety Code is another big one. That's where involuntary evaluations come from, like when someone's a danger to themselves or others because of their mental state and needs to be evaluated.",
-                "There's a few others you'll run into. The STEP Act for gangs, which is also where the gang enhancements get their definitions, plus the drug law, and the STREETS Act for traffic.",
-                "You don't need to read every one of these tonight. Just know the index exists, and if a call touches on firearms, surveillance, mental health, gangs or drugs, check it.",
-                "Laws also get amended and repealed, so if you're not sure something's still current, the index is where you check."
-              ]
-            },
-            {
-              "heading": "Check for understanding",
-              "lines": [
-                "Alright, let me ask you a few. What are the three categories of crime, and which ones can you use discretion on?",
-                "Between a Class A and a Class C misdemeanor, which one's more serious? And what's it mean if I write a charge as F(B)?",
-                "Somebody refuses to give you their name, but you already know who they are from their ID. Can you use the Alien Detention Clause?",
-                "Where would you look to find out how long a search warrant is good for?",
-                "And last one. You find a guy carrying a gun and you're not sure if he's allowed to. Where are you looking besides the penal code?"
-              ]
-            }
-          ],
           "trainerNotes": [
             "Categories: infraction, misdemeanor, felony. Discretion applies to infractions and misdemeanors (PC 1115), not felonies.",
             "Class A is the most serious, Class C the least. F(B) means a Class B felony. Upgrades: 3 C to B, 3 B to A, 2 misdemeanor A to a felony B; documented in paperwork (PC 1116).",
@@ -904,7 +343,8 @@
             "Search warrant duration (10 days) is on page two of the penal code, Title XII (PC 1209).",
             "Firearm question: the SHAFT Act, found through the San Andreas Legislation Index.",
             "Penal code page 2 titles: IX Sentencing Enhancements and Alien Detention, X Criminal Procedure & Enforcement, XI Citizen Arrests & General Detainment, XII Arrest & Search Warrants, XIII Defenses, XIV Officer Safety, XV Road & Pedestrian Safety."
-          ]
+          ],
+          "lineCount": 55
         }
       ]
     }
