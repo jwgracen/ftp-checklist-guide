@@ -49,6 +49,384 @@
     "And if you need a body picked up, who are you calling and on what frequency?",
     "Last one. Give me a quick crime broadcast for a guy who stole a purse off someone at Legion Square two minutes ago and ran off on foot."
    ]
+  ],
+  [
+   [
+    "Next up is the departmental radio. It works a little differently than what you're used to, so let's go over it.",
+    "The channel you've been using is LSPD only. The departmental is a shared frequency where every agency in the county can reach each other.",
+    "/b Type /depfactions and you'll get a list of every faction that's on the departmental. Take a look at it now.",
+    "That list is your phone book. Sheriff's Department, Fire Metro, PHMC, and anyone else on there is somebody you can raise on that channel."
+   ],
+   [
+    "One rule above everything else on that channel. Your first transmission always starts with your agency and your callsign.",
+    "The other agencies have no clue what our callsigns mean. So you lead with it, like \"Police 2L32 for Fire Metro.\" You, then them.",
+    "After they answer and the conversation's going, you can drop it. It's only the opening call where they need to know who's on the other end."
+   ],
+   [
+    "You'll be calling for medical more than anything else on there. Fire Metro or PHMC, either way, that request goes over the EMS departmental frequency.",
+    "With Fire Metro you need to tell them what kind of unit. Fire means an engine. Injured person means an RA, short for rescue ambulance.",
+    "Something like, \"Police 2L32 for Fire Metro, need an RA at Alta and Vespucci, female with a head injury from a crash.\"",
+    "PHMC has more than one department, so they need to know which one you want before anything else.",
+    "EMS handles emergencies out in the field. ER is the emergency room at the hospital itself. Coroners handle anyone who's deceased so the body can be processed.",
+    "Example, \"Police 2L32 for PHMC Coroners, need a unit at the Davis gas station for one deceased male.\" The more exact you are, the less back and forth."
+   ],
+   [
+    "Last thing is the crime broadcast. When something just happened and the suspects are gone, this is how you let every unit know who they're hunting for.",
+    "It goes in a set order. Start with the type of crime, like a robbery or an assault with a deadly weapon.",
+    "Next is how many minutes ago it went down, followed by where.",
+    "Then the vehicle they used. If there wasn't one and they ran, you say on foot.",
+    "Then their last known direction of travel.",
+    "Then the suspects themselves. Number, sex and descent, like one male White or three male Blacks.",
+    "Then anything that'd help somebody pick them out. Clothes, hair, tattoos, the way they walk.",
+    "Then weapons, whether they used one or you know they're carrying. Never leave that out, because that's what protects whoever finds them.",
+    "Then finally what kind of property was taken. Cash, a purse, a car, whatever it was.",
+    "Here's a full one. \"All units, armed robbery, three minutes ago, Fleeca Bank on Hawick Ave.\"",
+    "\"Suspects fled in a gray Stanier, last seen westbound on Hawick. One male White, one female Hispanic, both mid thirties.\"",
+    "\"Male has a black beanie and a green jacket, female has blonde hair and a gray hoodie. Male's armed with a revolver. They got away with cash.\"",
+    "Same order every time and say it at a normal pace. A rushed broadcast just turns into everybody asking you to repeat it."
+   ],
+   [
+    "Okay, quick quiz. When you reach out to another agency on the departmental, what comes out of your mouth first?",
+    "There's a car fire and somebody's hurt inside it. What do you need from Fire Metro?",
+    "If you've got a body that needs to be picked up, who do you call, and on which frequency?",
+    "And go ahead and give me a crime broadcast. Purse gets stolen off a lady at Legion Square two minutes ago, guy runs off on foot."
+   ]
+  ],
+  [
+   [
+    "Let me ask you something. If you needed Fire out here right now, how would you get ahold of them? That's what the departmental radio is for.",
+    "Our normal channel only reaches LSPD units. The departmental is the one every agency shares, so it's how we talk across departments.",
+    "/b If you run /depfactions it'll show you every faction that has access. Run it real quick.",
+    "You'll see the Sheriff's Department, Fire Metro, PHMC, and a few others. All of them can hear you and answer you on that channel."
+   ],
+   [
+    "So think about it from their side. Somebody keys up and just says a callsign. Would a firefighter know who that is? Probably not.",
+    "That's why your first transmission always has your agency and your callsign. \"Police 2L32 for Fire Metro.\" Now they know exactly who's calling.",
+    "Do you need to say it every single time after that? No. Once they've answered you and you're talking back and forth, you're good."
+   ],
+   [
+    "Where do you think medical requests go? Every single one goes through the EMS departmental frequency, doesn't matter if it's Fire Metro or PHMC.",
+    "When you call Fire Metro, they're going to want to know what to send. Is something on fire? You want an engine. Is somebody hurt? You want an RA, a rescue ambulance.",
+    "So you'd say, \"Police 2L32 for Fire Metro, requesting an RA at Forum Drive and Grove, one male stabbed in the arm.\"",
+    "Now PHMC, what's different about them? They've got multiple departments, so you have to tell them which one you're after.",
+    "EMS if there's a medical emergency out in the field. ER if you need the emergency room at the hospital. Coroners if someone's dead and the body needs processing.",
+    "Like, \"Police 2L32 for PHMC Coroners, requesting a unit to the alley behind Little Seoul for a deceased female.\" Specific, so nobody has to guess."
+   ],
+   [
+    "Last one. Say somebody gets robbed and the guy's already gone by the time we pull up. How does every other unit find out who to look for? A crime broadcast.",
+    "And it has an order you've got to follow. What do you think comes first? The type of crime. Robbery, ADW, whatever it was.",
+    "Then how long ago it happened, in minutes, and the location.",
+    "Then how they left. What car were they in? And if they ran, you just say on foot.",
+    "Which way were they last going? That comes next.",
+    "Then who are we looking for. How many suspects, their sex, and their descent. Two male Hispanics, one female White, that kind of thing.",
+    "What would make them stand out in a crowd? That's next. Clothing, tattoos, hair, maybe a limp.",
+    "Then were they armed? Any weapon they used or that you know they have. Think about why that matters. It's what keeps the next officer alive.",
+    "Then last, what did they take? Just the general type, like cash, jewelry or a phone.",
+    "So all together, \"All units, robbery, four minutes ago, at the liquor store on Clinton Ave.\"",
+    "\"Suspect fled in a white Emperor, last seen southbound on Clinton. One male Black, early twenties.\"",
+    "\"Wearing a blue tracksuit, dreadlocks, scar on his left cheek. Armed with a knife. Took cash and cigarettes.\"",
+    "See how that flows? Same order every time, and keep your voice steady so nobody misses anything."
+   ],
+   [
+    "Your turn. What's the very first thing you say when you call another agency on the departmental?",
+    "A car's on fire and there's somebody hurt inside. What are you asking Fire Metro to send?",
+    "You need a body picked up. Who are you calling, and what frequency?",
+    "Last one. A guy snatched a purse from somebody at Legion Square two minutes ago and ran off on foot. Give me the broadcast."
+   ]
+  ],
+  [
+   [
+    "Alright, picture this. You roll up on a bad wreck, people hurt, car smoking. Our radio can't reach Fire or the hospital. That's where the departmental radio comes in.",
+    "Our regular channel is LSPD only. The departmental is the frequency all the agencies share, so it's how you reach anyone outside our department.",
+    "/b Quick OOC thing, /depfactions shows every faction that can use the departmental. Pull it up so you know who's on it.",
+    "On there you'll find the Sheriff's Department, Fire Metro, PHMC and a few others. Anyone on that list, you can talk to."
+   ],
+   [
+    "Back to that wreck. When you key up for Fire, the first thing out of your mouth is your agency and your callsign.",
+    "Fire Metro doesn't know our callsigns, so it'd be \"Police 2L32 for Fire Metro.\" That tells them who's calling and who you're calling for.",
+    "Once they've answered and you two are going back and forth, you can stop saying it. It's just for that first call."
+   ],
+   [
+    "Now in that wreck you need medical, and medical always goes through the EMS departmental frequency, whether it's Fire Metro or PHMC you're calling.",
+    "With Fire Metro you tell them exactly what you need. That smoking car? Engine. The people hurt? An RA, which is a rescue ambulance.",
+    "So for that scene, \"Police 2L32 for Fire Metro, requesting an engine and an RA at Del Perro Fwy and Prosperity, two injured in a vehicle collision.\"",
+    "Now say it's a different call and you need PHMC. They've got a few departments, so you have to tell them which one you want.",
+    "EMS for a medical emergency out in the field. ER to reach the emergency room at the hospital. Coroners when someone's died and the body has to be processed.",
+    "Something like, \"Police 2L32 for PHMC Coroners, requesting a unit at the Vespucci Canals for one deceased male.\" Be clear so they're not guessing."
+   ],
+   [
+    "Okay, new scene. Somebody just got held up at a store and the suspects are gone. You want every unit in the city looking for them, so you put out a crime broadcast.",
+    "That broadcast follows a specific order. First, the type of crime. Robbery, ADW, whatever happened.",
+    "Second, how many minutes ago it happened. Third, where.",
+    "Fourth, what they left in. If they had a vehicle, describe it. If they ran, say they're on foot.",
+    "Fifth, the last direction they were going.",
+    "Sixth, the suspects. How many, what sex, what descent. Like one male Hispanic and one male White.",
+    "Seventh, anything that stands out about them. Clothing, tattoos, hair, a limp, anything that'd catch your eye.",
+    "Eighth, any weapons they used or you know they're carrying. That's the part that keeps the next officer safe, so never skip it.",
+    "And ninth, the general type of property taken. Cash, jewelry, a phone, that kind of thing.",
+    "For that store, it might sound like, \"All units, armed robbery, two minutes ago, at the 24/7 on Palomino Ave.\"",
+    "\"Suspects fled in a blue Sultan, last seen eastbound on Palomino. One male Hispanic and one male White, both early twenties.\"",
+    "\"Hispanic male in a white tank top with sleeve tattoos, White male in a red cap. Hispanic male has a black pistol. They took cash from the register.\"",
+    "Keep it in that order and stay calm on the radio. When you rush it, people miss things."
+   ],
+   [
+    "Alright, let's test it. When you call another agency on the departmental, what's the first thing you say?",
+    "Car's on fire and someone inside is hurt. What do you ask Fire Metro to send?",
+    "You've got a body that needs picking up. Who are you calling, and on what frequency?",
+    "Last one. A guy grabbed a purse off someone at Legion Square two minutes ago and took off running. Put out the broadcast for me."
+   ]
+  ],
+  [
+   [
+    "Departmental radio's next. I'll give you the rule first and then the reason behind it, because it sticks better that way.",
+    "First rule. Our normal channel is LSPD only, and the departmental is how we reach other agencies. Reason being, we're not the only ones working this county.",
+    "/b The command /depfactions lists every faction with departmental access. Check it now so you know who can hear you.",
+    "That gets you the Sheriff's Department, Fire Metro, PHMC, and whoever else is listed. All of them are on that one channel."
+   ],
+   [
+    "Second rule. Every first transmission starts with your agency and your callsign. Reason, the other agencies don't know our callsigns.",
+    "\"Police 2L32 for Fire Metro.\" Agency and callsign first, then who you want. That way nobody's guessing who's on the line.",
+    "You only need it on the first call. Once they've come back and you're talking, there's no reason to keep repeating it."
+   ],
+   [
+    "Third rule. All medical requests go on the EMS departmental frequency, for Fire Metro and for PHMC. That's where both of them are listening for it.",
+    "With Fire Metro, say what you need. An engine for a fire, an RA for an injured person. RA means rescue ambulance. The reason is they send different trucks for each.",
+    "Like this, \"Police 2L32 for Fire Metro, requesting an RA at Elgin Ave and Power St, one male unconscious, possible overdose.\"",
+    "With PHMC, say which department you need. The reason is they've got several, and they need to know who should pick up.",
+    "EMS is for medical emergencies in the field. ER reaches the emergency room. Coroners are for a death, so the body can be processed.",
+    "So, \"Police 2L32 for PHMC Coroners, requesting a unit at the Mirror Park lake for one deceased female.\" Specific info means less back and forth."
+   ],
+   [
+    "Fourth rule. When a crime just happened and the suspects got away, you put out a crime broadcast. The reason is every unit on the street is now your eyes.",
+    "And it goes in a set order, so nothing gets missed. Type of crime first. Robbery, ADW, burglary.",
+    "Then the number of minutes since it happened, and then the location.",
+    "Then the vehicle they used, or that they're on foot if they ran.",
+    "Then the last direction they were heading.",
+    "Then number of suspects, sex and descent. For example, two male Blacks or one female Hispanic.",
+    "Then outstanding features. Clothing, tattoos, hair, scars, anything that sets them apart.",
+    "Then any weapons used or known to be on them. The reason that matters, the next officer who walks up on them needs to know.",
+    "And last, the general type of property they took. Cash, a wallet, a phone.",
+    "Put together, \"All units, ADW, six minutes ago, outside the bar on Vinewood Blvd.\"",
+    "\"Suspect left in a black Oracle, last seen northbound on Vinewood. One male White, around forty.\"",
+    "\"Bald, gray beard, wearing a leather jacket. Swung a baseball bat at the victim and still has it. Took the victim's wallet.\"",
+    "Keep the order and keep your voice even. The reason being, if you're rushed and jumbled, people miss half of it."
+   ],
+   [
+    "Let's see what stuck. First thing you say when you call another agency on the departmental?",
+    "There's a car on fire with someone hurt inside. What are you requesting from Fire Metro?",
+    "Body needs to be picked up. Who do you call, and on what frequency?",
+    "Last one. Someone's purse got snatched at Legion Square two minutes ago and the suspect ran off on foot. Let me hear your broadcast."
+   ]
+  ],
+  [
+   [
+    "Look, the departmental radio isn't complicated, but people mess it up all the time, so let's make sure you don't.",
+    "Our radio's just cops talking to cops. The departmental is the big shared one. Every agency in the county's on it, so that's how we talk to them.",
+    "/b Do /depfactions real quick. It'll show you every faction that's got access to it.",
+    "So there's the Sheriff's guys, Fire Metro, PHMC, and a couple others. Whoever's on that list, you can get ahold of."
+   ],
+   [
+    "Here's the main thing. Whenever you key up the first time, you say your agency and your callsign. Every time.",
+    "Fire's not gonna know who 2L32 is, right? So you go, \"Police 2L32 for Fire Metro.\" Who you are, then who you want.",
+    "Once they come back and you're talking, don't worry about saying it again. It's just so they know who's on the first call."
+   ],
+   [
+    "Honestly, most of what you'll use it for is medical. Doesn't matter if it's Fire Metro or PHMC, you're going through the EMS departmental frequency.",
+    "For Fire Metro, you gotta tell them what to send. Something's on fire, you want an engine. Somebody's hurt, you want an RA. That's a rescue ambulance.",
+    "So like, \"Police 2L32 for Fire Metro, requesting an RA to Grove Street, one female, dog bite to the leg.\"",
+    "PHMC's got a few different departments, so you gotta tell them which one you're looking for.",
+    "EMS is for medical emergencies out on the street. ER's when you need the emergency room at the hospital. And Coroners is when somebody's dead and the body needs processing.",
+    "Like, \"Police 2L32 for PHMC Coroners, requesting a unit at Strawberry and Innocence for a deceased male.\" Just be specific, don't make them guess."
+   ],
+   [
+    "Last thing, crime broadcasts. Something happens, the bad guys are gone, you put one out so everybody knows who they're looking for.",
+    "There's an order to it, and you gotta stick to it. First off, the crime. Robbery, ADW, whatever.",
+    "Then how many minutes ago, and where.",
+    "Then what they took off in. If there's a car, give the car. If they ran, they're on foot.",
+    "Then which way they were going last you saw.",
+    "Then the suspects. How many, guy or girl, and descent. Like one male Black, or two female Whites.",
+    "Then whatever stands out. Clothes, tattoos, hair, maybe they're limping. Anything that helps.",
+    "Then any weapons. What they used or what you know they've got. Don't skip that one, that's what keeps the next guy safe.",
+    "Then last, what they took. Doesn't need to be exact, just cash, jewelry, a phone, whatever.",
+    "So it'd go like, \"All units, robbery, five minutes ago, at the gas station on Grove St.\"",
+    "\"Suspects took off in a green Primo, last seen eastbound on Grove. Two male Blacks, late teens.\"",
+    "\"One's in a white hoodie, the other's got a red bandana and braids. Both armed with pistols. Took cash and lottery tickets.\"",
+    "That's it. Same order every time, and don't panic on the radio. If you're all over the place, nobody catches it."
+   ],
+   [
+    "Alright, gonna quiz you. What's the first thing you say when you call another agency on the departmental?",
+    "Car's on fire and there's somebody hurt inside. What are you asking Fire Metro for?",
+    "Need a body picked up. Who you calling, and what frequency?",
+    "Last one. Dude snatched a purse off somebody at Legion Square two minutes ago and ran off on foot. Give me the broadcast."
+   ]
+  ],
+  [
+   [
+    "For the departmental radio there are really four things to know. Who's on it, how to start a call, how to request medical, and how to put out a crime broadcast.",
+    "First, what it is. Our regular channel is only LSPD. The departmental is shared by every agency, so that's where interagency traffic goes.",
+    "/b To see who's on it, use /depfactions. It lists every faction with access. Go ahead and check it.",
+    "You'll see the Sheriff's Department, Fire Metro, PHMC and anyone else on that list. Those are the people you can reach."
+   ],
+   [
+    "Second, starting a call. Your first transmission has two parts up front, your agency and your callsign.",
+    "The other agencies don't know our callsigns, so it goes, \"Police 2L32 for Fire Metro.\" Agency and callsign, then who you're calling.",
+    "After they've responded and the conversation's going, you don't have to keep saying it. It's only needed that first time."
+   ],
+   [
+    "Third, medical. Two agencies handle it, Fire Metro and PHMC, and both get requested through the EMS departmental frequency.",
+    "For Fire Metro you name the unit you need. Engine for a fire, RA for an injury. RA stands for rescue ambulance.",
+    "Example, \"Police 2L32 for Fire Metro, requesting an RA to the Pillbox parking garage, one male fell two stories.\"",
+    "For PHMC you name the department. There are three you'll deal with.",
+    "EMS for medical emergencies in the field. ER for the hospital's emergency room. Coroners for a death, so the body can be processed.",
+    "Example, \"Police 2L32 for PHMC Coroners, requesting a unit at the Rancho projects for one deceased female.\" The clearer you are, the quicker they move."
+   ],
+   [
+    "Fourth, crime broadcasts. You use one when a crime just happened and the suspects are gone, so every unit knows who to look for.",
+    "There are nine pieces and they go in this order. One, the type of crime.",
+    "Two, how many minutes ago it happened. Three, the location.",
+    "Four, the vehicle they used, or on foot if they didn't have one.",
+    "Five, the last known direction of travel.",
+    "Six, the number of suspects with their sex and descent. For example, one male Hispanic.",
+    "Seven, outstanding features. Clothing, tattoos, hair, scars, anything identifying.",
+    "Eight, weapons used or known to be in their possession. That's the one that keeps whoever stops them safe.",
+    "Nine, the general type of property taken, like cash, jewelry or electronics.",
+    "Here's what that sounds like. \"All units, residential burglary, ten minutes ago, at a house on Mirror Park Blvd.\"",
+    "\"Suspect left in a silver Futo, last seen southbound on Mirror Park Blvd. One male Hispanic, about twenty five.\"",
+    "\"Black hoodie, gray sweatpants, teardrop tattoo under his right eye. No weapon seen. Took a laptop and jewelry.\"",
+    "Hit all nine in order and keep a steady pace. That's what makes it easy for everyone to copy down."
+   ],
+   [
+    "Alright, four questions. One, what do you say first when you're calling another agency on the departmental?",
+    "Two, there's a car fire with somebody injured inside. What do you request from Fire Metro?",
+    "Three, you need a body picked up. Who do you call and on what frequency?",
+    "Four, give me a broadcast. Somebody snatched a purse at Legion Square two minutes ago and ran away on foot."
+   ]
+  ],
+  [
+   [
+    "The departmental radio is one of those things where small mistakes make you look green real fast, so I'll show you what people usually get wrong.",
+    "First mistake is not knowing the difference. Our regular channel is LSPD only. The departmental is the shared channel every agency uses to reach each other.",
+    "/b So you're not guessing who's on it, run /depfactions. It lists every faction that has access.",
+    "That's the Sheriff's Department, Fire Metro, PHMC and anyone else on that list. They can all hear you, so act like it."
+   ],
+   [
+    "Most common mistake on there is keying up with just a callsign. The other agencies don't know what our callsigns mean.",
+    "Your first transmission needs your agency and your callsign. \"Police 2L32 for Fire Metro.\" That way they know right away who's calling them.",
+    "The opposite mistake is saying it over and over. Once they've answered and you're talking, you can drop it. It's just for the first call."
+   ],
+   [
+    "Another one people get wrong is where they request medical. It always goes through the EMS departmental frequency, for both Fire Metro and PHMC.",
+    "With Fire Metro, a lot of new guys just say \"send Fire.\" Don't. Tell them if you need an engine for a fire or an RA, a rescue ambulance, for someone who's hurt.",
+    "Like, \"Police 2L32 for Fire Metro, requesting an RA at Sinner St and Capital Blvd, one female burned on both hands.\"",
+    "With PHMC, the mistake is not saying which department. They have a few, so tell them which one you need.",
+    "EMS is for a medical emergency out in the field. ER is for the emergency room at the hospital. Coroners is for when someone's died and the body needs to be processed.",
+    "So, \"Police 2L32 for PHMC Coroners, requesting a unit at the El Burro Heights trailer park for a deceased male.\" Clear and specific."
+   ],
+   [
+    "Last one is crime broadcasts. You put one out when something just happened and the suspects are gone. The biggest mistake there is mixing up the order.",
+    "So here's the order. The type of crime first. Robbery, ADW, whatever it was.",
+    "Then how many minutes ago it happened, then where.",
+    "Then what they used to leave. A vehicle if they had one, and on foot if they ran. Don't forget to say on foot, people leave that out.",
+    "Then which way they were last going.",
+    "Then the suspects. Number, sex and descent. Something like two female Hispanics.",
+    "Then anything distinctive. Clothes, tattoos, hair, a limp, anything like that.",
+    "Then weapons, used or known to be on them. Leaving this out is the worst mistake you can make, because the next officer walks up blind.",
+    "And last, the general type of property they took. Cash, a phone, a purse.",
+    "Done right it sounds like, \"All units, robbery, three minutes ago, at the jewelry store on Portola Dr.\"",
+    "\"Suspects fled in a red Dominator, last seen westbound on Portola. Two female Hispanics, early thirties.\"",
+    "\"One in a black dress with long red hair, the other in a white jacket and sunglasses. Second suspect armed with a small pistol. Took watches and rings.\"",
+    "And don't rush it. A fast, messy broadcast is just as bad as the wrong order."
+   ],
+   [
+    "Okay, let me see if you'd make any of those mistakes. What's the first thing you say when calling another agency on the departmental?",
+    "There's a car on fire with somebody hurt inside. What are you requesting from Fire Metro?",
+    "You need a body picked up. Who are you calling, and what frequency is that on?",
+    "Last one. Guy snatched a purse off someone at Legion Square two minutes ago and ran off on foot. Give me the broadcast."
+   ]
+  ],
+  [
+   [
+    "Think of our normal radio like an office group chat, only our people are in it. The departmental radio is more like the whole building's intercom.",
+    "Every agency in the county is on the departmental, so that's how we get ahold of them when we need something.",
+    "/b If you want to see who's on that intercom, /depfactions lists every faction with access. Check it out.",
+    "So it's the Sheriff's Department, Fire Metro, PHMC, and a few others. Anybody on that list can hear you and answer."
+   ],
+   [
+    "Now, on an intercom you'd say who you are before you start talking, right? Same deal here. Your first transmission starts with your agency and your callsign.",
+    "Fire Metro doesn't know who 2L32 is. So you'd say, \"Police 2L32 for Fire Metro.\" Introduce yourself, then say who you want.",
+    "Once they answer and you're talking, it's like a normal phone call, you don't keep reintroducing yourself."
+   ],
+   [
+    "Medical is what you'll use it for the most. Whether you want Fire Metro or PHMC, it goes through the EMS departmental frequency.",
+    "Calling Fire Metro is kind of like ordering. You've got to tell them what you want. An engine if something's burning, an RA, a rescue ambulance, if someone's hurt.",
+    "So, \"Police 2L32 for Fire Metro, requesting an RA at Vespucci Beach by the pier, one male pulled out of the water, not breathing well.\"",
+    "PHMC is like calling a big company with different departments. You've got to ask for the right one.",
+    "EMS is for medical emergencies out in the field. ER is the emergency room at the hospital. Coroners is when somebody's passed and the body needs to be processed.",
+    "Like, \"Police 2L32 for PHMC Coroners, requesting a unit to the underpass at Olympic Fwy and Elgin for one deceased male.\" Specific, so nobody's guessing."
+   ],
+   [
+    "Then crime broadcasts. Think of it like a wanted poster you're reading out loud. A crime just happened, the suspects are gone, and every unit needs to know who to look for.",
+    "And like any poster, there's a layout. The crime goes on top. Robbery, ADW, whatever.",
+    "Then how many minutes ago it happened, and where.",
+    "Then how they left. Their vehicle, or that they're on foot.",
+    "Then the last direction you know they went.",
+    "Then the suspects. How many, sex and descent. Like one male White, or two male Blacks.",
+    "Then the stuff that'd help you spot them. Clothing, tattoos, hair, the way they walk.",
+    "Then weapons, anything they used or have on them. That's the warning label on the poster, and it's what keeps the next officer safe.",
+    "And at the bottom, the general type of property they took. Cash, jewelry, a phone.",
+    "Read out, it sounds like, \"All units, robbery, seven minutes ago, at the pawn shop on Davis Ave.\"",
+    "\"Suspect left in a yellow Blista, last seen northbound on Macdonald St. One male White, late twenties.\"",
+    "\"Shaved head, neck tattoo, wearing a black tank top and cargo shorts. Armed with a knife. Took jewelry and a couple of watches.\"",
+    "Same layout every time, and read it calmly. If you rush, people only catch half of it."
+   ],
+   [
+    "Okay, let's see if it stuck. When you call another agency on the departmental, how do you start?",
+    "A car's on fire and someone inside is hurt. What are you asking Fire Metro for?",
+    "There's a body that needs to be picked up. Who do you call, and on which frequency?",
+    "Last one. A purse got snatched off someone at Legion Square two minutes ago and the guy ran off on foot. Let me hear the broadcast."
+   ]
+  ],
+  [
+   [
+    "The next item we need to cover is the departmental radio. It's an important part of working with the other agencies, so I want to make sure it's clear.",
+    "Our standard channel is limited to LSPD units. The departmental radio is a shared frequency that allows all of the agencies in the county to communicate with one another.",
+    "/b The command /depfactions will show you each faction with access to the departmental. Please take a moment to look at it.",
+    "That includes the Sheriff's Department, Fire Metro, PHMC and any other agency listed. Each of them can be reached through that channel."
+   ],
+   [
+    "The most important rule is that your initial transmission must include your agency and your callsign.",
+    "Other agencies aren't familiar with our callsigns, so the correct format is, \"Police 2L32 for Fire Metro.\" Your agency and callsign come first, then the agency you're contacting.",
+    "Once they've responded and the exchange is underway, there's no need to repeat it. It's only required on that first transmission."
+   ],
+   [
+    "Medical services are the most common reason you'll use it. Requests for both Fire Metro and PHMC are made through the EMS departmental frequency.",
+    "When requesting Fire Metro, you need to specify the unit. An engine for a fire, or an RA for an injury. RA refers to a rescue ambulance.",
+    "For example, \"Police 2L32 for Fire Metro, requesting an RA to Little Bighorn Ave and Innocence, one female struck by a vehicle.\"",
+    "PHMC operates several departments, so when you contact them you need to state which one you're trying to reach.",
+    "EMS handles medical emergencies in the field. ER is the hospital's emergency room. The Coroners handle processing a body when someone has died.",
+    "For example, \"Police 2L32 for PHMC Coroners, requesting a unit at the Paleto Bay pier for one deceased male.\" Being specific prevents unnecessary questions."
+   ],
+   [
+    "The final part is the crime broadcast. It's issued when a crime has just occurred and the suspects have left, so that every unit knows who they are looking for.",
+    "The information is given in a specific order. It begins with the type of crime, such as a robbery or an assault with a deadly weapon.",
+    "That's followed by the number of minutes since it occurred, and then the location.",
+    "Next is the vehicle used. If there was no vehicle, you state that they left on foot.",
+    "Then the last known direction of travel.",
+    "Then the number of suspects, along with their sex and descent. For example, two male Whites.",
+    "Next are any outstanding features, such as clothing, tattoos, hair or other identifying details.",
+    "Then any weapons that were used or are known to be in their possession. This is critical, since it's what protects the officer who makes contact.",
+    "Finally, the general type of property that was taken, such as cash, jewelry or a phone.",
+    "A complete broadcast would be, \"All units, robbery, eight minutes ago, at the convenience store on San Andreas Ave.\"",
+    "\"Suspects fled in a white Speedo van, last seen eastbound on San Andreas. Two male Whites, both in their forties.\"",
+    "\"First suspect has a ponytail and a denim jacket, second has a full beard and a black ball cap. Both armed with shotguns. Cash and cigarettes were taken.\"",
+    "Keep it in that order and maintain a calm, steady tone so everyone can follow it."
+   ],
+   [
+    "Let's review. What is the first thing you say when contacting another agency over the departmental?",
+    "If there's a vehicle on fire with an injured person inside, what do you request from Fire Metro?",
+    "If you need a body collected, who do you contact and on what frequency?",
+    "Finally, give me a crime broadcast for a man who stole a purse from someone at Legion Square two minutes ago and fled on foot."
+   ]
   ]
  ]
 }
