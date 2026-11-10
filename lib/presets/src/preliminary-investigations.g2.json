@@ -1,0 +1,423 @@
+{
+ "topic": "preliminary-investigations",
+ "headings": [
+  "Opening",
+  "Calls for service",
+  "Preliminary investigations",
+  "Evidence processing",
+  "Perimeter",
+  "Check for understanding"
+ ],
+ "variants": [
+  [
+   [
+    "Okay, let's go over preliminary investigations. In plain terms, it's your game plan for when you beat everyone else to a scene."
+   ],
+   [
+    "Every call starts as a call for service. Somebody reaches out for police, by dialing 911 or 9101 or by stopping a patrol car, and a unit gets dispatched.",
+    "On a busy night there are far more calls than cars, so dispatch has to put them in an order.",
+    "The calls where someone could be killed or badly hurt jump straight to the front. Gunfire, an officer in trouble, a robbery or beating happening now, a collision with injuries.",
+    "Things that are over and done with, where no one's at risk anymore, sit further back. A car window smashed sometime last night is a good example.",
+    "That's why it's completely normal to get pulled away from a low level call when something serious comes out."
+   ],
+   [
+    "When you're first in the door, the work you do before a detective picks it up or the case gets closed is the preliminary investigation. The rest of the case leans on it.",
+    "Your work breaks into three tasks. Task one is tracking down physical evidence, working out what it is, and keeping it intact.",
+    "In other words, spot anything important, recognize what it is, and stop anyone from disturbing it before it can be collected.",
+    "Task two is getting statements from victims and witnesses. Collect names and contact details, and get each account down while it's still clear in their mind.",
+    "Pull your witnesses apart where you can. If they stand together, they start filling gaps in each other's stories.",
+    "Task three is identifying and detaining anyone who could be a suspect. If a person fits the description or is still lingering, you hold them while you sort out what happened."
+   ],
+   [
+    "When it's time to collect evidence, protecting it from contamination comes first, since contaminated evidence can get tossed out in court.",
+    "Before your hands touch anything, put on nitrile gloves, and put on a new pair for each separate item.",
+    "On a major scene, hold off. If detectives or forensics are on the way, your role is protecting the evidence so they can collect it.",
+    "For casings, they stay exactly where they fell until someone has marked and photographed them.",
+    "After that, lift each one with a gloved hand by its edges. Don't push anything inside it, and each casing goes into a bag by itself.",
+    "The label follows a fixed format. Date and time, then the location, then the incident, split up with vertical lines.",
+    "For example, \"05/FEB/2026 00:30 | Chamberlain Hills | Shooting.\" Day, three letter month, year, and the time in 24 hour format."
+   ],
+   [
+    "When a scene needs a perimeter, the job of setting it up and holding it almost always falls to patrol.",
+    "Make it generous. Cover more than the evidence you can see, because pulling tape in later is easy, but enlarging it after people tracked through is useless.",
+    "Fasten the tape to fixed objects, light poles, fences, trees, a car mirror. Anyone without a reason to be inside stays out, and that goes for officers too.",
+    "The officer posted on the tape keeps a record of everyone entering and leaving, and stays on post until they're relieved."
+   ],
+   [
+    "Let's run through it. A report of an active shooting and a report of a bike stolen yesterday hit dispatch together. Which gets a unit first, and why?",
+    "Give me the three tasks of a preliminary investigation.",
+    "Walk me through collecting a casing and writing the label.",
+    "How do you decide how large to make the perimeter?"
+   ]
+  ],
+  [
+   [
+    "Preliminary investigations. What you do as first unit on scene."
+   ],
+   [
+    "Call for service. Anyone needing police. 911, 9101, or flagging a unit down.",
+    "Not enough units for every call. So calls are prioritized.",
+    "Life in danger goes first. Shots fired, officer needs help, robbery or assault in progress, injury crash.",
+    "Already over, nobody in danger, waits. Example, car break in from last night.",
+    "Expect to get pulled off minor calls for emergencies."
+   ],
+   [
+    "Prelim. The first officers' work before the case is handed off or closed. Everything builds on it.",
+    "Three parts. One, locate, identify, preserve physical evidence.",
+    "Find it. Know what it is. Keep everyone off it until it's collected.",
+    "Two, interview victims and witnesses. Names, contact info, their account while it's fresh.",
+    "Separate witnesses when you can. Keeps their stories their own.",
+    "Three, identify and detain potential suspects. Matches the description or still on scene, they're detained."
+   ],
+   [
+    "Evidence. Avoid contamination. Contaminated evidence can be thrown out.",
+    "Nitrile gloves on. New pair for each item.",
+    "Serious scene with detectives or forensics coming? Preserve it, don't collect it.",
+    "Casings. Marked and photographed in place first.",
+    "Then pick up by the edges, gloved. Nothing inside it. One casing per bag.",
+    "Label it. Date and time, location, incident. Straight lines between.",
+    "Example. \"12/SEP/2026 04:55 | Paleto Bay | ADW.\" Day, short month, year, 24 hour time."
+   ],
+   [
+    "Perimeter. Usually patrol sets it up and holds it.",
+    "Bigger than the evidence. Shrinking is easy, expanding later isn't.",
+    "Tie off to solid objects. Poles, trees, mirrors. Only people who need to be in, get in. Cops included.",
+    "Officer on the tape logs everyone in and out. Stays until relieved."
+   ],
+   [
+    "Questions. Shots fired call and a cold burglary at the same time. Which first? Why?",
+    "Three parts of a prelim?",
+    "Collecting and labeling a casing?",
+    "How big is the perimeter?"
+   ]
+  ],
+  [
+   [
+    "Put yourself in a detective's shoes for a minute. They show up hours after the fact and inherit whatever the first officer did. That first officer's work is the preliminary investigation."
+   ],
+   [
+    "But before anyone shows up, it's a call for service. Someone needed police, so they called 911, called 9101, or flagged down a unit, and dispatch sent someone.",
+    "Now imagine you're the dispatcher with more calls than cars. You can't send everyone everywhere, so you rank them.",
+    "From that chair, anything life threatening gets a unit first. Shots fired, an officer needing help, a robbery or assault going on now, a crash with injuries.",
+    "Something that's already over with no one in danger, like a car that got broken into overnight, gets a unit when one frees up.",
+    "So from the dispatcher's chair, pulling a unit off a minor call for an emergency is just doing the job right."
+   ],
+   [
+    "Back in the detective's shoes. What they need from the first officer is a solid preliminary investigation, done before the case gets handed off or closed.",
+    "They need three things done. The first is that physical evidence was located, identified and preserved.",
+    "So when the detective arrives, the evidence is where it was found, they know what it is, and nobody's trampled it.",
+    "The second is that victims and witnesses were interviewed. The detective needs names, contact info, and statements taken while memories were fresh.",
+    "They'll also want to know the witnesses were kept apart, because statements made in a group tend to blend together.",
+    "The third is that potential suspects were identified and detained. If someone matching the description was there, the detective wants them held, not gone."
+   ],
+   [
+    "A detective's worst nightmare is contaminated evidence, because a defense attorney will get it tossed. So that's your top concern when collecting it.",
+    "They'll expect you wore nitrile gloves and switched to a fresh pair between items.",
+    "On a big scene, they'd rather you didn't collect it at all. If detectives or forensics are responding, you protect the evidence and leave it for them.",
+    "If you do handle casings, they want them marked and photographed exactly where they were found before anyone moves them.",
+    "Then picked up with gloves by the edges, never with something stuck in them, and each one bagged separately.",
+    "And they need the label right. Date and time, then location, then incident, with straight lines dividing them.",
+    "Something like, \"24/OCT/2026 20:10 | El Burro Heights | Shots Fired.\" Day, abbreviated month, year, and 24 hour time."
+   ],
+   [
+    "The detective also inherits your perimeter. When one's needed, patrol is usually who sets it up and holds it.",
+    "They'll thank you for making it bigger than the evidence. You can tighten it later, but nobody can undo footprints through an untaped area.",
+    "They want the tape tied to fixed things like poles, trees or mirrors, and only people with a reason to be there allowed in. That includes officers.",
+    "And they'll want your log of everyone who went in and out, which means the officer on the tape stays there until relieved."
+   ],
+   [
+    "Okay, back in your own shoes. A shots fired call and a burglary from the night before come in together. Which one gets handled first?",
+    "What three things should the detective find done when they take over?",
+    "How do you collect and label a casing so the detective's happy with it?",
+    "How big should the perimeter be, and why?"
+   ]
+  ],
+  [
+   [
+    "Let's walk through this one together like we just pulled up to a scene. This is the preliminary investigation, the stuff we do as the first car there."
+   ],
+   [
+    "How'd we end up here? A call for service. Somebody needed us, called 911 or 9101 or flagged us down, and dispatch sent us.",
+    "And you saw how dispatch handled it. There were other calls holding, but they can't cover everything at once, so they put them in order.",
+    "This one's a robbery in progress, so it jumped to the front, same as shots fired, an officer needing help, an assault in progress, or a crash with injuries.",
+    "That car break in from last night we were heading to? It got bumped. Nobody's in danger there, so it can wait.",
+    "That's why we got pulled off it. Get used to that."
+   ],
+   [
+    "Okay, we're out of the car. Everything we do now, before this gets handed to detectives or closed, is the preliminary investigation. Whatever happens next depends on what we do here.",
+    "We've got three jobs. The first one, let's find the evidence, figure out what it is, and protect it.",
+    "See that knife by the door? We don't touch it, and we don't let anyone step near it until it's collected.",
+    "Second job, the victim and the witnesses. Let's get their names, how to reach them, and what they saw before it starts getting fuzzy.",
+    "And let's split up those two witnesses talking by the counter. We want what each one saw, not what they agree on together.",
+    "Third job, suspects. The clerk said the guy ran out back. If we spot someone matching the description, or he's still hanging around, we detain him while we sort this out."
+   ],
+   [
+    "Now, if we're collecting anything, we don't want to contaminate it. Do that and it could be worthless in court.",
+    "So, gloves on, nitrile. And we switch to a fresh pair between every item we touch.",
+    "But this is a robbery with a weapon, so detectives might come out. If they are, we just protect everything and let them collect it.",
+    "If there were casings here, we'd leave them right where they are until they're marked and photographed.",
+    "Then we'd pick each one up with a gloved hand by the edges, nothing stuck in it, and put each one in its own bag.",
+    "And we'd label each bag date and time, then location, then incident, with straight lines between.",
+    "For this one, it'd look like, \"09/MAY/2026 16:00 | Clinton Ave | Armed Robbery.\" Day, short month, year, and 24 hour time."
+   ],
+   [
+    "Alright, let's get the tape up. When a scene needs a perimeter, it's usually us patrol units who set it and hold it.",
+    "Let's go wider than where that knife and the blood are. We can always pull it in later, but we can't fix it if people walk through an area we didn't tape.",
+    "We'll tie it to the light pole, that fence, and our car's mirror. And nobody comes in who doesn't need to, other cops included.",
+    "You stay on the tape and log everyone who goes in and out. You're there until someone relieves you."
+   ],
+   [
+    "Okay, your turn. Why did we get pulled off that car break in to come here?",
+    "What are the three jobs we had once we got out of the car?",
+    "If there'd been casings, how would we have collected and labeled them?",
+    "How did we decide how big to make the tape?"
+   ]
+  ],
+  [
+   [
+    "For preliminary investigations, I'm going to show you the wrong way and the right way side by side, so you can see the difference."
+   ],
+   [
+    "A call for service is any request for police, through 911, 9101, or someone flagging down a unit, and a unit gets sent.",
+    "Wrong is expecting every call to be answered in order. Right is understanding calls get prioritized, because there aren't enough units for everything at once.",
+    "Right is life threatening calls first. Shots fired, officer needs help, robbery or assault in progress, crashes with injuries.",
+    "Right is letting calls that are already over and have no one in danger wait, like a car break in from last night.",
+    "Wrong is complaining when you get pulled off a minor call. Right is knowing that's the system working."
+   ],
+   [
+    "The preliminary investigation is everything the first officers do before the case is handed off or closed. Wrong is rushing it. Right is knowing everything after depends on it.",
+    "There are three parts. Part one, locate, identify and preserve physical evidence.",
+    "Wrong is walking all over the scene. Right is finding the evidence, knowing what it is, and keeping it untouched until it's collected.",
+    "Part two, interview victims and witnesses. Wrong is getting to it an hour later. Right is getting their info and their account while it's fresh.",
+    "Wrong is interviewing witnesses as a group. Right is separating them, so each account is their own.",
+    "Part three, identify and detain potential suspects. Wrong is letting a guy matching the description walk off. Right is detaining him while you figure it out."
+   ],
+   [
+    "Wrong is careless handling that contaminates evidence and gets it thrown out. Right is protecting it from contamination at every step.",
+    "Wrong is bare hands or one pair of gloves for everything. Right is nitrile gloves, changed between items.",
+    "Wrong is collecting evidence on a big scene when detectives or forensics are coming. Right is preserving it and leaving it for them.",
+    "Wrong is picking up a casing as soon as you see it. Right is having it marked and photographed where it landed first.",
+    "Wrong is sticking a pen in it. Right is a gloved hand on the edges, and a separate bag for every casing.",
+    "Wrong is a sloppy label. Right is date and time, then location, then incident, with straight lines between.",
+    "Right looks like, \"17/NOV/2026 02:20 | Davis Ave | Shooting.\" Day, three letter month, year, and 24 hour time."
+   ],
+   [
+    "Patrol usually sets up and holds the perimeter. Wrong is a perimeter that's too small. Right is going wider than all the evidence.",
+    "Right is knowing you can shrink it later. Wrong is trying to expand it after people already walked through.",
+    "Right is tying it to solid things like poles, trees or mirrors, and keeping everyone out who doesn't need to be in, officers included.",
+    "Right is the officer on the tape logging everyone in and out and staying until relieved. Wrong is wandering off because it's quiet."
+   ],
+   [
+    "Show me the right way. A shots fired call and a burglary from last night come in at once. Which first, and why?",
+    "What are the three parts of a preliminary investigation?",
+    "How do you collect and label a casing the right way?",
+    "How big should the perimeter be?"
+   ]
+  ],
+  [
+   [
+    "My first time arriving first on a scene as a P1, I made almost every mistake in the book. My FTO sat me down after, and what he told me is basically this whole lesson."
+   ],
+   [
+    "He started by asking me how that call even reached me. Somebody wanted the police, so they rang 911 or 9101, or waved down a car, and dispatch handed it to a unit.",
+    "Then he pointed out how many calls were holding that night versus how many of us were out. That gap is exactly why dispatch ranks them.",
+    "He said the ones where somebody might die always get covered first. A shooting, an officer calling for help, a mugging or fight still going on, a crash with injuries.",
+    "Then the ones that are finished and harmless now, like that car with a busted window from the night before, get covered when someone frees up.",
+    "I'd been annoyed about getting pulled off a noise complaint for that scene. He told me that's the whole point of ranking calls."
+   ],
+   [
+    "He described the preliminary investigation as everything the first officers handle before a detective takes over or the case closes. Detectives lean on it for the rest of the case.",
+    "He split it into three jobs. Job one, find the physical evidence, figure out what it is, and keep it safe.",
+    "I'd strolled right past a shell casing near the curb. He said you spot it, you know what you're looking at, and you keep every foot and hand away from it until collection.",
+    "Job two, take statements from the victim and anyone who saw it. He wanted names, phone numbers, and their version written down before details got fuzzy.",
+    "I'd talked to three witnesses huddled together, and somehow all three told the exact same story. He said that's why you peel them apart.",
+    "Job three, figure out who might have done it and hold onto them. A person who fits the description, or who's still lurking nearby, gets detained while things get sorted out."
+   ],
+   [
+    "On evidence, he told me the thing that ruins cases is contamination. A defense lawyer only needs one sloppy moment to get something tossed.",
+    "He made me glove up in nitrile before I touched anything, then strip those and put on fresh ones before the next item.",
+    "He also said I shouldn't have been bagging anything that night. Detectives were en route, so my job was protecting the scene and leaving collection to them.",
+    "For casings, he showed me that they stay put until somebody marks the spot and snaps a photo of each one.",
+    "After that, you pinch it at the edges with a gloved hand, you never shove a pen in it to lift it, and every casing gets a separate bag.",
+    "The label has a set order, date and time, the location, and then the incident, with vertical lines dividing it up.",
+    "He had me write one out on the spot, \"26/JUN/2026 22:45 | Forum Drive | Shooting.\" Day, three letter month, year, and a 24 hour clock time."
+   ],
+   [
+    "My tape that night was a joke. He said when a scene needs a perimeter, we're the ones expected to put it up and guard it.",
+    "He told me to always tape off a lot more ground than the evidence I could see. Pulling the line in later is no problem, but you can't erase footprints.",
+    "Wrap it around anything that won't budge, a streetlight, a fence post, a side mirror. Nobody wanders in without a real reason, and wearing a badge isn't a reason.",
+    "And the officer guarding the tape writes down every person in and out, and doesn't leave that spot till someone takes over."
+   ],
+   [
+    "Alright, here's what he quizzed me on. An active shooting and last night's car break in hit the board together. Which gets a car first, and why?",
+    "Name the three jobs of a preliminary investigation.",
+    "Tell me how you'd pick up a casing and what you'd write on the bag.",
+    "How much area should your tape cover?"
+   ]
+  ],
+  [
+   [
+    "The easiest way to understand preliminary investigations is to think about what each person on a scene needs from you as the first officer."
+   ],
+   [
+    "The public needs us to respond when they call for service. That's any time someone calls 911, calls 9101, or flags down a unit.",
+    "Dispatch needs to put calls in order, because there aren't enough units to cover everything at once.",
+    "The people in real danger need us first. Shots fired, an officer needing help, a robbery or assault in progress, a crash with injuries.",
+    "The person whose car got broken into last night needs us too, but nobody's in danger, so they can wait.",
+    "And dispatch needs you to accept getting pulled off a minor call when an emergency comes in."
+   ],
+   [
+    "The detectives need a good preliminary investigation, which is the work you do before the case is handed off or closed. Their whole case rests on it.",
+    "They need three things. First, they need the physical evidence located, identified and preserved.",
+    "That means found, understood, and untouched by anyone until it's collected.",
+    "Second, they need victims and witnesses interviewed, with names, contact info, and accounts taken while they're fresh.",
+    "They also need those witnesses kept separate, so each statement reflects what that person actually saw.",
+    "Third, they need potential suspects identified and detained. Anyone matching the description, or still on scene, is held while you figure out what happened."
+   ],
+   [
+    "The court needs evidence that isn't contaminated, or it can be thrown out. So that's your top priority when collecting it.",
+    "The evidence needs you in nitrile gloves, changed between every item.",
+    "On a serious scene, the specialists need you to hold off. If detectives or forensics are coming, preserve the evidence and leave it for them.",
+    "A shell casing needs to be marked and photographed where it landed before anyone moves it.",
+    "Then it needs to be picked up with gloves by the edges, with nothing stuck in it, and put in its own bag.",
+    "And the evidence room needs a proper label. Date and time, then location, then incident, separated by straight lines.",
+    "For example, \"01/AUG/2026 13:15 | Vespucci Beach | Assault.\" Day, abbreviated month, year, and 24 hour time."
+   ],
+   [
+    "The scene needs a perimeter, and patrol units usually set it up and hold it.",
+    "It needs to be wider than the evidence, because you can shrink it later but you can't undo people walking through.",
+    "It needs to be tied to solid things like poles, trees or mirrors, and it needs everyone kept out who doesn't belong, officers included.",
+    "And it needs an officer on the tape logging everyone in and out, who stays until relieved."
+   ],
+   [
+    "Let's check. A shots fired call and a cold car break in come in at once. Which one needs a unit first, and why?",
+    "What three things do detectives need from your preliminary investigation?",
+    "How do you collect and label a casing?",
+    "How big does the perimeter need to be?"
+   ]
+  ],
+  [
+   [
+    "Here's a handful of tips for when you're first through the door on a scene. Put them together and you've got a preliminary investigation."
+   ],
+   [
+    "Tip one is just knowing the term. A call for service is a person asking for police, by phoning 911 or 9101, or by flagging down whatever car is closest.",
+    "Tip two, accept that dispatch can't answer everything at once. They triage the queue, because there are always more calls than cars.",
+    "Whatever involves a threat to someone's life gets a unit right away. Gunfire, an officer down or asking for help, a robbery or assault underway, a wreck with people hurt.",
+    "Cold calls, the ones where it's already over and nobody's at risk, can sit. Think of someone reporting their car got rifled through overnight.",
+    "Tip three, when you get yanked off a cold call for something hot, roll with it. That's triage doing its job."
+   ],
+   [
+    "Tip four, respect the prelim. It covers everything you do before a detective inherits the case or it gets closed, and they'll be stuck with whatever you leave them.",
+    "There are three pieces to it. The first piece is physical evidence, finding it, recognizing it, and protecting it.",
+    "Tip five, walk in slowly and look before you step. When you spot something, know what it is and keep people away from it until it gets collected.",
+    "The second piece is victims and witnesses. Tip six, talk to them early, and get names, numbers, and what they saw while it's sharp in their minds.",
+    "Tip seven, peel witnesses away from each other before you interview them, so nobody's borrowing somebody else's story.",
+    "The third piece is possible suspects. Anyone who fits the description or is still loitering around the scene gets detained while you sort out the facts."
+   ],
+   [
+    "Tip eight, treat contamination like a lit match near gasoline. One careless touch and evidence can be thrown out of court.",
+    "Glove up in nitrile before handling anything, and peel off that pair for a fresh one before you move to the next item.",
+    "Tip nine, sometimes the best collection is no collection. On a big scene where detectives or forensics are rolling, guard the evidence and let them take it.",
+    "Casings don't get lifted until the spot is marked and a photo's been taken of each one sitting there.",
+    "After that, grab it at the edges with your gloved fingers, never thread a pen through it, and drop each one in its own bag.",
+    "Tip ten, get the label in the right sequence. Date and time, where it was found, then what the incident was, divided by vertical lines.",
+    "For instance, \"29/DEC/2026 10:50 | Mirror Park | Burglary.\" Two digit day, three letter month, the year, and military time."
+   ],
+   [
+    "When a scene needs tape, patrol is almost always who strings it up and stands watch over it.",
+    "Tip eleven, be greedy with your tape. Rope off well past the evidence, because pulling it tighter later is nothing, but footprints can't be undone.",
+    "Anchor it on stuff that won't move, like a light pole, a tree trunk or your cruiser's mirror. The only people inside are people with a job there, and that goes for other cops too.",
+    "Last tip, if you're the one babysitting the tape, keep a written list of everybody entering and leaving, and stay planted until someone relieves you."
+   ],
+   [
+    "Let's test the tips. An officer needs help call and a cold report of a car rifled overnight come in at once. Which wins, and why?",
+    "Give me the three pieces of a prelim.",
+    "How do you pick up a casing and fill out the bag label?",
+    "How far out does your tape go?"
+   ]
+  ],
+  [
+   [
+    "I'm going to explain preliminary investigations by telling you what happens when a first officer gets each part wrong. That's usually what makes it click."
+   ],
+   [
+    "Every scene starts as a call for service, meaning somebody called 911, called 9101, or flagged down a unit because they need police.",
+    "If dispatch answered calls in order, someone getting shot would wait behind a noise complaint. So calls are prioritized.",
+    "That's why life threatening calls go first. Shots fired, an officer needing help, a robbery or assault in progress, a crash with injuries.",
+    "And why a car break in from last night, with nobody in danger, waits. Making someone in danger wait for that would be backwards.",
+    "So when you're pulled off a minor call for an emergency, that's the system preventing exactly that."
+   ],
+   [
+    "The preliminary investigation is the first officers' work before the case is handed off or closed. Botch it, and the whole case can fall apart later.",
+    "It has three parts. The first is locating, identifying and preserving physical evidence.",
+    "Miss the evidence or let people trample it, and it's gone for good. So you find it, know what it is, and protect it until it's collected.",
+    "The second is interviewing victims and witnesses. Wait too long and they forget or leave. So get their info and their account while it's fresh.",
+    "Interview them together and they start agreeing on one story that isn't really anyone's. So you separate them.",
+    "The third is identifying and detaining potential suspects. Let someone matching the description wander off, and you might never find them. So you detain them while you sort it out."
+   ],
+   [
+    "Contaminate the evidence and a defense attorney gets it thrown out. That's why preventing contamination is the priority.",
+    "Touch it with bare hands, or the same gloves you used on something else, and you've transferred material. So it's nitrile gloves, changed between items.",
+    "Collect evidence on a major scene yourself, and you might destroy what forensics could have found. If detectives or forensics are coming, preserve it for them.",
+    "Pick up a casing before it's marked and photographed, and nobody can prove where it was. So it stays put until that's done.",
+    "Stick a pen in it and you wipe out what's inside. So it's a gloved hand on the edges, and each casing in its own bag.",
+    "Write the label in the wrong order, and someone misreads it. So it's date and time, then location, then incident, separated by straight lines.",
+    "Like, \"11/APR/2026 18:30 | Rancho | Homicide.\" Day, three letter month, year, and 24 hour time."
+   ],
+   [
+    "Patrol usually sets up and holds the perimeter. Make it too small, and evidence outside the tape gets trampled.",
+    "So go wider than all the evidence. You can shrink it later, but once people have walked through, it's too late.",
+    "Leave it tied to nothing, and it falls down. So tie it to solid things like poles, trees or mirrors. And let people wander in, and they contaminate it. So nobody in who doesn't need to be, officers included.",
+    "Leave your post on the tape, and nobody knows who went in. So the officer on the tape logs everyone and stays until relieved."
+   ],
+   [
+    "Okay, let's check. A shots fired call and a cold burglary come in at the same time. Which first, and what goes wrong if you pick the other?",
+    "What are the three parts of a preliminary investigation?",
+    "How do you collect and label a casing, and why that way?",
+    "How big should the perimeter be?"
+   ]
+  ],
+  [
+   [
+    "P1s always come at me with the same questions about being first on scene. So let's go through them one by one. Together, they cover the whole preliminary investigation."
+   ],
+   [
+    "They usually start with, what even counts as a call for service? Anything where somebody reaches out for police, by phone on 911 or 9101, or by flagging a car on the street.",
+    "Then, how come some calls just sit there holding? Simple math. There are more calls than units, so dispatch has to decide what's most urgent.",
+    "So what's most urgent? Any call where somebody's life is at risk. Shootings, an officer calling for help, robberies or assaults in progress, collisions where someone's hurt.",
+    "And what can afford to wait? Anything that's already finished and isn't putting anyone in danger. A car that got gone through overnight is the classic example.",
+    "Last one I get, why did I get pulled from my call? Because a more urgent one dropped. Nobody's punishing you."
+   ],
+   [
+    "Next question, what's a prelim actually mean? It's the early work by whoever arrives first, before detectives take the case or it's closed, and everything later builds on top of it.",
+    "What's involved? Three duties. The first is about physical evidence. You locate it, identify it, and preserve it.",
+    "What does that mean on scene? Look carefully, know what you're seeing, and keep everybody's hands and shoes away from it until somebody collects it.",
+    "What's duty two? Getting statements from victims and witnesses. Who they are, how to contact them, and what happened in their words, before memory starts slipping.",
+    "Can I talk to all the witnesses at once? Better not. Spread them out, so you get each person's own version.",
+    "And duty three? Deciding who might be responsible and holding them. If someone fits the description or hasn't left the scene, they're detained while you sort it out."
+   ],
+   [
+    "Why is everyone so paranoid about evidence? Because of contamination. A contaminated item can get excluded in court.",
+    "What do I put on my hands? Nitrile gloves, and a new set between each piece you handle.",
+    "Am I supposed to collect all of it? No. On a serious scene where detectives or a forensics team are coming, you guard it for them instead.",
+    "How do casings work? Nobody touches them until the location is marked and each one's been photographed in place.",
+    "Then how do I pick one up? By its edges, with a gloved hand, never with a pen or anything pushed inside it, and each one gets a bag of its own.",
+    "What goes on the label? Date and time, then the location, then the incident, with a vertical line splitting each part.",
+    "Can you show me one? \"07/JAN/2026 08:25 | Sandy Shores | Robbery.\" Day, short month, year, and the time in 24 hour format."
+   ],
+   [
+    "Who's in charge of the crime scene tape? Usually us. When a scene needs a perimeter, patrol puts it up and keeps watch over it.",
+    "How much area? More than the evidence covers. Shrinking it later takes two seconds, but nobody can take back people walking through.",
+    "What do I wrap it around? Anything that won't move, like a fence, a lamp post or a car mirror. And only people with an actual reason come inside, officers included.",
+    "What if I get stuck on the tape? Then you keep a list of every person who goes in or comes out, and you don't move until someone relieves you."
+   ],
+   [
+    "Now flip it, I'm asking. A robbery in progress and a report of a car gone through overnight come in together. Which gets the unit, and why?",
+    "What are the three duties in a prelim?",
+    "Walk me through picking up a casing and labeling the bag.",
+    "How big does the taped area need to be?"
+   ]
+  ]
+ ]
+}
