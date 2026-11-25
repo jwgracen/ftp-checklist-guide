@@ -23,6 +23,33 @@
   const userMenu = document.getElementById("userMenu");
   const sent = new Set(); // "itemId:lineIndex" for lines copied this visit
 
+  // ---------- server clock (top bar, every page) ----------
+  // GTA World server time is UTC, the same clock the report generators write in.
+  (function serverClock() {
+    const MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    const $ = (id) => document.getElementById(id);
+    const p2 = (n) => String(n).padStart(2, "0");
+    const el = $("serverClock");
+    if (!el) return;
+    function tick() {
+      const d = new Date();
+      $("scHM").textContent = `${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`;
+      $("scSec").textContent = `:${p2(d.getUTCSeconds())}`;
+      $("scDate").textContent = `${p2(d.getUTCDate())}/${MON[d.getUTCMonth()]}/${d.getUTCFullYear()}`;
+      $("scPopServer").textContent = `${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())} · ${p2(d.getUTCDate())}/${MON[d.getUTCMonth()]}`;
+      $("scPopLocal").textContent = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + " " +
+        (d.toLocaleTimeString([], { timeZoneName: "short" }).split(" ").pop() || "");
+      const ahead = d.getTimezoneOffset() / 60; // hours the server (UTC) is ahead of you
+      const h = Math.abs(ahead);
+      const hrs = `${Number.isInteger(h) ? h : h.toFixed(1)} hour${h === 1 ? "" : "s"}`;
+      $("scPopNote").textContent = ahead === 0 ? "You're on server time." : `The server is ${hrs} ${ahead > 0 ? "ahead of" : "behind"} you.`;
+      el.setAttribute("aria-label", `Server time ${$("scHM").textContent}, ${$("scDate").textContent}`);
+    }
+    tick();
+    // Line up with the start of each second so it never skips or lags.
+    setTimeout(() => { tick(); setInterval(tick, 1000); }, 1000 - (Date.now() % 1000));
+  })();
+
   // ---------- tools ----------
   // status: "live" opens `route`; "soon" opens a placeholder page at #/tool/<id>.
   // To add a tool: add an entry here, then give it a render function in render().
@@ -67,6 +94,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Nov 2026", text: "Server time is now always visible in the top bar. Hover it to compare with your own time." },
     { date: "Nov 2026", text: "New look: a glass design with color accents across the whole hub, including every page of the Citation Generator." },
     { date: "Nov 2026", text: "New Leaderboard: see who's issued the most fines by day, week and month. Reports from the Citation Generator count automatically." },
     { date: "Nov 2026", text: "Traffic Citation Generator is now in the hub. Set your officer profile on the Account page and it fills in your reports." },

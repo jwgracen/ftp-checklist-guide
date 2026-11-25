@@ -37,6 +37,19 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
         </button>
         <nav class="crumbs-top" id="crumbs" aria-label="Breadcrumb"></nav>
+        <!-- Server clock: GTA World server time is UTC. Filled in by app.js every second. -->
+        <div class="server-clock" id="serverClock" tabindex="0" aria-label="Server time">
+          <span class="sc-dot" aria-hidden="true"></span>
+          <span class="sc-label">Server</span>
+          <span class="sc-time"><b id="scHM">--:--</b><i id="scSec">:--</i></span>
+          <span class="sc-div" aria-hidden="true"></span>
+          <span class="sc-date" id="scDate">--/---/----</span>
+          <div class="sc-pop" role="tooltip">
+            <div class="sc-pop-row"><span>Server time</span><b id="scPopServer">--:--</b></div>
+            <div class="sc-pop-row"><span>Your time</span><b id="scPopLocal">--:--</b></div>
+            <div class="sc-pop-note" id="scPopNote"></div>
+          </div>
+        </div>
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input id="search" type="search" placeholder="Search tools and checklist topics" autocomplete="off">
