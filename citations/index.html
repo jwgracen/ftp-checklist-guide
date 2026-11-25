@@ -6,6 +6,16 @@
 <title>LSPD Traffic Citation Generator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  // GTA World server time is UTC. This returns a Date whose normal fields
+  // (getHours, getDate, ...) read as the server's clock. Using UTC instead of a
+  // fixed "+X hours" keeps it right through daylight saving changes and for
+  // officers in any time zone. Pass a timestamp to convert that moment.
+  function lspdServerNow(ts) {
+    var d = new Date(ts == null ? Date.now() : ts);
+    return new Date(d.getTime() + d.getTimezoneOffset() * 60000);
+  }
+</script>
 <style>
   :root {
     --bg: #0a0c10;
@@ -2216,7 +2226,7 @@
     </div>
     <div style="margin-top:.9rem">
       <button type="button" class="secondary" id="btn-autofill-datetime">Autofill Date &amp; Time</button>
-      <span class="hint" style="margin-left:.5rem">Server time (+4 hours from your local time), 24HR format.</span>
+      <span class="hint" style="margin-left:.5rem">Server time (UTC, 5 hours ahead of Eastern Standard Time), 24HR format.</span>
     </div>
   </div>
 
@@ -2921,7 +2931,7 @@
     </div>
     <div style="margin-top:.9rem">
       <button type="button" class="secondary" id="pk-btn-autofill-datetime">Autofill Date &amp; Time</button>
-      <span class="hint" style="margin-left:.5rem">Server time (+4 hours from your local time), 24HR format.</span>
+      <span class="hint" style="margin-left:.5rem">Server time (UTC, 5 hours ahead of Eastern Standard Time), 24HR format.</span>
     </div>
   </div>
 
@@ -4389,19 +4399,16 @@
 
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
-  // Server time is 4 hours ahead of local time. Adds 4 hours to the local
-  // wall-clock time (rolling over the date when needed).
+  // Fills in the current server time (UTC), see lspdServerNow().
   function autofillDateTime() {
-    var now = new Date();
-    var server = new Date(now.getFullYear(), now.getMonth(), now.getDate(),
-                          now.getHours() + 4, now.getMinutes());
+    var server = lspdServerNow();
     var months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
     document.getElementById("in-date").value =
       pad2(server.getDate()) + "/" + months[server.getMonth()] + "/" + server.getFullYear();
     document.getElementById("in-time").value =
       pad2(server.getHours()) + ":" + pad2(server.getMinutes());
     syncNarrative();
-    setStatus("Date and time filled (server time, +4 hrs).");
+    setStatus("Date and time filled (server time).");
   }
 
   function setStatus(msg) {
@@ -6315,7 +6322,7 @@
   var stView = document.getElementById("st-view");
 
   // ---------- Dates (everything is in server time, like the report) ----------
-  function serverNow() { return new Date(Date.now() + 4 * 3600e3); }
+  function serverNow() { return lspdServerNow(); }
   function stopDate(r) {
     var m = /^(\d{1,2})\/([A-Za-z]{3})\/(\d{4})$/.exec(String(r.date || "").trim());
     var t = /^(\d{1,2}):(\d{2})$/.exec(String(r.time || "").trim());
@@ -6323,7 +6330,7 @@
       var mi = MONTHS_UP.indexOf(m[2].toUpperCase());
       if (mi >= 0) return new Date(+m[3], mi, +m[1], t ? +t[1] : 0, t ? +t[2] : 0);
     }
-    return new Date((r.createdAt || Date.now()) + 4 * 3600e3);
+    return lspdServerNow(r.createdAt || Date.now());
   }
   function dayStart(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
   function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
@@ -6914,7 +6921,7 @@
   function arSave() { try { localStorage.setItem(AR_KEY, JSON.stringify(ar)); } catch (e) {} }
   function arNewId() { return "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function arServerDate() {
-    var d = new Date(); var sv = new Date(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours() + 4, d.getMinutes());
+    var sv = lspdServerNow();
     return { date: pad2(sv.getDate()) + "/" + MONTHS_UP[sv.getMonth()] + "/" + sv.getFullYear(), time: pad2(sv.getHours()) + ":" + pad2(sv.getMinutes()) };
   }
   function arAutoCount() { return ar.notes.filter(function (n) { return n.rec; }).length; }
@@ -7643,7 +7650,7 @@
     var m = Math.round(ms / 60000), h = Math.floor(m / 60);
     return h ? h + "h " + pad2(m % 60) + "m" : m + "m";
   }
-  function shiftSrvDate(ts) { return new Date(ts + 4 * 3600e3); } // server time, like the reports
+  function shiftSrvDate(ts) { return lspdServerNow(ts); } // server time, like the reports
   function shiftSrvTime(ts) { var d = shiftSrvDate(ts); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
   function shiftChargeName(key, code) {
     var l = CHARGE_LABELS[key];
@@ -9909,7 +9916,7 @@
     if (shiftActive) opts += '<option value="' + e(shiftActive.id) + '">Current shift (running)</option>';
     shiftList.slice().sort(function (a, b) { return b.start - a.start; }).slice(0, 60).forEach(function (sh) {
       var mins = Math.round((sh.end - sh.start) / 60000), n = (sh.recordIds || []).length + (sh.arrestIds || []).length;
-      opts += '<option value="' + e(sh.id) + '">Shift ' + fmtDay(new Date(sh.start + 4 * 3600e3)) + " · " + Math.floor(mins / 60) + "h " + pad2(mins % 60) + "m · " + pmPlural(n, "entry", "entries") + "</option>";
+      opts += '<option value="' + e(sh.id) + '">Shift ' + fmtDay(lspdServerNow(sh.start)) + " · " + Math.floor(mins / 60) + "h " + pad2(mins % 60) + "m · " + pmPlural(n, "entry", "entries") + "</option>";
     });
     sel.innerHTML = opts;
     sel.value = PM.shiftId;
@@ -10779,11 +10786,11 @@
   // ---------- Date / time ----------
   pkEl("pk-btn-autofill-datetime").addEventListener("click", function () {
     var now = new Date();
-    var server = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 4, now.getMinutes());
+    var server = lspdServerNow();
     pkEl("pk-date").value = pad2(server.getDate()) + "/" + MONTHS_UP[server.getMonth()] + "/" + server.getFullYear();
     pkEl("pk-time").value = pad2(server.getHours()) + ":" + pad2(server.getMinutes());
     clearInvalid(pkEl("pk-date")); clearInvalid(pkEl("pk-time"));
-    pkStatus("Date and time filled (server time, +4 hrs).");
+    pkStatus("Date and time filled (server time).");
   });
   pkEl("pk-time").addEventListener("blur", function () {
     var m = this.value.trim().match(/^(\d{2})(\d{2})$/);
