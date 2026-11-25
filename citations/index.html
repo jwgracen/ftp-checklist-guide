@@ -2124,6 +2124,125 @@
     #bg-canvas, .settings-trigger, .settings-drawer, .settings-backdrop, .alert-backdrop, .report-toolbar, .impound-title-preview, .cheat-panel, .cheat-tab { display: none !important; }
   }
 
+
+  /* =====================================================================
+     LSPD Hub neutral theme. Matches the hub's own stylesheet (styles.css)
+     so the generator looks like every other page. Colors are locked here
+     (!important beats the generator's color settings, which are hidden).
+     The report tables keep their fixed white and black forum styling.
+     ===================================================================== */
+  :root {
+    --bg: #0a0a0a !important;
+    --bg-alt: #0a0a0a !important;
+    --panel: #111111 !important;
+    --panel-alt: #171717 !important;
+    --border: #262626 !important;
+    --border-soft: #1f1f1f !important;
+    --text: #ededed !important;
+    --muted: #8a8a8a !important;
+    --accent: #f5f5f5 !important;
+    --accent-rgb: 245,245,245 !important;
+    --accent-hover: #e5e5e5 !important;
+    --accent-soft: rgba(255,255,255,0.07) !important;
+    --on-accent: #0a0a0a !important;
+    --danger: #f87171 !important;
+    --danger-rgb: 248,113,113 !important;
+    --shadow-panel: none !important;
+    /* Same corners as the rest of the hub (the Corners setting is hidden) */
+    --radius-lg: 14px !important;
+    --radius-md: 10px !important;
+    --radius-sm: 8px !important;
+    --radius-pill: 10px !important;
+    --fine-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a3a3a3' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' d='M4 6l4 4 4-4'/%3e%3c/svg%3e") !important;
+  }
+  .set-group[hidden] { display: none !important; }
+  html, body { background: #0a0a0a; -webkit-font-smoothing: antialiased; }
+  body::before, #bg-canvas { display: none !important; }
+  ::selection { background: rgba(255,255,255,0.18); }
+
+  /* Surfaces: flat, one hairline border, no glow */
+  .panel, .st-card, .st-kpi, .st-filters, .st-modal, .alert-modal, .settings-drawer, .cheat-panel,
+  .ms-card, .sh-card, .ax-card, .start-card {
+    background: var(--panel) !important;
+    box-shadow: none !important;
+  }
+  .panel h2::before, .report-toolbar h2::before, .st-card-head h3::before {
+    width: 6px; height: 6px; background: #a3a3a3; box-shadow: none;
+  }
+  .panel h2 { font-weight: 600; letter-spacing: -.005em; }
+
+  /* Buttons: solid white primary, quiet secondary */
+  button { background: var(--accent); color: var(--on-accent); box-shadow: none; transition: background .15s ease, border-color .15s ease, color .15s ease, opacity .15s ease; }
+  button:hover { box-shadow: none; transform: none; }
+  button:not([class]):hover { background: #ffffff; }
+  button.secondary, button.st-btn, button.records-trigger, button.settings-trigger, button.st-back {
+    background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
+  }
+  button.secondary:hover, button.st-btn:hover, button.records-trigger:hover, button.settings-trigger:hover, button.st-back:hover {
+    background: #1c1c1c; border-color: #3a3a3a; color: var(--text);
+  }
+  button.danger, button.st-btn.danger { background: var(--panel-alt); color: var(--danger); border-color: rgba(248,113,113,.35); }
+  button.danger:hover, button.st-btn.danger:hover { background: rgba(248,113,113,.08); border-color: rgba(248,113,113,.6); }
+  button.records-trigger svg { color: #a3a3a3; }
+
+  /* Inputs */
+  .field input, .field select, .field textarea, .st-input, .st-select { background: var(--panel-alt); }
+  .field input:hover, .field select:hover, .field textarea:hover { border-color: #3a3a3a; }
+  .field input:focus, .field select:focus, .field textarea:focus, .st-input:focus, .st-select:focus {
+    border-color: #525252; box-shadow: 0 0 0 3px rgba(255,255,255,0.06);
+  }
+  .fine-select { color: var(--text); border-color: var(--border); background-color: var(--panel-alt); }
+  .fine-select:hover, .fine-select:focus { border-color: #525252; box-shadow: none; }
+  .combobox-option:hover, .combobox-option.active { background: #262626; color: var(--text); }
+  .combobox-group { color: #a3a3a3; }
+
+  /* Hints and tags that used orange */
+  .history-hint, .history-hint.warn { border-color: var(--border); background: var(--panel-alt); }
+  .history-hint strong, .history-hint.warn strong, .history-hint button.hint-link { color: var(--text); }
+  .st-delta.up { color: #d4d4d4; } .st-delta.down { color: #8a8a8a; }
+  .st-tag { background: #1f1f1f; color: #d4d4d4; }
+  .st-tag.imp { background: #262626; color: #ededed; }
+  .ax-field.warn span { color: #d4d4d4; }
+
+  /* Charts and bars use the light neutral */
+  .st-col { opacity: .9; }
+  .st-col.zero { background: #262626; }
+
+  /* Milestone tiers: a neutral ramp from gray to white instead of metal colors,
+     so higher tiers still read as brighter. */
+  .ms-t-bronze   { --tc1: #a3a3a3 !important; --tc2: #4d4d4d !important; --tg: 163,163,163 !important; }
+  .ms-t-silver   { --tc1: #c2c2c2 !important; --tc2: #666666 !important; --tg: 194,194,194 !important; }
+  .ms-t-gold     { --tc1: #dadada !important; --tc2: #808080 !important; --tg: 218,218,218 !important; }
+  .ms-t-platinum { --tc1: #ececec !important; --tc2: #999999 !important; --tg: 236,236,236 !important; }
+  .ms-t-diamond  { --tc1: #ffffff !important; --tc2: #b3b3b3 !important; --tg: 255,255,255 !important; }
+  .ms-t-none     { --tc1: #8a8a8a !important; --tc2: #2b2b2b !important; --tg: 120,120,120 !important; }
+  .ms-medal.is-locked .ms-glyph { stroke: #4a4a4a; }
+  .ms-bar { background: #0d0d0d; }
+  .ms-bar.locked > i { background: #333333; }
+  .ms-pip { border-color: #2e2e2e; background: #141414; }
+  #msg-bronze stop:first-child { stop-color: #a3a3a3; }   #msg-bronze stop:last-child { stop-color: #4d4d4d; }
+  #msg-silver stop:first-child { stop-color: #c2c2c2; }   #msg-silver stop:last-child { stop-color: #666666; }
+  #msg-gold stop:first-child { stop-color: #dadada; }     #msg-gold stop:last-child { stop-color: #808080; }
+  #msg-platinum stop:first-child { stop-color: #ececec; } #msg-platinum stop:last-child { stop-color: #999999; }
+  #msg-diamond stop:first-child { stop-color: #ffffff; }  #msg-diamond stop:last-child { stop-color: #b3b3b3; }
+  .ms-page svg, .ms-page .ms-rank .ms-medal, .msg-toast svg { filter: grayscale(1) !important; }
+  .ms-rank { background: var(--panel) !important; border-color: var(--border) !important; }
+
+  /* Start screen cards: same corners and quiet hover as the hub's tool cards */
+  button.start-card { border-radius: var(--radius-lg); }
+  button.start-card:hover { border-color: #3a3a3a; box-shadow: none; transform: none; background: #151515 !important; }
+  button.start-card svg { color: var(--text); }
+
+  /* Top bar on narrow screens: the tabs scroll sideways instead of sliding under Start Shift */
+  .app-nav { background: #0f0f0f; }
+  .app-nav .nav-left { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .app-nav .nav-left::-webkit-scrollbar { display: none; }
+  .app-nav .nav-right { flex-shrink: 0; }
+  .app-nav button.nav-btn[aria-current="page"] { color: var(--text); background: #1c1c1c; border-color: #333333; }
+
+  /* Header logo tile */
+  header.page-head .brand-mark { box-shadow: none; }
+
   /* ---------- LSPD Hub: pages removed from the hub version ----------
      MDC, Streamable, Patrol Map, Activity Report and Career are turned off.
      Their code and saved data stay in place; see HUB_REMOVED_PAGES in the script. */
@@ -3619,7 +3738,7 @@
   </div>
 
   <div class="settings-body">
-    <section class="set-group">
+    <section class="set-group" hidden>
       <div class="set-title"><h3>Theme color</h3><span class="current" id="accent-name"></span></div>
       <div class="swatches" id="accent-swatches" role="radiogroup" aria-label="Theme color"></div>
       <label class="custom-color">
@@ -3628,7 +3747,7 @@
       </label>
     </section>
 
-    <section class="set-group">
+    <section class="set-group" hidden>
       <div class="set-title"><h3>Background</h3><span class="current" id="tone-name"></span></div>
       <div class="tones" id="tone-options" role="radiogroup" aria-label="Background"></div>
     </section>
@@ -3642,7 +3761,7 @@
       </div>
     </section>
 
-    <section class="set-group">
+    <section class="set-group" hidden>
       <div class="set-title"><h3>Corners</h3></div>
       <div class="seg" role="radiogroup" aria-label="Corner style" data-setting="corners">
         <button type="button" data-value="rounded">Rounded</button>
@@ -3661,7 +3780,7 @@
       </div>
     </section>
 
-    <section class="set-group">
+    <section class="set-group" hidden>
       <div class="set-title"><h3>Background animation</h3></div>
       <div class="toggle-row">
         <div><div class="t-label">Animated particles</div><div class="t-sub">The drifting dot network behind the form.</div></div>
@@ -3752,6 +3871,9 @@
         for (var key in DEFAULTS) if (saved && key in saved) out[key] = saved[key];
       }
     } catch (e) { /* storage unavailable: fall back to defaults */ }
+    // LSPD Hub: one neutral theme across the whole hub, so the color, background and
+    // particle settings are fixed (their controls are hidden in the settings drawer).
+    out.accent = "#f5f5f5"; out.tone = "graphite"; out.particles = false; out.cursor = false;
     return out;
   }
   // Checks whether this browser lets the page keep data between sessions.
@@ -8034,7 +8156,7 @@
       return [a.name, a.location, a.officer, a.callsign, a.date].concat((a.charges || []).map(arrestChargeLabel)).join(" ").toLowerCase().indexOf(q) !== -1;
     }));
     var view = document.getElementById("ax-view");
-    if (!all.length) { view.innerHTML = '<div class="sh-empty">Your arrests will be listed here.<br>Click the green Add New Arrest button, paste the HTML of your arrest report, and the details are read out for you.</div>'; return; }
+    if (!all.length) { view.innerHTML = '<div class="sh-empty">Your arrests will be listed here.<br>Click Add New Arrest, paste the HTML of your arrest report, and the details are read out for you.</div>'; return; }
     if (!list.length) { view.innerHTML = '<div class="sh-empty">No arrests match that search.</div>'; return; }
     view.innerHTML = '<div class="sh-list">' + list.map(function (a, i) {
       return '<div class="sh-item ax-item" role="button" tabindex="0" data-ax="open" data-id="' + e(a.id) + '" style="--i:' + Math.min(i, 12) + '">' +
