@@ -76,6 +76,16 @@
       desc: "Traffic citations, parking tickets and impound reports with finished narratives, plus records and statistics, shifts and arrests.",
     },
     {
+      id: "quickcopy",
+      name: "Quick Copy",
+      unit: "Roleplay lines",
+      icon: "chat",
+      color: "244, 114, 182", // pink
+      status: "live",
+      route: "#/quickcopy",
+      desc: "Ready made /me lines and talking points for traffic stops, searches and booking. Set the subject once and every line fills in their name and vehicle.",
+    },
+    {
       id: "leaderboard",
       name: "Leaderboard",
       unit: "Traffic Division",
@@ -94,6 +104,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Nov 2026", text: "New Quick Copy: ready made /me lines for traffic stops, searches and booking that fill in your subject's name and vehicle." },
     { date: "Nov 2026", text: "Server time is now always visible in the top bar. Hover it to compare with your own time." },
     { date: "Nov 2026", text: "New look: a glass design with color accents across the whole hub, including every page of the Citation Generator." },
     { date: "Nov 2026", text: "New Leaderboard: see who's issued the most fines by day, week and month. Reports from the Citation Generator count automatically." },
@@ -138,6 +149,15 @@
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     wrench: '<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/>',
     arrow: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+    chat: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8 8h8"/><path d="M8 11.5h5"/>',
+    copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    pencil: '<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/><path d="M4 20h4.5"/>',
+    plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+    trash: '<path d="M4.5 7h15"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10.5 11v5.5"/><path d="M13.5 11v5.5"/>',
+    up: '<path d="M12 19V5"/><path d="M6 11l6-6 6 6"/>',
+    down: '<path d="M12 5v14"/><path d="M6 13l6 6 6-6"/>',
+    fingerprint: '<path d="M6.5 6.5A8 8 0 0 1 20 12v1.5"/><path d="M4 11a8 8 0 0 1 .8-2.5"/><path d="M8 12a4 4 0 0 1 8 0v1c0 2.5-.6 4.6-1.6 6.5"/><path d="M12 12v1.5c0 2.8-.9 5.3-2.4 7"/><path d="M4.5 15.5c.6-1 .9-2 1-3"/><path d="M7 19.5c.7-.9 1.2-2 1.5-3.2"/><path d="M19 17.5c.3-1.3.6-2.6.7-4"/>',
     trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4"/><path d="M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4"/><path d="M8.5 20.5h7"/><path d="M9.5 17h5l.5 3.5h-6z"/>',
     chevL: '<path d="M15 18l-6-6 6-6"/>',
     chevR: '<path d="M9 18l6-6-6-6"/>',
@@ -318,6 +338,8 @@
     const live = t.status === "live";
     const meta = t.id === "ftp" && data
       ? `<span class="pill">${allItems().length} topics</span><span class="pill">${data.sections.length} sections</span>`
+      : t.id === "quickcopy"
+        ? `<span class="pill">Stops</span><span class="pill">Searches</span><span class="pill">Booking</span>`
       : t.id === "leaderboard"
         ? `<span class="pill">Daily</span><span class="pill">Weekly</span><span class="pill">Monthly</span>`
       : t.id === "citations"
@@ -399,6 +421,350 @@
       <span class="quick-go">${icon("arrow")}</span>
     </a>`;
   }
+
+  // ---------- Quick Copy ----------
+  // Roleplay lines grouped by category and step. Tokens like {name} are filled from the
+  // subject bar (kept in this browser) and the officer's profile. The library is shared and
+  // comes from /api/quickcopy; admins edit it with the pencil button.
+  const QC_SUBJECT_KEY = "lspdhub:qc-subject";
+  const QC_CAT_KEY = "lspdhub:qc-cat";
+  const QC_ICONS = ["car", "search", "hand", "fingerprint", "radio", "siren", "doc", "scroll", "belt", "gavel", "scale", "users", "chat"];
+  const QC_FIELDS = { name: "Subject name", vehicle: "Vehicle", plate: "Plate" };
+  const QC_TOKENS = [
+    ["{name}", "Full name"], ["{first}", "First name"], ["{last}", "Last name"], ["{vehicle}", "Vehicle"], ["{plate}", "Plate"],
+    ["{him}", "him / her / them"], ["{his}", "his / her / their"],
+    ["{officer}", "Your name"], ["{officerlast}", "Your last name"], ["{rank}", "Your rank"], ["{callsign}", "Your callsign"],
+  ];
+  const qc = {
+    lib: null, defaults: null, meta: {}, loading: false, error: null,
+    cat: (() => { try { return localStorage.getItem(QC_CAT_KEY) || ""; } catch (e) { return ""; } })(),
+    subject: (() => {
+      const d = { name: "", pron: "he", vehicle: "", plate: "" };
+      try { return Object.assign(d, JSON.parse(localStorage.getItem(QC_SUBJECT_KEY) || "{}")); } catch (e) { return d; }
+    })(),
+    sent: new Set(),
+    draft: null, // the category being edited (a copy), or null
+    saving: false,
+  };
+  function qcSaveSubject() { try { localStorage.setItem(QC_SUBJECT_KEY, JSON.stringify(qc.subject)); } catch (e) { /* ignore */ } }
+
+  // Values for every token. Missing subject details fall back to neutral wording.
+  function qcValues() {
+    const s = qc.subject;
+    const words = s.name.trim().split(/\s+/).filter(Boolean);
+    const p = (me && me.profile) || {};
+    const offWords = String(p.name || (me && me.username) || "").trim().split(/\s+/).filter(Boolean);
+    const pron = { he: ["him", "his"], she: ["her", "her"], they: ["them", "their"] }[s.pron] || ["them", "their"];
+    const v = (val, fb) => (val ? { text: val, fb: false } : { text: fb, fb: true });
+    return {
+      name: v(s.name.trim(), "the subject"),
+      first: v(words[0] || "", "the subject"),
+      last: v(words.length > 1 ? words[words.length - 1] : words[0] || "", "the subject"),
+      vehicle: v(s.vehicle.trim(), "the vehicle"),
+      plate: v(s.plate.trim().toUpperCase(), "the plate"),
+      him: { text: pron[0], fb: false },
+      his: { text: pron[1], fb: false },
+      officer: v(offWords.join(" "), "Officer"),
+      officerlast: v(offWords.length ? offWords[offWords.length - 1] : "", "Officer"),
+      rank: v(p.rank || "", "Officer"),
+      callsign: v(p.callsign || "", "my unit"),
+    };
+  }
+  // Fills a line. Returns the text to copy and HTML with the filled parts marked.
+  function qcFill(text, vals) {
+    let plain = "", html = "", last = 0, missing = false;
+    const re = /\{([A-Za-z]+)\}/g;
+    let m;
+    while ((m = re.exec(text))) {
+      const key = m[1].toLowerCase();
+      const val = vals[key];
+      plain += text.slice(last, m.index);
+      html += esc(text.slice(last, m.index));
+      if (!val) { plain += m[0]; html += esc(m[0]); }
+      else {
+        let t = val.text;
+        if (m[1][0] === m[1][0].toUpperCase()) t = t.charAt(0).toUpperCase() + t.slice(1);
+        plain += t;
+        html += `<span class="tk${val.fb ? " fb" : ""}">${esc(t)}</span>`;
+        if (val.fb && ["name", "first", "last", "vehicle", "plate"].includes(key)) missing = true;
+      }
+      last = re.lastIndex;
+    }
+    plain += text.slice(last);
+    html += esc(text.slice(last));
+    return { plain, html, missing };
+  }
+  function qcKind(text) {
+    const m = /^\/(me|do|b|low|s|ame|ado|my)\s/i.exec(text);
+    if (!m) return { kind: "say", label: "Say", body: text };
+    const c = m[1].toLowerCase();
+    return { kind: c === "me" || c === "ame" || c === "my" ? "me" : c === "do" || c === "ado" ? "do" : c === "b" ? "ooc" : "say", label: "/" + c, body: text.slice(m[0].length) };
+  }
+
+  async function qcLoad() {
+    qc.loading = true;
+    const r = await api("/api/quickcopy");
+    qc.loading = false;
+    if (!r.ok) { qc.error = (r.body && r.body.error) || "Couldn't load Quick Copy."; return; }
+    qc.error = null;
+    qc.lib = r.body.library; qc.defaults = r.body.defaults;
+    qc.meta = { isDefault: r.body.isDefault, updatedAt: r.body.updatedAt, updatedBy: r.body.updatedBy };
+  }
+  const qcCats = () => (qc.lib ? qc.lib.categories : []);
+  const qcCurrent = () => qcCats().find((c) => c.id === qc.cat) || qcCats()[0] || null;
+  const qcIsAdmin = () => !!(me && me.role === "admin");
+
+  async function renderQuickCopy() {
+    setCrumbs([["Dashboard", "#/"], ["Quick Copy"]], "Quick Copy");
+    if (!qc.lib && !qc.error) {
+      app.innerHTML = `<p class="loading">Loading Quick Copy…</p>`;
+      await qcLoad();
+      if (location.hash !== "#/quickcopy") return;
+    }
+    if (qc.error) {
+      app.innerHTML = `<div class="notice err"><span>${esc(qc.error)}</span><button class="btn" data-qc="retry">Try again</button></div>`;
+      return;
+    }
+    const cat = qc.draft || qcCurrent();
+    if (cat && !qc.draft) qc.cat = cat.id;
+    const s = qc.subject;
+    const uses = (cat && cat.uses) || [];
+    const vals = qcValues();
+
+    const subjectBar = `
+      <section class="qc-subject panel">
+        <div class="qc-subject-head"><span class="panel-ico">${icon("user")}</span><div><strong>Who are you roleplaying with?</strong><small>The lines below fill in with these details as you type.</small></div>
+          <button type="button" class="btn sm" data-qc="new-subject" title="Clear the subject and the copied marks">${icon("refresh")}New subject</button></div>
+        <div class="qc-fields">
+          <label class="qc-field${uses.includes("name") ? " used" : ""}"><span>Subject name</span><input id="qcName" value="${esc(s.name)}" placeholder="e.g. John Doe" autocomplete="off" maxlength="40"></label>
+          <div class="qc-field qc-pron"><span>Pronouns</span><div class="seg">${[["he", "He"], ["she", "She"], ["they", "They"]].map(([k, l]) => `<button type="button" class="seg-btn${s.pron === k ? " on" : ""}" data-qc-pron="${k}">${l}</button>`).join("")}</div></div>
+          <label class="qc-field${uses.includes("vehicle") ? " used" : ""}"><span>Vehicle</span><input id="qcVehicle" value="${esc(s.vehicle)}" placeholder="e.g. Bravado Buffalo S" autocomplete="off" maxlength="40"></label>
+          <label class="qc-field qc-plate${uses.includes("plate") ? " used" : ""}"><span>Plate</span><input id="qcPlate" value="${esc(s.plate)}" placeholder="e.g. 12ABC345" autocomplete="off" maxlength="12"></label>
+        </div>
+      </section>`;
+
+    const tabs = `<div class="qc-tabs">${qcCats().map((c) => {
+      const n = c.sections.reduce((t, x) => t + x.lines.length, 0);
+      const on = cat && (qc.draft ? qc.draft._origId === c.id : c.id === cat.id);
+      return `<button type="button" class="chip${on ? " active" : ""}" data-qc-cat="${esc(c.id)}" ${qc.draft ? "disabled" : ""}>${icon(c.icon || "chat")}${esc(c.name)}<span>${n}</span></button>`;
+    }).join("")}${qcIsAdmin() && !qc.draft ? `<button type="button" class="chip qc-add" data-qc="new-cat">${icon("plus")}New category</button>` : ""}${qc.draft && !qc.draft._origId ? `<button type="button" class="chip active">${icon(qc.draft.icon || "chat")}${esc(qc.draft.name || "New category")}</button>` : ""}</div>`;
+
+    let body;
+    if (!cat) {
+      body = `<section class="panel lb-empty"><div class="build-art">${icon("chat")}</div><h2>No categories yet</h2><p>${qcIsAdmin() ? "Add the first category with New category." : "An admin hasn't added any lines yet."}</p></section>`;
+    } else if (qc.draft) {
+      body = qcEditor(qc.draft);
+    } else {
+      const total = cat.sections.reduce((t, x) => t + x.lines.length, 0);
+      const done = cat.sections.reduce((t, x, si) => t + x.lines.filter((_, li) => qc.sent.has(`${cat.id}|${si}|${li}`)).length, 0);
+      const missingFields = uses.filter((u) => !s[u].trim()).map((u) => QC_FIELDS[u].toLowerCase());
+      body = `
+        <section class="panel qc-cat">
+          <div class="qc-cat-head">
+            <span class="detail-icon">${icon(cat.icon || "chat")}</span>
+            <div class="qc-cat-title"><h2>${esc(cat.name)}</h2><small>${plural(total, "line")} in ${plural(cat.sections.length, "step")}. Click a line to copy it.</small></div>
+            <div class="qc-cat-actions">
+              <div class="qc-progress" title="Lines copied for this subject"><div class="bar"><i style="width:${total ? (done / total) * 100 : 0}%"></i></div><span>${done} of ${total} copied</span></div>
+              ${done ? `<button type="button" class="btn sm" data-qc="reset-sent">Reset</button>` : ""}
+              ${qcIsAdmin() ? `<button type="button" class="btn sm qc-edit" data-qc="edit" title="Edit these lines">${icon("pencil")}Edit</button>` : ""}
+            </div>
+          </div>
+          ${missingFields.length ? `<div class="qc-hint">${icon("user")}<span>No ${esc(missingFields.join(" or "))} set yet, so those spots say <b>the subject</b> or <b>the vehicle</b>. Fill in the bar above to use the real details.</span></div>` : ""}
+          ${cat.sections.map((sec, si) => `
+            <div class="qc-sec">
+              <div class="qc-sec-head"><span class="qc-step">${si + 1}</span><h3>${esc(sec.title)}</h3><em>${sec.lines.length}</em></div>
+              <ol class="qc-lines">${sec.lines.map((line, li) => {
+                const k = qcKind(line);
+                const f = qcFill(k.body, vals);
+                const key = `${cat.id}|${si}|${li}`;
+                return `<li><button type="button" class="qc-line ${k.kind}${qc.sent.has(key) ? " sent" : ""}" data-qc-copy="${si}:${li}" title="Copy">
+                  <span class="qc-kind">${esc(k.label)}</span><span class="qc-text">${f.html}</span><span class="qc-copy">${icon(qc.sent.has(key) ? "check" : "copy")}</span>
+                </button></li>`;
+              }).join("")}</ol>
+            </div>`).join("")}
+          ${qc.meta.updatedAt ? `<p class="qc-foot">Lines last edited by ${esc(qc.meta.updatedBy || "an admin")} on ${esc(fmtDate(qc.meta.updatedAt))}.</p>` : ""}
+        </section>`;
+    }
+
+    app.innerHTML = `
+      <header class="detail-head qc-head">
+        <span class="detail-icon">${icon("chat")}</span>
+        <div>
+          <div class="card-sec">Roleplay lines</div>
+          <h1>Quick Copy</h1>
+          <p>Ready made /me lines and talking points for stops, searches and booking. Set who you're roleplaying with, then click any line to copy it.</p>
+        </div>
+      </header>
+      ${qc.draft ? "" : subjectBar}
+      ${tabs}
+      ${body}`;
+  }
+
+  // ---------- Quick Copy editor (admins) ----------
+  function qcEditor(d) {
+    const hasDefault = d._origId && qc.defaults && qc.defaults.categories.some((c) => c.id === d._origId);
+    return `
+      <section class="panel qc-editor">
+        <div class="qc-cat-head">
+          <span class="detail-icon">${icon("pencil")}</span>
+          <div class="qc-cat-title"><h2>${d._origId ? "Editing " + esc(d.name) : "New category"}</h2><small>Changes are shared with every officer once you save. One line per row; each row is one chat message.</small></div>
+        </div>
+        <div class="qc-edit-meta">
+          <label class="qc-field"><span>Category name</span><input data-qe="name" value="${esc(d.name)}" maxlength="60" placeholder="e.g. Felony Stop"></label>
+          <div class="qc-field"><span>Icon</span><div class="qc-icon-pick">${QC_ICONS.map((ic) => `<button type="button" class="icon-btn${d.icon === ic ? " on" : ""}" data-qe-icon="${ic}" title="${ic}">${icon(ic)}</button>`).join("")}</div></div>
+          <div class="qc-field"><span>Highlight in the subject bar</span><div class="qc-uses">${Object.entries(QC_FIELDS).map(([k, l]) => `<label class="qc-check"><input type="checkbox" data-qe-use="${k}" ${d.uses.includes(k) ? "checked" : ""}> ${l}</label>`).join("")}</div></div>
+        </div>
+        <div class="qc-tokens"><span>Click to insert:</span>${QC_TOKENS.map(([t, l]) => `<button type="button" class="qc-token" data-qe-token="${t}" title="${esc(l)}">${t}</button>`).join("")}</div>
+        <div class="qc-edit-secs">${d.sections.map((sec, si) => `
+          <div class="qc-edit-sec">
+            <div class="qc-edit-sec-head">
+              <span class="qc-step">${si + 1}</span>
+              <input data-qe-title="${si}" value="${esc(sec.title)}" maxlength="60" placeholder="Step name">
+              <button type="button" class="icon-btn" data-qe-move="${si}:-1" title="Move up" ${si === 0 ? "disabled" : ""}>${icon("up")}</button>
+              <button type="button" class="icon-btn" data-qe-move="${si}:1" title="Move down" ${si === d.sections.length - 1 ? "disabled" : ""}>${icon("down")}</button>
+              <button type="button" class="icon-btn danger" data-qe-del="${si}" title="Delete this step">${icon("trash")}</button>
+            </div>
+            <textarea data-qe-lines="${si}" rows="${Math.max(3, sec.lines.length + 1)}" spellcheck="true" placeholder="/me does something with {name}.">${esc(sec.lines.join("\n"))}</textarea>
+          </div>`).join("")}
+          <button type="button" class="btn qc-add-sec" data-qe="add-sec">${icon("plus")}Add a step</button>
+        </div>
+        <div class="qc-edit-bar">
+          ${d._origId ? `<button type="button" class="btn danger-ghost" data-qe="delete-cat">${icon("trash")}Delete category</button>` : ""}
+          ${hasDefault ? `<button type="button" class="btn" data-qe="restore" title="Put back the built-in lines for this category">Restore default lines</button>` : ""}
+          <span class="spacer"></span>
+          <button type="button" class="btn" data-qe="cancel">Cancel</button>
+          <button type="button" class="btn primary" data-qe="save" ${qc.saving ? "disabled" : ""}>${qc.saving ? "Saving…" : "Save changes"}</button>
+        </div>
+      </section>`;
+  }
+
+  // Reads the editor fields back into the draft (called before any re-render or save).
+  function qcReadDraft() {
+    const d = qc.draft;
+    if (!d) return;
+    const n = app.querySelector('[data-qe="name"]'); if (n) d.name = n.value;
+    app.querySelectorAll("[data-qe-title]").forEach((el) => { d.sections[+el.dataset.qeTitle].title = el.value; });
+    app.querySelectorAll("[data-qe-lines]").forEach((el) => {
+      d.sections[+el.dataset.qeLines].lines = el.value.split("\n").map((l) => l.trim()).filter(Boolean);
+    });
+    d.uses = [...app.querySelectorAll("[data-qe-use]")].filter((el) => el.checked).map((el) => el.dataset.qeUse);
+  }
+
+  async function qcSave(nextCats, message) {
+    qc.saving = true; renderQuickCopy();
+    const library = { version: 1, categories: nextCats.map(({ _origId, ...c }) => c) };
+    const r = await postJSON("/api/quickcopy?action=save", { library, base: qc.meta.updatedAt });
+    qc.saving = false;
+    if (!r.ok) { showToast(r.body.error || "Couldn't save.", true); if (r.body.conflict) { qc.draft = null; await qcLoad(); } renderQuickCopy(); return false; }
+    qc.lib = r.body.library;
+    qc.meta = { isDefault: r.body.isDefault, updatedAt: r.body.updatedAt, updatedBy: r.body.updatedBy };
+    qc.draft = null;
+    showToast(message || "Saved for everyone");
+    renderQuickCopy();
+    return true;
+  }
+
+  let qcLastArea = null;
+  app.addEventListener("focusin", (e) => { if (e.target.matches && e.target.matches("[data-qe-lines]")) qcLastArea = e.target; });
+
+  app.addEventListener("input", (e) => {
+    if (location.hash !== "#/quickcopy" || qc.draft) return;
+    const map = { qcName: "name", qcVehicle: "vehicle", qcPlate: "plate" };
+    const k = map[e.target.id];
+    if (!k) return;
+    qc.subject[k] = e.target.value;
+    qcSaveSubject();
+    // Re-render the lines only, so the cursor stays in the field.
+    const pos = e.target.selectionStart, id = e.target.id;
+    renderQuickCopy();
+    const el = document.getElementById(id);
+    if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) { /* ignore */ } }
+  });
+
+  app.addEventListener("click", async (e) => {
+    if (location.hash !== "#/quickcopy") return;
+    const t = e.target.closest("[data-qc],[data-qc-cat],[data-qc-pron],[data-qc-copy],[data-qe],[data-qe-icon],[data-qe-token],[data-qe-move],[data-qe-del]");
+    if (!t) return;
+    const cat = qcCurrent();
+
+    if (t.dataset.qcCopy) {
+      const [si, li] = t.dataset.qcCopy.split(":").map(Number);
+      const line = cat.sections[si].lines[li];
+      const k = qcKind(line);
+      const f = qcFill(k.body, qcValues());
+      const text = (k.kind === "say" && k.label === "Say" ? "" : k.label + " ") + f.plain;
+      await copy(text);
+      qc.sent.add(`${cat.id}|${si}|${li}`);
+      renderQuickCopy();
+      showToast(f.missing ? "Copied, but the subject details aren't set" : "Copied", f.missing);
+      return;
+    }
+    if (t.dataset.qcCat) { qc.cat = t.dataset.qcCat; try { localStorage.setItem(QC_CAT_KEY, qc.cat); } catch (err) { /* ignore */ } renderQuickCopy(); return; }
+    if (t.dataset.qcPron) { qc.subject.pron = t.dataset.qcPron; qcSaveSubject(); renderQuickCopy(); return; }
+    const a = t.dataset.qc;
+    if (a === "retry") { qc.error = null; renderQuickCopy(); return; }
+    if (a === "new-subject") {
+      qc.subject = { name: "", pron: qc.subject.pron, vehicle: "", plate: "" }; qc.sent.clear(); qcSaveSubject(); renderQuickCopy();
+      const n = document.getElementById("qcName"); if (n) n.focus();
+      return;
+    }
+    if (a === "reset-sent") { [...qc.sent].filter((k) => k.startsWith(cat.id + "|")).forEach((k) => qc.sent.delete(k)); renderQuickCopy(); return; }
+    if (a === "edit" && qcIsAdmin()) { qc.draft = Object.assign(JSON.parse(JSON.stringify(cat)), { _origId: cat.id }); renderQuickCopy(); window.scrollTo(0, 0); return; }
+    if (a === "new-cat" && qcIsAdmin()) { qc.draft = { id: "", name: "", icon: "chat", uses: ["name"], sections: [{ title: "First step", lines: [] }], _origId: null }; renderQuickCopy(); return; }
+
+    // ----- editor -----
+    if (!qc.draft) return;
+    const d = qc.draft;
+    if (t.dataset.qeIcon) { qcReadDraft(); d.icon = t.dataset.qeIcon; renderQuickCopy(); return; }
+    if (t.dataset.qeToken) {
+      const ta = qcLastArea && document.body.contains(qcLastArea) ? qcLastArea : app.querySelector("[data-qe-lines]");
+      if (!ta) return;
+      const s0 = ta.selectionStart, s1 = ta.selectionEnd;
+      ta.value = ta.value.slice(0, s0) + t.dataset.qeToken + ta.value.slice(s1);
+      ta.focus(); ta.setSelectionRange(s0 + t.dataset.qeToken.length, s0 + t.dataset.qeToken.length);
+      return;
+    }
+    if (t.dataset.qeMove) {
+      qcReadDraft();
+      const [i, dir] = t.dataset.qeMove.split(":").map(Number);
+      const j = i + dir;
+      if (j < 0 || j >= d.sections.length) return;
+      [d.sections[i], d.sections[j]] = [d.sections[j], d.sections[i]];
+      renderQuickCopy(); return;
+    }
+    if (t.dataset.qeDel) {
+      qcReadDraft();
+      const i = +t.dataset.qeDel;
+      if (d.sections[i].lines.length && !confirm(`Delete the step "${d.sections[i].title}" and its ${d.sections[i].lines.length} lines?`)) return;
+      d.sections.splice(i, 1); renderQuickCopy(); return;
+    }
+    const q = t.dataset.qe;
+    if (q === "add-sec") { qcReadDraft(); d.sections.push({ title: "", lines: [] }); renderQuickCopy(); const ins = app.querySelectorAll("[data-qe-title]"); if (ins.length) ins[ins.length - 1].focus(); return; }
+    if (q === "cancel") { qc.draft = null; renderQuickCopy(); return; }
+    if (q === "restore") {
+      const def = qc.defaults.categories.find((c) => c.id === d._origId);
+      if (def && confirm(`Replace the ${d.name} lines with the built-in defaults? Your edits to this category will be lost once you save.`)) {
+        qc.draft = Object.assign(JSON.parse(JSON.stringify(def)), { _origId: d._origId }); renderQuickCopy();
+      }
+      return;
+    }
+    if (q === "delete-cat") {
+      if (!confirm(`Delete the ${d.name} category and all its lines for everyone?`)) return;
+      await qcSave(qcCats().filter((c) => c.id !== d._origId), `${d.name} deleted`);
+      return;
+    }
+    if (q === "save") {
+      qcReadDraft();
+      if (!d.name.trim()) { showToast("Give the category a name first", true); return; }
+      d.sections = d.sections.filter((x) => x.title.trim() || x.lines.length).map((x) => ({ title: x.title.trim() || "Untitled", lines: x.lines }));
+      const slugged = d._origId || d.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      const next = d._origId
+        ? qcCats().map((c) => (c.id === d._origId ? Object.assign({}, d, { id: d._origId }) : c))
+        : qcCats().concat([Object.assign({}, d, { id: slugged })]);
+      if (await qcSave(next)) { qc.cat = d._origId || slugged; }
+      return;
+    }
+  });
 
   // ---------- Leaderboard ----------
   // Data comes from /api/reports?action=leaderboard. Reports reach the server from the
@@ -1224,6 +1590,7 @@
     else if (h === "#/account" && me) renderAccount();
     else if (id) renderDetail(id);
     else if (h === "#/ftp") renderGrid();
+    else if (h === "#/quickcopy") renderQuickCopy();
     else if (h === "#/leaderboard") { const cached = !!lbData; renderLeaderboard(); if (cached && !lbLoading) loadLeaderboard(true); }
     else if (tool && tool.status === "live") { location.replace(tool.route); return; }
     else if (tool) renderToolPlaceholder(tool);
@@ -1328,7 +1695,10 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && document.activeElement !== searchInput) {
+    const typing = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    // "/" jumps to search, but only when you're not already typing in a field
+    // (lines like "/me ..." in the Quick Copy editor need the slash).
+    if (e.key === "/" && !typing(document.activeElement) && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
       searchInput.focus();
     } else if (e.key === "Escape" && document.activeElement === searchInput) {
