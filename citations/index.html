@@ -2123,6 +2123,15 @@
   @media print {
     #bg-canvas, .settings-trigger, .settings-drawer, .settings-backdrop, .alert-backdrop, .report-toolbar, .impound-title-preview, .cheat-panel, .cheat-tab { display: none !important; }
   }
+
+  /* ---------- LSPD Hub: pages removed from the hub version ----------
+     MDC, Streamable, Patrol Map, Activity Report and Career are turned off.
+     Their code and saved data stay in place; see HUB_REMOVED_PAGES in the script. */
+  .nav-btn[data-nav="mdc"], .nav-btn[data-nav="streamable"], .nav-btn[data-nav="patrolmap"],
+  .nav-btn[data-nav="activity"], .nav-btn[data-nav="career"],
+  .start-card[data-nav="mdc"], .start-card[data-nav="streamable"], .start-card[data-nav="patrolmap"],
+  .start-card[data-nav="activity"], .start-card[data-nav="career"],
+  #ar-toggle { display: none !important; }
 </style>
 </head>
 <body class="page-home">
@@ -8122,7 +8131,7 @@
     if (!a) return;
     AX.mode = "view"; AX.id = id; AX.delArm = null;
     axSetTitle((a.name || "Unknown suspect") + " · arrest", arrestWhen(a) + (a.time ? " " + a.time : "") + (a.location ? " · " + a.location : "") + (a.shiftId ? " · logged on shift" : ""));
-    document.getElementById("ax-actions").innerHTML = '<button type="button" class="st-btn" data-ax="edit">Edit details</button><button type="button" class="st-btn" data-ax="map">Show on Map</button>' +
+    document.getElementById("ax-actions").innerHTML = '<button type="button" class="st-btn" data-ax="edit">Edit details</button>' +
       (a.html ? '<button type="button" class="st-btn" data-ax="copyhtml">Copy original HTML</button>' : "") +
       '<button type="button" class="st-btn danger" data-ax="delete">Delete arrest</button><button type="button" class="st-btn" data-ax="close">Close</button><span class="st-status" id="ax-status"></span>';
     var fact = function (l, v) { return v ? '<div class="ax-fact"><span>' + l + "</span><b>" + e(v) + "</b></div>" : ""; };
@@ -10195,6 +10204,7 @@
   }
   // Called from Records / Arrests: open the map on one report.
   function pmFocusOn(id) {
+    return; // Patrol Map is turned off in the hub version
     PM.period = "all"; PM.shiftId = ""; PM.tod = "all"; PM.q = "";
     PM.play.active = false; PM.play.on = false;
     var it = null;
@@ -10398,7 +10408,9 @@
   // ---------- Pages: home (start screen), generator, stats, parking, activity, milestones, mdc ----------
   var currentPage = "home", pageStack = [];
   var navBack = document.getElementById("nav-back");
+  var HUB_REMOVED_PAGES = ["mdc", "streamable", "patrolmap", "activity", "career"];
   function applyPage(p) {
+    if (HUB_REMOVED_PAGES.indexOf(p) !== -1) p = "home";
     currentPage = p;
     document.body.classList.remove("page-home", "page-generator", "page-stats", "page-parking", "page-activity", "page-milestones", "page-career", "page-shifts", "page-arrests", "page-patrolmap", "page-mdc", "page-streamable");
     document.body.classList.add("page-" + p);
@@ -10418,6 +10430,7 @@
     if (p !== "stats") window.scrollTo(0, 0);
   }
   function goPage(p) {
+    if (HUB_REMOVED_PAGES.indexOf(p) !== -1) p = "home";
     if (p === currentPage) return;
     pageStack.push(currentPage);
     applyPage(p);
@@ -10444,7 +10457,6 @@
     document.getElementById("st-modal-sub").textContent = r.date + " " + r.time + " · " + (r.street || "") + (r.district ? ", " + r.district : "") + " · " + money(recordFines(r)) + " in fines";
     var acts = '<button type="button" class="st-btn" data-modal="copy-citation">' + (isPk ? "Copy Parking Ticket HTML" : "Copy Citation HTML") + '</button>';
     if (r.impound) acts += '<button type="button" class="st-btn" data-modal="copy-impound">Copy Impound HTML</button><button type="button" class="st-btn" data-modal="copy-title">Copy Impound Title</button>';
-    acts += '<button type="button" class="st-btn" data-modal="map">Show on Map</button>';
     acts += '<button type="button" class="st-btn" data-modal="load">Load into generator</button>' +
       '<button type="button" class="st-btn danger" data-modal="delete">Delete report</button><span class="st-status" id="st-modal-status"></span>';
     document.getElementById("st-modal-actions").innerHTML = acts;
