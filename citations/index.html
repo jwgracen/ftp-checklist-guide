@@ -11245,5 +11245,102 @@
 })();
 </script>
 
+<script>
+/* ---------- LSPD Hub leaderboard sync ----------
+   Sends a short summary of every citation and parking ticket in this browser's report
+   history to the officer's hub account, for the hub Leaderboard. Only the date, time,
+   charges, fines and impound flag are sent; no names, plates or narratives.
+   - Runs on load (so reports made before, or imported from the desktop app, count too)
+     and again whenever the report history is saved (generate, edit, delete).
+   - A report is removed from the leaderboard only if THIS browser synced it before and
+     it has since been deleted here. A new or cleared browser never deletes anything.
+   - If the hub can't be reached (file opened on its own, offline), nothing happens. */
+(function () {
+  var HISTORY_KEY = "lspd-citation-history-v1";
+  var SYNCED_PREFIX = "lspdhub:synced:"; // + username -> ids this browser has synced
+  var user = null, server = null, busy = false, again = false, timer = null;
+
+  function readHistory() {
+    try { var l = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; }
+  }
+  function readSynced() {
+    try { return JSON.parse(localStorage.getItem(SYNCED_PREFIX + user) || "[]"); } catch (e) { return []; }
+  }
+  function writeSynced(ids) {
+    try { localStorage.setItem(SYNCED_PREFIX + user, JSON.stringify(ids)); } catch (e) { /* storage full */ }
+  }
+  function money(t) { var n = parseInt(String(t == null ? "" : t).replace(/[^0-9]/g, ""), 10); return isNaN(n) ? 0 : n; }
+  function summary(r) {
+    var charges = (r.charges || []).map(function (c) {
+      return { code: String(c.code || ""), fine: typeof c.fine === "number" ? c.fine : money(c.fineText) };
+    });
+    var s = {
+      cid: String(r.id), kind: r.kind === "parking" ? "parking" : "citation",
+      date: r.date || "", time: r.time || "", createdAt: r.createdAt || null,
+      charges: charges, impound: !!r.impound,
+    };
+    s.sig = [s.kind, s.date, s.time, s.impound ? 1 : 0].concat(charges.map(function (c) { return c.code + "=" + c.fine; })).join("|");
+    return s;
+  }
+  function post(body) {
+    return fetch("/api/reports?action=sync", {
+      method: "POST", credentials: "same-origin", keepalive: JSON.stringify(body).length < 60000,
+      headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  function sync() {
+    if (!user || !server) return;
+    if (busy) { again = true; return; }
+    busy = true;
+    var list = readHistory().filter(function (r) { return r && r.id && (r.charges || []).length; });
+    var local = {};
+    list.forEach(function (r) { var s = summary(r); local[s.cid] = s; });
+    var upserts = Object.keys(local).filter(function (cid) { return server[cid] !== local[cid].sig; }).map(function (cid) { return local[cid]; });
+    var deletes = readSynced().filter(function (cid) { return !local[cid] && server[cid] !== undefined; });
+    var batches = [];
+    for (var i = 0; i < upserts.length; i += 200) batches.push({ upserts: upserts.slice(i, i + 200), deletes: [] });
+    for (var j = 0; j < deletes.length; j += 200) batches.push({ upserts: [], deletes: deletes.slice(j, j + 200) });
+    var chain = Promise.resolve();
+    batches.forEach(function (b) {
+      chain = chain.then(function () { return post(b); }).then(function () {
+        b.upserts.forEach(function (s) { server[s.cid] = s.sig; });
+        b.deletes.forEach(function (cid) { delete server[cid]; });
+      });
+    });
+    chain.then(function () {
+      writeSynced(Object.keys(local));
+      if (batches.length && window.parent !== window) {
+        try { window.parent.postMessage({ type: "lspdhub:reports-synced" }, location.origin); } catch (e) {}
+      }
+    }).catch(function () { /* try again on the next save */ }).then(function () {
+      busy = false;
+      if (again) { again = false; schedule(); }
+    });
+  }
+  function schedule() { clearTimeout(timer); timer = setTimeout(sync, 1200); }
+
+  // Watch the generator's own saves of its report history.
+  var origSet = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (k, v) {
+    var out = origSet.apply(this, arguments);
+    if (this === window.localStorage && k === HISTORY_KEY) schedule();
+    return out;
+  };
+  window.addEventListener("pagehide", function () { if (timer) { clearTimeout(timer); sync(); } });
+
+  Promise.all([
+    fetch("/api/auth?action=me", { cache: "no-store", credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }),
+    fetch("/api/reports?action=mine", { cache: "no-store", credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }),
+  ]).then(function (res) {
+    if (!res[0] || !res[0].user || !res[1]) return;
+    user = String(res[0].user.username).toLowerCase();
+    server = {};
+    (res[1].reports || []).forEach(function (r) { server[r.cid] = r.sig; });
+    sync();
+  }).catch(function () {});
+})();
+</script>
+
 </body>
 </html>

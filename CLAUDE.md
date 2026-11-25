@@ -3,6 +3,7 @@
 Static website for LSPD officers on GTA World (a text-based heavy-RP server). It's a hub of department tools behind one sign in. Current tools:
 - **FTP Checklist Guide** (live): every item on a probationary officer's (P1) checklist, with a dropdown of exactly what the FTO says in-game, in character, to teach it.
 - **Traffic Citation Generator** (live): the owner's desktop citation app, served at `/citations/` and shown in the hub at `#/citations`. See its section below.
+- **Leaderboard** (live, `#/leaderboard`): fines issued by every officer, from reports generated in the Citation Generator. See its section below.
 
 The repo is still named `ftp-checklist-guide`.
 
@@ -19,7 +20,7 @@ The repo is still named `ftp-checklist-guide`.
 - Database: Neon Postgres via Vercel Storage (env `DATABASE_URL`). One `users` table, created automatically by `ensureSchema()` in `lib/db.js`. Usernames allow letters, numbers, spaces, _ and . (3 to 24 chars); extra spaces are collapsed, and they are unique case-insensitively (`username` lowercase, `display_name` as typed).
 - Secrets: `AUTH_SECRET` env var signs session cookies (HMAC). Passwords are PBKDF2-SHA256 with per-user salt (`lib/auth.js`, Web Crypto only so it runs in middleware and functions). Never commit secrets or plain passwords.
 - Account flow: anyone can request an account (status `pending`); an admin approves it on `#/admin`. The very first account becomes admin and requires the setup code (only its SHA-256, `SETUP_HASH`, is in code). Admins can approve, deny, make/remove admin, reset password (temporary password, user must change it on next sign-in), disable/enable and delete. The last admin can't be removed or disabled.
-- API: `api/auth.js` (`GET ?action=status|me`, `POST ?action=login|register|logout|password`), `api/admin.js` (admins only) and `api/script.js` (wording presets). Both export `GET`/`POST` web handlers. 8 failed logins lock an account for 15 minutes.
+- API: `api/auth.js` (`GET ?action=status|me`, `POST ?action=login|register|logout|password|profile`), `api/admin.js` (admins only), `api/script.js` (wording presets) and `api/reports.js` (leaderboard). Both export `GET`/`POST` web handlers. 8 failed logins lock an account for 15 minutes.
 - Local testing: there's no Vercel CLI here. Run the middleware and handlers in a small Node server with `globalThis.__TEST_SQL` set to a PGlite-backed tagged-template function (see `db()` in `lib/db.js`).
 
 ## Traffic Citation Generator (`citations/index.html`)
@@ -32,7 +33,16 @@ The repo is still named `ftp-checklist-guide`.
 - Fine amounts on reports never have a thousands comma (`$5000`, not `$5,000`). Every place a fine is written into a report (live citation table, citation rebuilt from Records, parking ticket) goes through `lspdReportFine()`. The form dropdowns and saved records may keep commas; don't rely on them.
 - The parking ticket matches the server's official generator character for character: the photo is `<img src="..." style="max-width: 100%; max-height: 200px;" /><br/>` and the label is `MAKE & MODEL` (raw `&`). The one intended difference: the official one writes `Bank\'s` (a stray backslash bug); ours writes `Bank's`.
 - Changes made for the hub: the officer fields (`in-callsign`, `in-officer-name/rank/badge`, the `pk-` versions), the dash camera text, the header chips and the start screen line no longer hard-code one officer. The "LSPD Hub officer profile bridge" script at the end of the file fills them from `/api/auth?action=me` on load, after Clear Form, and when the hub posts `{type: "lspdhub:profile"}`. It only fills fields that are empty or still hold the previous profile value. Badge shows as `#<number>`, dash camera as `** <CALLSIGN>'s DICV is attached. ** `.
-- When the owner sends a newer version of the app: copy it over `citations/index.html`, then redo every hub change listed here: blank the officer defaults, re-append the bridge script, `lspdServerNow()` for all server times, `lspdReportFine()` for report fines, and the removed pages.
+- When the owner sends a newer version of the app: copy it over `citations/index.html`, then redo every hub change listed here: blank the officer defaults, re-append the bridge and leaderboard sync scripts, `lspdServerNow()` for all server times, `lspdReportFine()` for report fines, and the removed pages.
+
+## Leaderboard
+- Table `reports` (created in `ensureSchema()`): one row per citation or parking ticket, keyed by `(user_id, client_id)` where `client_id` is the report's id in the generator's own history. Stores `kind`, `stop_at` (the stop's date and time, server time = UTC), `fines_count`, `fines_total`, `charges` (jsonb `[{code, fine}]`), `impound`, `sig`, `excluded`. No names, plates or narratives.
+- Sync: the "LSPD Hub leaderboard sync" script at the end of `citations/index.html` watches the generator's writes to `lspd-citation-history-v1` (by wrapping `Storage.prototype.setItem`), diffs against `GET /api/reports?action=mine` by `sig`, and sends changes to `POST /api/reports?action=sync` in batches of 200 (one SQL statement per batch). It runs on load too, so older or imported reports count. A report is deleted on the server only if this browser synced it before (`lspdhub:synced:<username>` in localStorage) and it's gone from the history now, so a new browser never wipes anyone's board. After a sync it posts `lspdhub:reports-synced` to the hub, which refreshes the board.
+- Server-side checks: up to 6 charges per report, 100000 max per fine, stop date no more than 36 hours ahead.
+- `GET /api/reports?action=leaderboard&period=day|week|month|all&offset=0|-1..&metric=total|fines`. Periods are UTC: days midnight to midnight, weeks Monday to Sunday, calendar months. Every approved user is listed; officers with no reports in the period come back in `idle`. Ties share a position. Each row has `prevPos` (position in the period before) for the movement arrows, and the officer's most cited charge.
+- Admins can "Clear leaderboard" for a user on `#/admin`. It sets `excluded = TRUE` on their reports instead of deleting them, so the generator doesn't upload them again; re-syncing never clears the flag. Only new reports count afterwards.
+- Page: period tabs, previous/next period, rank by total dollars or number of fines (choice saved in localStorage), totals with change vs the period before, "your standing", a top 3 podium, the standings table and a "No reports" list. It refreshes every 60 seconds while open.
+- Money on the leaderboard uses thousands commas (`$12,000`); the no-comma rule is only for the forum reports.
 
 ## Officer profile
 - Columns `officer_name`, `officer_rank`, `officer_badge` (stored without `#`), `officer_callsign` (uppercase) on `users`. Returned as `user.profile` by `GET /api/auth?action=me`; saved with `POST /api/auth?action=profile`. Edited on `#/account`. The dashboard and the generator show a reminder until all four are set.

@@ -2,6 +2,7 @@
 // GET               -> { users: [...] }
 // POST { action, username }
 //   approve | deny | disable | enable | make-admin | remove-admin | reset | delete
+//   set-preset | reset-presets | reset-leaderboard
 
 import { json, hashPassword, tempPassword } from "../lib/auth.js";
 import { db, ensureSchema, getUser, publicUser } from "../lib/db.js";
@@ -87,6 +88,11 @@ export async function POST(request) {
         // A different preset means a different set of wordings, so start them fresh.
         await sql`DELETE FROM preset_state WHERE user_id = ${target.id}`;
         return json({ ok: true, message: g ? `${target.display_name} is now on Preset ${g}.` : `${target.display_name} no longer has a preset.` });
+      }
+
+      case "reset-leaderboard": {
+        const r = await sql`UPDATE reports SET excluded = TRUE WHERE user_id = ${target.id} AND NOT excluded RETURNING id`;
+        return json({ ok: true, message: `Cleared ${r.length} leaderboard ${r.length === 1 ? "report" : "reports"} for ${target.display_name}. Reports they write from now on will count.` });
       }
 
       case "reset-presets":
