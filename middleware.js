@@ -15,7 +15,7 @@ export const config = {
 const BLOCKED = /^\/(lib\/|node_modules\/|middleware\.js|package(-lock)?\.json|CLAUDE\.md|README\.md|\.git)/;
 
 // Requests that get a full account check (database) rather than just a cookie signature check.
-const SENSITIVE = (path) => path === "/" || path === "/index.html" || path.startsWith("/data/");
+const SENSITIVE = (path) => path === "/" || path === "/index.html" || path.startsWith("/data/") || path.startsWith("/citations");
 
 export default async function middleware(request) {
   const path = new URL(request.url).pathname;
