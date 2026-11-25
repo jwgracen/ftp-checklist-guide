@@ -61,6 +61,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Nov 2026", text: "New look: one clean, neutral design across the whole hub, including every page of the Citation Generator." },
     { date: "Nov 2026", text: "New Leaderboard: see who's issued the most fines by day, week and month. Reports from the Citation Generator count automatically." },
     { date: "Nov 2026", text: "Traffic Citation Generator is now in the hub. Set your officer profile on the Account page and it fills in your reports." },
     { date: "Nov 2026", text: "The site is now the LSPD Hub, a home for all department tools." },
@@ -318,7 +319,7 @@
         </div>
         <div class="stats">
           <div class="stat"><div class="stat-num">${live}</div><div class="stat-label">Tools live</div></div>
-          <div class="stat"><div class="stat-num">${soon}</div><div class="stat-label">In development</div></div>
+          ${soon ? `<div class="stat"><div class="stat-num">${soon}</div><div class="stat-label">In development</div></div>` : `<div class="stat"><div class="stat-num">${data ? data.sections.length : 0}</div><div class="stat-label">FTP sections</div></div>`}
           <div class="stat"><div class="stat-num">${allItems().length}</div><div class="stat-label">FTP topics</div></div>
         </div>
       </section>
