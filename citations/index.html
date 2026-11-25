@@ -2126,122 +2126,122 @@
 
 
   /* =====================================================================
-     LSPD Hub neutral theme. Matches the hub's own stylesheet (styles.css)
-     so the generator looks like every other page. Colors are locked here
-     (!important beats the generator's color settings, which are hidden).
+     LSPD Hub glass theme. Matches the hub's stylesheet (styles.css): the
+     same ambient background, frosted translucent surfaces, the violet to
+     blue brand gradient on primary actions, and green as this tool's
+     signature color. Colors and corners are locked here (!important beats
+     the generator's own settings, whose controls are hidden).
      The report tables keep their fixed white and black forum styling.
      ===================================================================== */
   :root {
-    --bg: #0a0a0a !important;
-    --bg-alt: #0a0a0a !important;
-    --panel: #111111 !important;
-    --panel-alt: #171717 !important;
-    --border: #262626 !important;
-    --border-soft: #1f1f1f !important;
-    --text: #ededed !important;
-    --muted: #8a8a8a !important;
-    --accent: #f5f5f5 !important;
-    --accent-rgb: 245,245,245 !important;
-    --accent-hover: #e5e5e5 !important;
-    --accent-soft: rgba(255,255,255,0.07) !important;
-    --on-accent: #0a0a0a !important;
+    --bg: #07070b !important;
+    --bg-alt: transparent !important;
+    --panel: rgba(255,255,255,0.04) !important;
+    --panel-alt: rgba(255,255,255,0.055) !important;
+    --border: rgba(255,255,255,0.09) !important;
+    --border-soft: rgba(255,255,255,0.06) !important;
+    --text: #f1f1f4 !important;
+    --muted: #8f8f9c !important;
+    --accent: #8b7cff !important;
+    --accent-rgb: 139,124,255 !important;
+    --accent-hover: #7a6bff !important;
+    --accent-soft: rgba(139,124,255,0.15) !important;
+    --on-accent: #ffffff !important;
     --danger: #f87171 !important;
     --danger-rgb: 248,113,113 !important;
-    --shadow-panel: none !important;
-    /* Same corners as the rest of the hub (the Corners setting is hidden) */
+    --shadow-panel: inset 0 1px 0 rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.28) !important;
     --radius-lg: 14px !important;
     --radius-md: 10px !important;
     --radius-sm: 8px !important;
     --radius-pill: 10px !important;
-    --fine-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a3a3a3' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' d='M4 6l4 4 4-4'/%3e%3c/svg%3e") !important;
+    --fine-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23c3baff' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' d='M4 6l4 4 4-4'/%3e%3c/svg%3e") !important;
+    --hub-grad: linear-gradient(135deg, #8b7cff 0%, #5ea8ff 100%);
+    --hub-tool: #34d399;
+    --hub-tool-rgb: 52,211,153;
+    --hub-blur: blur(18px) saturate(150%);
+    color-scheme: dark;
   }
   .set-group[hidden] { display: none !important; }
-  html, body { background: #0a0a0a; -webkit-font-smoothing: antialiased; }
-  body::before, #bg-canvas { display: none !important; }
-  ::selection { background: rgba(255,255,255,0.18); }
-
-  /* Surfaces: flat, one hairline border, no glow */
-  .panel, .st-card, .st-kpi, .st-filters, .st-modal, .alert-modal, .settings-drawer, .cheat-panel,
-  .ms-card, .sh-card, .ax-card, .start-card {
-    background: var(--panel) !important;
-    box-shadow: none !important;
+  html, body { background: #07070b; -webkit-font-smoothing: antialiased; }
+  #bg-canvas { display: none !important; }
+  /* Ambient light behind the glass (same pools of color as the hub) */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(46vw 46vw at 4% -8%, rgba(139,124,255,0.20), transparent 62%),
+      radial-gradient(40vw 40vw at 100% 4%, rgba(94,168,255,0.14), transparent 62%),
+      radial-gradient(50vw 42vw at 72% 108%, rgba(52,211,153,0.12), transparent 62%),
+      radial-gradient(30vw 30vw at 26% 72%, rgba(236,72,153,0.05), transparent 65%) !important;
   }
+  ::selection { background: rgba(139,124,255,0.35); }
+
+  /* Frosted surfaces */
+  .panel, .st-card, .st-kpi, .st-filters, .ms-card, .sh-card, .ax-card, button.start-card, .ms-rank, .officer-chip, header.page-head .officer-chip {
+    background: var(--panel) !important;
+    border-color: var(--border) !important;
+    backdrop-filter: var(--hub-blur); -webkit-backdrop-filter: var(--hub-blur);
+    box-shadow: var(--shadow-panel) !important;
+  }
+  /* Floating layers need to stay readable over anything: denser glass */
+  .st-modal, .alert-modal, .settings-drawer, .cheat-panel, .combobox-panel, .pk-multi-panel, .st-tip {
+    background: rgba(20,20,28,0.88) !important;
+    border-color: rgba(255,255,255,0.1) !important;
+    backdrop-filter: var(--hub-blur); -webkit-backdrop-filter: var(--hub-blur);
+  }
+  .app-nav { background: rgba(10,10,16,0.55) !important; backdrop-filter: var(--hub-blur); -webkit-backdrop-filter: var(--hub-blur); border-bottom-color: var(--border) !important; }
   .panel h2::before, .report-toolbar h2::before, .st-card-head h3::before {
-    width: 6px; height: 6px; background: #a3a3a3; box-shadow: none;
+    width: 7px; height: 7px; background: var(--hub-tool); box-shadow: 0 0 0 4px rgba(var(--hub-tool-rgb),0.15), 0 0 10px var(--hub-tool);
   }
   .panel h2 { font-weight: 600; letter-spacing: -.005em; }
 
-  /* Buttons: solid white primary, quiet secondary */
-  button { background: var(--accent); color: var(--on-accent); box-shadow: none; transition: background .15s ease, border-color .15s ease, color .15s ease, opacity .15s ease; }
-  button:hover { box-shadow: none; transform: none; }
-  button:not([class]):hover { background: #ffffff; }
-  button.secondary, button.st-btn, button.records-trigger, button.settings-trigger, button.st-back {
-    background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
+  /* Buttons: gradient primary, glass secondary */
+  button { background: var(--hub-grad); color: #fff; box-shadow: 0 6px 18px rgba(139,124,255,0.28), inset 0 1px 0 rgba(255,255,255,0.2); transition: filter .15s ease, background .15s ease, border-color .15s ease, color .15s ease; }
+  button:hover { transform: none; }
+  button:not([class]):hover { filter: brightness(1.08); box-shadow: 0 8px 22px rgba(139,124,255,0.38), inset 0 1px 0 rgba(255,255,255,0.2); }
+  button.secondary, button.st-btn, button.records-trigger, button.settings-trigger, button.st-back, button.cheat-tab {
+    background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: var(--hub-blur); -webkit-backdrop-filter: var(--hub-blur); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
   }
   button.secondary:hover, button.st-btn:hover, button.records-trigger:hover, button.settings-trigger:hover, button.st-back:hover {
-    background: #1c1c1c; border-color: #3a3a3a; color: var(--text);
+    background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.2); color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
   }
-  button.danger, button.st-btn.danger { background: var(--panel-alt); color: var(--danger); border-color: rgba(248,113,113,.35); }
-  button.danger:hover, button.st-btn.danger:hover { background: rgba(248,113,113,.08); border-color: rgba(248,113,113,.6); }
-  button.records-trigger svg { color: #a3a3a3; }
+  button.danger, button.st-btn.danger { background: rgba(248,113,113,0.06); color: #fca5a5; border-color: rgba(248,113,113,0.35); }
+  button.danger:hover, button.st-btn.danger:hover { background: rgba(248,113,113,0.14); border-color: rgba(248,113,113,0.6); }
+  button.danger.confirming, button.st-btn.danger.confirming { background: #ef4444; color: #fff; border-color: #ef4444; }
+  button.records-trigger svg { color: var(--hub-tool); }
+  .records-count { background: rgba(var(--hub-tool-rgb),0.15); color: var(--hub-tool); }
 
   /* Inputs */
-  .field input, .field select, .field textarea, .st-input, .st-select { background: var(--panel-alt); }
-  .field input:hover, .field select:hover, .field textarea:hover { border-color: #3a3a3a; }
-  .field input:focus, .field select:focus, .field textarea:focus, .st-input:focus, .st-select:focus {
-    border-color: #525252; box-shadow: 0 0 0 3px rgba(255,255,255,0.06);
+  .field input, .field select, .field textarea, .st-input, .st-select, .fine-select { background-color: rgba(255,255,255,0.045); border-color: rgba(255,255,255,0.11); }
+  .field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(255,255,255,0.2); }
+  .field input:focus, .field select:focus, .field textarea:focus, .st-input:focus, .st-select:focus, .fine-select:focus {
+    border-color: rgba(139,124,255,0.65); box-shadow: 0 0 0 4px rgba(139,124,255,0.15);
   }
-  .fine-select { color: var(--text); border-color: var(--border); background-color: var(--panel-alt); }
-  .fine-select:hover, .fine-select:focus { border-color: #525252; box-shadow: none; }
-  .combobox-option:hover, .combobox-option.active { background: #262626; color: var(--text); }
-  .combobox-group { color: #a3a3a3; }
+  .fine-select { color: #c3baff; border-color: rgba(139,124,255,0.4); background-color: rgba(139,124,255,0.1); }
+  select option, select optgroup { background: #15151c !important; color: #f1f1f4; }
+  .combobox-option:hover, .combobox-option.active { background: var(--hub-grad); color: #fff; }
 
-  /* Hints and tags that used orange */
-  .history-hint, .history-hint.warn { border-color: var(--border); background: var(--panel-alt); }
-  .history-hint strong, .history-hint.warn strong, .history-hint button.hint-link { color: var(--text); }
-  .st-delta.up { color: #d4d4d4; } .st-delta.down { color: #8a8a8a; }
-  .st-tag { background: #1f1f1f; color: #d4d4d4; }
-  .st-tag.imp { background: #262626; color: #ededed; }
-  .ax-field.warn span { color: #d4d4d4; }
-
-  /* Charts and bars use the light neutral */
-  .st-col { opacity: .9; }
-  .st-col.zero { background: #262626; }
-
-  /* Milestone tiers: a neutral ramp from gray to white instead of metal colors,
-     so higher tiers still read as brighter. */
-  .ms-t-bronze   { --tc1: #a3a3a3 !important; --tc2: #4d4d4d !important; --tg: 163,163,163 !important; }
-  .ms-t-silver   { --tc1: #c2c2c2 !important; --tc2: #666666 !important; --tg: 194,194,194 !important; }
-  .ms-t-gold     { --tc1: #dadada !important; --tc2: #808080 !important; --tg: 218,218,218 !important; }
-  .ms-t-platinum { --tc1: #ececec !important; --tc2: #999999 !important; --tg: 236,236,236 !important; }
-  .ms-t-diamond  { --tc1: #ffffff !important; --tc2: #b3b3b3 !important; --tg: 255,255,255 !important; }
-  .ms-t-none     { --tc1: #8a8a8a !important; --tc2: #2b2b2b !important; --tg: 120,120,120 !important; }
-  .ms-medal.is-locked .ms-glyph { stroke: #4a4a4a; }
-  .ms-bar { background: #0d0d0d; }
-  .ms-bar.locked > i { background: #333333; }
-  .ms-pip { border-color: #2e2e2e; background: #141414; }
-  #msg-bronze stop:first-child { stop-color: #a3a3a3; }   #msg-bronze stop:last-child { stop-color: #4d4d4d; }
-  #msg-silver stop:first-child { stop-color: #c2c2c2; }   #msg-silver stop:last-child { stop-color: #666666; }
-  #msg-gold stop:first-child { stop-color: #dadada; }     #msg-gold stop:last-child { stop-color: #808080; }
-  #msg-platinum stop:first-child { stop-color: #ececec; } #msg-platinum stop:last-child { stop-color: #999999; }
-  #msg-diamond stop:first-child { stop-color: #ffffff; }  #msg-diamond stop:last-child { stop-color: #b3b3b3; }
-  .ms-page svg, .ms-page .ms-rank .ms-medal, .msg-toast svg { filter: grayscale(1) !important; }
-  .ms-rank { background: var(--panel) !important; border-color: var(--border) !important; }
-
-  /* Start screen cards: same corners and quiet hover as the hub's tool cards */
-  button.start-card { border-radius: var(--radius-lg); }
-  button.start-card:hover { border-color: #3a3a3a; box-shadow: none; transform: none; background: #151515 !important; }
-  button.start-card svg { color: var(--text); }
-
-  /* Top bar on narrow screens: the tabs scroll sideways instead of sliding under Start Shift */
-  .app-nav { background: #0f0f0f; }
+  /* Top bar tabs: current page in the tool's green; tabs scroll on narrow screens */
+  .app-nav button.nav-btn[aria-current="page"] { color: var(--hub-tool); background: rgba(var(--hub-tool-rgb),0.12); border-color: rgba(var(--hub-tool-rgb),0.4); box-shadow: none; }
   .app-nav .nav-left { min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .app-nav .nav-left::-webkit-scrollbar { display: none; }
   .app-nav .nav-right { flex-shrink: 0; }
-  .app-nav button.nav-btn[aria-current="page"] { color: var(--text); background: #1c1c1c; border-color: #333333; }
 
-  /* Header logo tile */
-  header.page-head .brand-mark { box-shadow: none; }
+  /* Start screen cards */
+  button.start-card { border-radius: var(--radius-lg); }
+  button.start-card:hover { border-color: rgba(var(--hub-tool-rgb),0.45) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 14px 36px rgba(0,0,0,0.32), 0 0 0 1px rgba(var(--hub-tool-rgb),0.1) !important; transform: none; background: rgba(255,255,255,0.065) !important; }
+  button.start-card svg { color: var(--hub-tool); }
+
+  /* Colored signals */
+  .st-delta.up { color: #34d399; } .st-delta.down { color: #fca5a5; }
+  .st-tag { background: rgba(139,124,255,0.15); color: #c3baff; }
+  .st-tag.imp { background: rgba(251,191,36,0.14); color: #fbbf24; }
+  .st-col { background: var(--hub-grad); opacity: .95; }
+  .st-col.zero { background: rgba(255,255,255,0.1); }
+  .st-hbar .fill { background: var(--hub-grad); }
+
+  header.page-head .brand-mark { box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
+  .ms-rank .ms-medal { animation: none; }
 
   /* ---------- LSPD Hub: pages removed from the hub version ----------
      MDC, Streamable, Patrol Map, Activity Report and Career are turned off.

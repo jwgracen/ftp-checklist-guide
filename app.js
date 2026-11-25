@@ -32,6 +32,7 @@
       name: "FTP Checklist Guide",
       unit: "Field Training Program",
       icon: "clipboard",
+      color: "96, 165, 250", // blue
       status: "live",
       route: "#/ftp",
       desc: "Every item on the P1 checklist with the exact policy wording and an in character teaching script you can paste straight into the game.",
@@ -41,6 +42,7 @@
       name: "Traffic Citation Generator",
       unit: "Traffic Division",
       icon: "ticket",
+      color: "52, 211, 153", // green
       status: "live",
       route: "#/citations",
       frame: "/citations/", // full-page tool, loaded in the tool frame
@@ -51,17 +53,21 @@
       name: "Leaderboard",
       unit: "Traffic Division",
       icon: "trophy",
+      color: "251, 191, 36", // amber
       status: "live",
       route: "#/leaderboard",
       desc: "Who's issued the most fines and the biggest dollar total, by day, week and month. Built from every report officers generate on the hub.",
     },
   ];
   const toolById = (id) => TOOLS.find((t) => t.id === id);
+  // Each tool's signature color ("r, g, b") as CSS variables: --tc for solid uses, --tc-rgb for tints.
+  const BRAND_RGB = "139, 124, 255";
+  const tcStyle = (rgb) => `--tc: rgb(${rgb || BRAND_RGB}); --tc-rgb: ${rgb || BRAND_RGB};`;
   const toolHref = (t) => (t.status === "live" ? t.route : "#/tool/" + t.id);
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
-    { date: "Nov 2026", text: "New look: one clean, neutral design across the whole hub, including every page of the Citation Generator." },
+    { date: "Nov 2026", text: "New look: a glass design with color accents across the whole hub, including every page of the Citation Generator." },
     { date: "Nov 2026", text: "New Leaderboard: see who's issued the most fines by day, week and month. Reports from the Citation Generator count automatically." },
     { date: "Nov 2026", text: "Traffic Citation Generator is now in the hub. Set your officer profile on the Account page and it fills in your reports." },
     { date: "Nov 2026", text: "The site is now the LSPD Hub, a home for all department tools." },
@@ -228,8 +234,8 @@
   function renderSidebar() {
     const key = routeKey();
     const cur = currentId();
-    const navLink = (href, ic, label, active, extra = "") =>
-      `<a class="nav-link${active ? " active" : ""}" href="${href}">${icon(ic)}<span>${esc(label)}</span>${extra}</a>`;
+    const navLink = (href, ic, label, active, extra = "", rgb) =>
+      `<a class="nav-link${active ? " active" : ""}" href="${href}" style="${tcStyle(rgb)}">${icon(ic)}<span>${esc(label)}</span>${extra}</a>`;
 
     let html = `<div class="nav-group"><div class="nav-label">Overview</div>
       ${navLink("#/", "home", "Dashboard", key === "home")}
@@ -237,7 +243,7 @@
     <div class="nav-group"><div class="nav-label">Tools</div>`;
     TOOLS.forEach((t) => {
       const active = key === t.id;
-      html += navLink(toolHref(t), t.icon, t.name, active, t.status === "soon" ? `<em class="nav-tag">Soon</em>` : "");
+      html += navLink(toolHref(t), t.icon, t.name, active, t.status === "soon" ? `<em class="nav-tag">Soon</em>` : "", t.color);
       // The open tool lists its pages underneath.
       if (t.id === "ftp" && active && data) {
         html += `<div class="sub-nav">${data.sections.map((s) => `
@@ -254,6 +260,8 @@
       </div>`;
     }
     sideNav.innerHTML = html;
+    const pageTool = toolById(key);
+    document.body.setAttribute("style", tcStyle(pageTool && pageTool.color));
 
     sideFoot.innerHTML = me
       ? `<a class="side-user${key === "account" ? " active" : ""}" href="#/account" title="Your account">
@@ -287,7 +295,7 @@
       : t.id === "citations"
         ? `<span class="pill">Citations</span><span class="pill">Parking</span><span class="pill">Impounds</span>`
         : (t.planned ? `<span class="pill">${t.planned.length} planned features</span>` : "");
-    return `<a class="tool-card${live ? "" : " soon"}" href="${toolHref(t)}">
+    return `<a class="tool-card${live ? "" : " soon"}" href="${toolHref(t)}" style="${tcStyle(t.color)}">
       <div class="tool-top">
         <span class="tool-icon">${icon(t.icon)}</span>
         <span class="status ${live ? "live" : "soon"}"><i></i>${live ? "Live" : "In development"}</span>
@@ -357,7 +365,7 @@
   }
 
   function quickRow(sec, item, q) {
-    return `<a class="quick-row" href="#/ftp/item/${esc(item.id)}">
+    return `<a class="quick-row" href="#/ftp/item/${esc(item.id)}" style="${tcStyle(toolById("ftp").color)}">
       <span class="quick-ico">${itemIcon(item)}</span>
       <span class="quick-text"><strong>${hl(item.title, q)}</strong><small>FTP Checklist · ${esc(sec.title)}</small></span>
       <span class="quick-go">${icon("arrow")}</span>
