@@ -15,6 +15,9 @@
     var d = new Date(ts == null ? Date.now() : ts);
     return new Date(d.getTime() + d.getTimezoneOffset() * 60000);
   }
+  // Fine amounts on the reports never have a thousands comma: "$5,000" is written "$5000".
+  // The form and saved records keep their own format; this only applies where a report is written.
+  function lspdReportFine(t) { return String(t == null ? "" : t).replace(/,/g, ""); }
 </script>
 <style>
   :root {
@@ -4471,7 +4474,7 @@
         var tdFine = document.createElement("td");
         tdFine.style.border = "1px solid black";
         tdFine.style.padding = ".5rem";
-        tdFine.textContent = r.fine;
+        tdFine.textContent = lspdReportFine(r.fine);
         tr.appendChild(tdDesc);
         tr.appendChild(tdFine);
         body.appendChild(tr);
@@ -5979,7 +5982,7 @@
     } else {
       rec.charges.forEach(function (c) {
         var tr = document.createElement("tr");
-        [c.code, c.fineText].forEach(function (text) {
+        [c.code, lspdReportFine(c.fineText)].forEach(function (text) {
           var td = document.createElement("td");
           td.style.border = "1px solid black";
           td.style.padding = ".5rem";
@@ -10887,7 +10890,7 @@
     var SEC = '<tr><td colspan="3" style="border-top:2px solid black;padding:.5rem">';
     var TBL = '<table style="width:100%;border-collapse:collapse"><tbody>';
     var chargeRows = d.charges.map(function (c) {
-      return '<tr><td style="border:1px solid black;padding:.5rem">' + e(c.code) + '</td><td style="border:1px solid black;padding:.5rem">' + e(c.fineText) + '</td></tr>';
+      return '<tr><td style="border:1px solid black;padding:.5rem">' + e(c.code) + '</td><td style="border:1px solid black;padding:.5rem">' + e(lspdReportFine(c.fineText)) + '</td></tr>';
     }).join("");
     var violRows = PK_VIOLATIONS.map(function (t, i) {
       return '<tr><td style="padding: .25rem; border: 1px solid black;">' + e(t) + '</td><td style="width: 40px; text-align: center; border: 1px solid black;">' + (d.viols[i] ? "X" : "") + '</td></tr>';
