@@ -2182,13 +2182,26 @@
     backdrop-filter: var(--hub-blur); -webkit-backdrop-filter: var(--hub-blur);
     box-shadow: var(--shadow-panel) !important;
   }
+  /* Glass (backdrop-filter) makes every panel its own layer, so a dropdown can't rise
+     above the next panel by z-index alone. Lift the panel that has an open dropdown,
+     or the cursor in one of its fields, above its neighbours. */
+  .panel, .st-filters, .st-card { position: relative; }
+  .panel:focus-within, .st-filters:focus-within, .st-card:focus-within,
+  .panel:has(.combobox-panel.open), .panel:has(.pk-multi.open) { z-index: 40; }
+  /* Dropdown lists are solid so the fields behind them don't show through */
+  .combobox-panel, .pk-multi-panel {
+    background: #17171f !important;
+    border-color: rgba(255,255,255,0.12) !important;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.6) !important;
+  }
+
   /* Floating layers need to stay readable over anything: denser glass */
-  .st-modal, .alert-modal, .settings-drawer, .cheat-panel, .combobox-panel, .pk-multi-panel, .st-tip {
+  .st-modal, .alert-modal, .settings-drawer, .cheat-panel, .st-tip {
     background: rgba(20,20,28,0.88) !important;
     border-color: rgba(255,255,255,0.1) !important;
     backdrop-filter: var(--hub-blur); -webkit-backdrop-filter: var(--hub-blur);
   }
-  .app-nav { background: rgba(10,10,16,0.55) !important; backdrop-filter: var(--hub-blur); -webkit-backdrop-filter: var(--hub-blur); border-bottom-color: var(--border) !important; }
+  .app-nav { z-index: 60 !important; background: rgba(10,10,16,0.55) !important; backdrop-filter: var(--hub-blur); -webkit-backdrop-filter: var(--hub-blur); border-bottom-color: var(--border) !important; }
   .panel h2::before, .report-toolbar h2::before, .st-card-head h3::before {
     width: 7px; height: 7px; background: var(--hub-tool); box-shadow: 0 0 0 4px rgba(var(--hub-tool-rgb),0.15), 0 0 10px var(--hub-tool);
   }
