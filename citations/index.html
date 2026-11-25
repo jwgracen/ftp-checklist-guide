@@ -10907,7 +10907,8 @@
     var violRows = PK_VIOLATIONS.map(function (t, i) {
       return '<tr><td style="padding: .25rem; border: 1px solid black;">' + e(t) + '</td><td style="width: 40px; text-align: center; border: 1px solid black;">' + (d.viols[i] ? "X" : "") + '</td></tr>';
     }).join("");
-    var photo = d.photo ? '<img src="' + e(d.photo) + '" style="max-width:100%;height:auto"/>' : "";
+    // Same tag the server's official generator writes: capped at 200px tall, followed by a line break.
+    var photo = d.photo ? '<img src="' + e(d.photo) + '" style="max-width: 100%; max-height: 200px;" /><br/>' : "";
     return '<table style="width:100%;font-family:\'Times New Roman\',serif;border-collapse:collapse;border:4px solid black;background-color:white;color:black;"><tbody>' +
       '<tr><td colspan="3" style="text-align:center;padding-bottom:2rem"><h1 style="font-family:Arial,sans-serif;font-size:2rem;font-weight:700;text-transform:uppercase;margin:0">CITY OF LOS SANTOS</h1><h2 style="font-family:Arial,sans-serif;font-size:1.5rem;font-weight:600;margin:0">Parking Ticket</h2></td></tr>' +
       SEC + H3 + '1. GENERAL INFORMATION</h3>' + TBL + '<tr>' +
@@ -10920,7 +10921,7 @@
         '<td style="' + TD + 'width:25%">' + ST + 'C. BADGE:</strong> ' + e(d.badge) + '</td>' +
       '</tr></tbody></table></td></tr>' +
       SEC + H3 + '3. VEHICLE INFORMATION</h3>' + TBL + '<tr>' +
-        '<td style="' + TD + 'width:50%">' + ST + 'A. MAKE &amp; MODEL:</strong> ' + e(d.vehicle) + '</td>' +
+        '<td style="' + TD + 'width:50%">' + ST + 'A. MAKE & MODEL:</strong> ' + e(d.vehicle) + '</td>' +
         '<td style="' + TD + 'width:50%">' + ST + 'B. IDENTIFICATION PLATE:</strong> ' + e(d.plate) + '</td>' +
       '</tr><tr>' +
         '<td style="' + TD + 'width:50%">' + ST + 'C. REGISTERED OWNER:</strong> ' + e(d.owner) + '</td>' +
