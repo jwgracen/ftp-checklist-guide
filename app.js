@@ -1,11 +1,20 @@
-// P1 Checklist Teaching Guide
-// All content lives in data/checklist.json. This file only renders it.
-// Routes: "#/" = card grid, "#/item/<id>" = topic page.
+// LSPD Hub
+// A shell of tools. Each tool is one entry in TOOLS below; the sidebar, the
+// dashboard and the router all read from it.
+// Routes:
+//   "#/"                  hub dashboard
+//   "#/ftp"               FTP Checklist Guide (topic grid)
+//   "#/ftp/item/<id>"     FTP topic page ("#/item/<id>" still works and redirects)
+//   "#/tool/<id>"         a tool that isn't built yet (placeholder page)
+//   "#/admin", "#/account"
 
 (function () {
   const app = document.getElementById("app");
   const searchInput = document.getElementById("search");
   const toast = document.getElementById("toast");
+  const sideNav = document.getElementById("sideNav");
+  const sideFoot = document.getElementById("sideFoot");
+  const crumbsEl = document.getElementById("crumbs");
 
   let data = null;
   let me = null; // signed-in user from /api/auth?action=me
@@ -13,6 +22,51 @@
   let sectionFilter = "all";
   const userMenu = document.getElementById("userMenu");
   const sent = new Set(); // "itemId:lineIndex" for lines copied this visit
+
+  // ---------- tools ----------
+  // status: "live" opens `route`; "soon" opens a placeholder page at #/tool/<id>.
+  // To add a tool: add an entry here, then give it a render function in render().
+  const TOOLS = [
+    {
+      id: "ftp",
+      name: "FTP Checklist Guide",
+      unit: "Field Training Program",
+      icon: "clipboard",
+      status: "live",
+      route: "#/ftp",
+      desc: "Every item on the P1 checklist with the exact policy wording and an in character teaching script you can paste straight into the game.",
+    },
+    {
+      id: "citations",
+      name: "Traffic Citation Generator",
+      unit: "Traffic Division",
+      icon: "ticket",
+      status: "soon",
+      desc: "Fill in the stop once and get a finished citation report and narrative, with server time, callsign and dash camera details filled in for you.",
+      planned: ["Primary and secondary infractions", "Fines and impound options per infraction", "Server time and date autofill", "Street and district suggestions"],
+    },
+  ];
+  const toolById = (id) => TOOLS.find((t) => t.id === id);
+  const toolHref = (t) => (t.status === "live" ? t.route : "#/tool/" + t.id);
+
+  // Shown on the dashboard. Newest first.
+  const UPDATES = [
+    { date: "Nov 2026", text: "The site is now the LSPD Hub, a home for all department tools." },
+    { date: "Nov 2026", text: "FTP Checklist Guide: all 9 topics have 10 wordings in both presets." },
+    { date: "Nov 2026", text: "Traffic Citation Generator is being moved into the hub." },
+  ];
+
+  // Recently opened FTP topics, kept in this browser only.
+  const RECENT_KEY = "lspdhub:recent";
+  function getRecent() {
+    try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]").filter((id) => findItem(id)); } catch (e) { return []; }
+  }
+  function pushRecent(id) {
+    try {
+      const list = [id, ...getRecent().filter((x) => x !== id)].slice(0, 4);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+    } catch (e) { /* storage unavailable */ }
+  }
 
   // ---------- icons (stroke icons, 24x24) ----------
   const ICONS = {
@@ -30,6 +84,14 @@
     siren: '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 18h14v3H5z"/><path d="M12 3V1.5"/><path d="M4.5 6L3.5 5"/><path d="M19.5 6l1-1"/><path d="M10 13.5a2 2 0 0 1 2-2"/>',
     gavel: '<path d="M13 4.5l6.5 6.5"/><path d="M10.5 7l6.5 6.5"/><path d="M12 5.8l5.2 5.2-3 3L9 8.8z"/><path d="M10.5 12.5L4 19"/><path d="M12 21h8"/>',
     key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l3 3"/><path d="M15 8l2 2"/>',
+    home: '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-6h4v6"/>',
+    clipboard: '<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1"/><rect x="9" y="3" width="6" height="3" rx="1"/><path d="M8.5 11l1.5 1.5 3-3"/><path d="M14.5 12h1.5"/><path d="M8.5 16.5h7"/>',
+    ticket: '<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M14 5v2"/><path d="M14 11v2"/><path d="M14 17v2"/><path d="M7.5 10h3.5"/><path d="M7.5 14h3.5"/>',
+    grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 14v6"/><path d="M13.75 17h6"/>',
+    bolt: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    wrench: '<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/>',
+    arrow: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
   };
   const ICON_BY_ID = {
     "departmental-radio": "radio",
@@ -132,8 +194,175 @@
 
   const pad = (n) => String(n).padStart(2, "0");
 
-  // ---------- grid view ----------
+  // ---------- shell: sidebar, breadcrumbs, title ----------
+  function routeKey() {
+    const h = location.hash || "#/";
+    if (h.startsWith("#/ftp")) return "ftp";
+    if (h.startsWith("#/tool/")) return h.slice(7);
+    if (h === "#/admin") return "admin";
+    if (h === "#/account") return "account";
+    return "home";
+  }
+
+  function renderSidebar() {
+    const key = routeKey();
+    const cur = currentId();
+    const navLink = (href, ic, label, active, extra = "") =>
+      `<a class="nav-link${active ? " active" : ""}" href="${href}">${icon(ic)}<span>${esc(label)}</span>${extra}</a>`;
+
+    let html = `<div class="nav-group"><div class="nav-label">Overview</div>
+      ${navLink("#/", "home", "Dashboard", key === "home")}
+    </div>
+    <div class="nav-group"><div class="nav-label">Tools</div>`;
+    TOOLS.forEach((t) => {
+      const active = key === t.id;
+      html += navLink(toolHref(t), t.icon, t.name, active, t.status === "soon" ? `<em class="nav-tag">Soon</em>` : "");
+      // The open tool lists its pages underneath.
+      if (t.id === "ftp" && active && data) {
+        html += `<div class="sub-nav">${data.sections.map((s) => `
+          <div class="sub-label">${esc(s.title)}</div>
+          ${s.items.map((it) => `<a class="sub-link${cur === it.id ? " active" : ""}" href="#/ftp/item/${esc(it.id)}">${esc(it.title)}</a>`).join("")}`).join("")}
+        </div>`;
+      }
+    });
+    html += `</div>`;
+
+    if (me && me.role === "admin") {
+      html += `<div class="nav-group"><div class="nav-label">Management</div>
+        ${navLink("#/admin", "users", "Accounts", key === "admin", pendingCount ? `<b class="nav-badge">${pendingCount}</b>` : "")}
+      </div>`;
+    }
+    sideNav.innerHTML = html;
+
+    sideFoot.innerHTML = me
+      ? `<a class="side-user${key === "account" ? " active" : ""}" href="#/account" title="Your account">
+          <span class="avatar">${esc(initials(me.username))}</span>
+          <span class="side-user-text"><strong>${esc(me.username)}</strong><small>${me.role === "admin" ? "Administrator" : "Member"}</small></span>
+        </a>
+        <button class="side-out" id="signOut" title="Sign out">${icon("logout")}</button>`
+      : "";
+  }
+
+  // crumbs: [[label, href], ...]; the last one is the current page.
+  function setCrumbs(list, title) {
+    crumbsEl.innerHTML = list
+      .map(([label, href], i) => (i < list.length - 1 && href ? `<a href="${href}">${esc(label)}</a><span class="sep">/</span>` : `<span class="here">${esc(label)}</span>`))
+      .join("");
+    document.title = title ? `${title} · LSPD Hub` : "LSPD Hub";
+  }
+
+  // ---------- hub dashboard ----------
+  function greeting() {
+    const h = new Date().getHours();
+    return h < 5 ? "Working late" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+  }
+
+  function toolCard(t, q) {
+    const live = t.status === "live";
+    const meta = t.id === "ftp" && data
+      ? `<span class="pill">${allItems().length} topics</span><span class="pill">${data.sections.length} sections</span>`
+      : (t.planned ? `<span class="pill">${t.planned.length} planned features</span>` : "");
+    return `<a class="tool-card${live ? "" : " soon"}" href="${toolHref(t)}">
+      <div class="tool-top">
+        <span class="tool-icon">${icon(t.icon)}</span>
+        <span class="status ${live ? "live" : "soon"}"><i></i>${live ? "Live" : "In development"}</span>
+      </div>
+      <div class="tool-unit">${esc(t.unit)}</div>
+      <h3>${hl(t.name, q)}</h3>
+      <p>${esc(t.desc)}</p>
+      <div class="tool-foot">${meta}<span class="tool-go">${live ? "Open" : "Preview"}${icon("arrow")}</span></div>
+    </a>`;
+  }
+
+  function renderDashboard() {
+    setCrumbs([["Dashboard"]]);
+    const q = searchInput.value.trim();
+    const ql = q.toLowerCase();
+    const live = TOOLS.filter((t) => t.status === "live").length;
+    const soon = TOOLS.length - live;
+    const tools = TOOLS.filter((t) => !q || (t.name + " " + t.unit + " " + t.desc).toLowerCase().includes(ql));
+    const topicHits = q ? allItems().filter(({ item }) => itemText(item).includes(ql)) : [];
+    const recent = getRecent().map(findItem);
+    const quick = recent.length ? recent : allItems().slice(0, 4);
+
+    let html = `
+      <section class="hero hub-hero">
+        <div class="hero-text">
+          <div class="eyebrow"><span class="dot"></span>Los Santos Police Department</div>
+          <h1>${greeting()}${me ? `, <span class="accent">${esc(me.username)}</span>` : ""}.</h1>
+          <p>Your department toolkit in one place. Pick a tool below or from the sidebar to get started.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">${live}</div><div class="stat-label">Tools live</div></div>
+          <div class="stat"><div class="stat-num">${soon}</div><div class="stat-label">In development</div></div>
+          <div class="stat"><div class="stat-num">${allItems().length}</div><div class="stat-label">FTP topics</div></div>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-head"><h2>Tools</h2><span class="group-line"></span><span class="group-count">${tools.length} of ${TOOLS.length}</span></div>
+        <div class="tool-grid">
+          ${tools.map((t) => toolCard(t, q)).join("")}
+          ${!q ? `<div class="tool-card placeholder"><span class="tool-icon">${icon("grid")}</span><h3>More tools coming</h3><p>New tools will show up here and in the sidebar as they're added to the hub.</p></div>` : ""}
+        </div>
+        ${q && !tools.length ? `<div class="empty-mini">No tools match "${esc(q)}".</div>` : ""}
+      </section>`;
+
+    if (q) {
+      html += `<section class="group">
+        <div class="group-head"><h2>Checklist topics</h2><span class="group-line"></span><span class="group-count">${topicHits.length} ${topicHits.length === 1 ? "match" : "matches"}</span></div>
+        ${topicHits.length
+          ? `<div class="quick-list">${topicHits.map(({ sec, item }) => quickRow(sec, item, q)).join("")}</div>`
+          : `<div class="empty-mini">No checklist topics match "${esc(q)}".</div>`}
+      </section>`;
+    } else {
+      html += `<div class="dash-split">
+        <section class="panel">
+          <div class="panel-title"><span class="panel-ico">${icon(recent.length ? "clock" : "bolt")}</span>${recent.length ? "Jump back in" : "Quick start"}<a class="panel-link" href="#/ftp">All topics</a></div>
+          <div class="quick-list">${quick.map(({ sec, item }) => quickRow(sec, item)).join("")}</div>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><span class="panel-ico">${icon("wrench")}</span>Hub updates</div>
+          <ul class="updates">${UPDATES.map((u) => `<li><span>${esc(u.date)}</span>${esc(u.text)}</li>`).join("")}</ul>
+        </section>
+      </div>`;
+    }
+    app.innerHTML = html;
+  }
+
+  function quickRow(sec, item, q) {
+    return `<a class="quick-row" href="#/ftp/item/${esc(item.id)}">
+      <span class="quick-ico">${itemIcon(item)}</span>
+      <span class="quick-text"><strong>${hl(item.title, q)}</strong><small>FTP Checklist · ${esc(sec.title)}</small></span>
+      <span class="quick-go">${icon("arrow")}</span>
+    </a>`;
+  }
+
+  // ---------- placeholder page for tools that aren't built yet ----------
+  function renderToolPlaceholder(t) {
+    setCrumbs([["Dashboard", "#/"], [t.name]], t.name);
+    app.innerHTML = `
+      <header class="detail-head">
+        <span class="detail-icon">${icon(t.icon)}</span>
+        <div>
+          <div class="card-sec">${esc(t.unit)}</div>
+          <h1>${esc(t.name)}</h1>
+          <p>${esc(t.desc)}</p>
+          <div class="head-meta"><span class="status soon"><i></i>In development</span></div>
+        </div>
+      </header>
+      <section class="panel build-panel">
+        <div class="build-art">${icon("wrench")}</div>
+        <h2>This tool is on its way</h2>
+        <p>It's being moved into the hub. Once it's ready it opens right here, no extra sign in needed.</p>
+        ${t.planned ? `<ul class="planned">${t.planned.map((p) => `<li>${icon("bolt")}<span>${esc(p)}</span></li>`).join("")}</ul>` : ""}
+        <a class="btn primary" href="#/">Back to dashboard</a>
+      </section>`;
+  }
+
+  // ---------- FTP: topic grid ----------
   function renderGrid() {
+    setCrumbs([["Dashboard", "#/"], ["FTP Checklist Guide"]], "FTP Checklist Guide");
     const q = searchInput.value.trim();
     const items = allItems();
     const totalLines = items.reduce((n, x) => n + lineCount(x.item), 0);
@@ -141,8 +370,8 @@
     let html = `
       <section class="hero">
         <div class="hero-text">
-          <div class="eyebrow"><span class="dot"></span>Field Training Program · Probationary Officer Checklist</div>
-          <h1>Teach every checklist item <span class="gold">the right way.</span></h1>
+          <div class="eyebrow"><span class="dot"></span>Field Training Program · P1 Checklist</div>
+          <h1>Teach every checklist item <span class="accent">the right way.</span></h1>
           <p>Every topic a P1 has to be signed off on, with the exact policy wording and an in character script you can paste straight into the game.</p>
         </div>
         <div class="stats">
@@ -177,7 +406,7 @@
       visible.forEach(({ it, idx }) => {
         const lines = lineCount(it);
         const hits = countHits(it, q);
-        html += `<a class="card" href="#/item/${esc(it.id)}">
+        html += `<a class="card" href="#/ftp/item/${esc(it.id)}">
           <div class="card-top">
             <span class="card-icon">${itemIcon(it)}</span>
             <span class="card-top-right">${hits ? `<span class="pill hit">${hits} ${hits === 1 ? "match" : "matches"}</span>` : ""}<span class="card-num">${pad(idx)}</span></span>
@@ -201,8 +430,10 @@
   // ---------- detail view ----------
   function renderDetail(id) {
     const found = findItem(id);
-    if (!found) { location.hash = "#/"; return; }
+    if (!found) { location.hash = "#/ftp"; return; }
     const { sec, item } = found;
+    setCrumbs([["Dashboard", "#/"], ["FTP Checklist Guide", "#/ftp"], [item.title]], item.title);
+    pushRecent(id);
     const q = searchInput.value.trim();
     const list = allItems();
     const pos = list.findIndex((x) => x.item.id === id);
@@ -233,7 +464,7 @@
 
     app.innerHTML = `
       <nav class="crumbs">
-        <a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>All topics</a>
+        <a href="#/ftp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>All topics</a>
         <span>/</span><span>${esc(sec.title)}</span>
       </nav>
 
@@ -276,8 +507,8 @@
       </div>
 
       <nav class="pager">
-        ${prev ? `<a class="pager-btn" href="#/item/${esc(prev.item.id)}"><small>Previous</small><span>${esc(prev.item.title)}</span></a>` : "<span></span>"}
-        ${next ? `<a class="pager-btn next" href="#/item/${esc(next.item.id)}"><small>Next</small><span>${esc(next.item.title)}</span></a>` : "<span></span>"}
+        ${prev ? `<a class="pager-btn" href="#/ftp/item/${esc(prev.item.id)}"><small>Previous</small><span>${esc(prev.item.title)}</span></a>` : "<span></span>"}
+        ${next ? `<a class="pager-btn next" href="#/ftp/item/${esc(next.item.id)}"><small>Next</small><span>${esc(next.item.title)}</span></a>` : "<span></span>"}
       </nav>`;
 
     S = null;
@@ -413,15 +644,14 @@
   const initials = (name) => (name || "?").replace(/[^A-Za-z0-9]/g, " ").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   const fmtDate = (d) => (d ? new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "Never");
 
+  // The sidebar holds the full user card; the top bar only keeps an avatar
+  // (and the pending-request count for admins) so it's reachable on phones.
   function renderUserMenu() {
+    renderSidebar();
     if (!me) { userMenu.innerHTML = ""; return; }
     userMenu.innerHTML = `
-      ${me.role === "admin" ? `<a class="um-btn" href="#/admin" title="Manage accounts">${icon("users")}<span class="um-txt">Admin</span>${pendingCount ? `<b class="um-badge">${pendingCount}</b>` : ""}</a>` : ""}
-      <a class="um-user" href="#/account" title="Your account">
-        <span class="avatar">${esc(initials(me.username))}</span>
-        <span class="um-name">${esc(me.username)}</span>
-      </a>
-      <button class="um-btn icon-only" id="signOut" title="Sign out">${icon("logout")}</button>`;
+      ${me.role === "admin" && pendingCount ? `<a class="um-btn" href="#/admin" title="${pendingCount} pending account ${pendingCount === 1 ? "request" : "requests"}">${icon("users")}<b class="um-badge">${pendingCount}</b></a>` : ""}
+      <a class="um-user" href="#/account" title="Your account"><span class="avatar">${esc(initials(me.username))}</span></a>`;
   }
 
   async function refreshPending() {
@@ -434,8 +664,7 @@
   }
 
   function pageHead(iconName, title, text) {
-    return `<nav class="crumbs"><a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>All topics</a></nav>
-      <header class="detail-head">
+    return `<header class="detail-head">
         <span class="detail-icon">${icon(iconName)}</span>
         <div><div class="card-sec">Accounts</div><h1>${esc(title)}</h1><p>${esc(text)}</p></div>
       </header>`;
@@ -445,6 +674,7 @@
 
   async function renderAdmin() {
     if (!me || me.role !== "admin") { location.hash = "#/"; return; }
+    setCrumbs([["Dashboard", "#/"], ["Accounts"]], "Accounts");
     app.innerHTML = pageHead("users", "Account management", "Approve new FTOs, manage admins, reset passwords and remove accounts.") + `<p class="loading">Loading accounts…</p>`;
     const r = await api("/api/admin");
     if (!r.ok) { app.querySelector(".loading").textContent = r.body.error || "Couldn't load accounts."; return; }
@@ -540,6 +770,7 @@
 
   function renderAccount(notice) {
     const forced = me && me.mustChange;
+    setCrumbs([["Dashboard", "#/"], ["Your account"]], "Your account");
     app.innerHTML = (forced ? "" : pageHead("user", me.username, me.role === "admin" ? "Admin account" : "Member account")) + `
       ${forced ? `<div class="notice warn"><span>You're signed in with a temporary password. Set your own password to continue.</span></div>` : ""}
       ${notice ? `<div class="notice ${notice.ok ? "ok" : "err"}"><span>${esc(notice.text)}</span></div>` : ""}
@@ -570,22 +801,39 @@
 
   // ---------- routing ----------
   function currentId() {
-    const m = location.hash.match(/^#\/item\/([\w-]+)/);
+    const m = location.hash.match(/^#\/ftp\/item\/([\w-]+)/);
     return m ? m[1] : null;
   }
 
   function render(scrollTop) {
-    const h = location.hash;
+    const h = location.hash || "#/";
     if (me && me.mustChange && h !== "#/account") { location.hash = "#/account"; return; }
+    // Old links from before the hub (#/item/<id>) still work.
+    const legacy = h.match(/^#\/item\/([\w-]+)/);
+    if (legacy) { location.replace("#/ftp/item/" + legacy[1]); return; }
     const id = currentId();
+    const toolMatch = h.match(/^#\/tool\/([\w-]+)/);
+    const tool = toolMatch && toolById(toolMatch[1]);
     if (h === "#/admin") renderAdmin();
     else if (h === "#/account" && me) renderAccount();
     else if (id) renderDetail(id);
-    else renderGrid();
+    else if (h === "#/ftp") renderGrid();
+    else if (tool && tool.status === "live") { location.replace(tool.route); return; }
+    else if (tool) renderToolPlaceholder(tool);
+    else if (h !== "#/" && h !== "#") { location.replace("#/"); return; }
+    else renderDashboard();
+    renderSidebar();
+    closeSidebar();
     if (scrollTop) window.scrollTo(0, 0);
   }
 
   window.addEventListener("hashchange", () => render(true));
+
+  // ---------- mobile sidebar ----------
+  const shell = document.querySelector(".shell");
+  function closeSidebar() { shell.classList.remove("nav-open"); }
+  document.getElementById("menuBtn").addEventListener("click", () => shell.classList.toggle("nav-open"));
+  document.getElementById("scrim").addEventListener("click", closeSidebar);
 
   // ---------- events ----------
   app.addEventListener("click", async (e) => {
@@ -660,8 +908,12 @@
   searchInput.addEventListener("input", () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
-      if (location.hash !== "#/" && location.hash !== "" && searchInput.value.trim()) {
-        location.hash = "#/"; // searching from a topic page jumps back to the grid
+      // Searching filters the dashboard or the FTP grid. From any other page it
+      // jumps to the closest one: FTP pages go to the FTP grid, the rest to the dashboard.
+      const h = location.hash || "#/";
+      const onList = h === "#/" || h === "#" || h === "#/ftp";
+      if (!onList && searchInput.value.trim()) {
+        location.hash = h.startsWith("#/ftp") ? "#/ftp" : "#/";
       } else {
         render(false);
       }
@@ -679,7 +931,7 @@
     }
   });
 
-  userMenu.addEventListener("click", async (e) => {
+  sideFoot.addEventListener("click", async (e) => {
     if (e.target.closest("#signOut")) {
       await fetch("/api/auth?action=logout", { method: "POST" });
       location.href = "/";
@@ -697,13 +949,11 @@
     .then(([json, meRes]) => {
       data = json;
       me = meRes && meRes.user ? meRes.user : null;
-      if (json.title) document.getElementById("siteTitle").textContent = json.title;
-      if (json.subtitle) document.getElementById("siteSubtitle").textContent = json.subtitle;
       renderUserMenu();
       render(false);
       refreshPending();
     })
     .catch(() => {
-      app.innerHTML = `<div class="empty-state">Couldn't load the checklist data.</div>`;
+      app.innerHTML = `<div class="empty-state">Couldn't load the hub. Refresh the page to try again.</div>`;
     });
 })();

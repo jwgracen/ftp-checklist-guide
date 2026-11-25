@@ -1,6 +1,17 @@
-# FTP Checklist Guide
+# LSPD Hub
 
-Static website for the LSPD Field Training Program on GTA World (a text-based heavy-RP server). It lists every item on a probationary officer's (P1) checklist, with a dropdown of exactly what the FTO says in-game, in character, to teach it.
+Static website for LSPD officers on GTA World (a text-based heavy-RP server). It's a hub of department tools behind one sign in. Current tools:
+- **FTP Checklist Guide** (live): every item on a probationary officer's (P1) checklist, with a dropdown of exactly what the FTO says in-game, in character, to teach it.
+- **Traffic Citation Generator** (in development, placeholder page only): the owner's existing citation + narrative generator, to be moved in later.
+
+The repo is still named `ftp-checklist-guide`.
+
+## Hub shell and adding tools
+- Every tool is one entry in `TOOLS` at the top of `app.js` (`id`, `name`, `unit`, `icon`, `status`, `route`, `desc`, optional `planned[]`). The sidebar, the dashboard cards and the router all read from it.
+- `status: "soon"` shows an "In development" card and a placeholder page at `#/tool/<id>`. To make a tool live: set `status: "live"` and a `route` (e.g. `#/citations`), add a render function, and add its route to `render()` and `routeKey()` in app.js. Give it its own breadcrumbs with `setCrumbs()`.
+- `UPDATES` in app.js is the "Hub updates" list on the dashboard (newest first). Add a line when a tool ships or changes.
+- Layout: left sidebar (brand, Dashboard, Tools, Management for admins, user card + sign out at the bottom; it becomes a slide-in drawer under 900px), sticky top bar (breadcrumbs, search), then `<main id="app">`.
+- Look: navy/black with LSPD blue accent (`--accent*` CSS vars), gold only for the badge star and "in development" states, a red/blue light bar on the sidebar and sign-in card. Fonts: Inter and Barlow Condensed.
 
 - Live: https://ftp-checklist-guide.vercel.app
 - Hosting: Vercel, auto-deploys every push to `main`. No build step, no framework, no config.
@@ -22,7 +33,7 @@ Static website for the LSPD Field Training Program on GTA World (a text-based he
 ## Files
 - `data/checklist.json` holds requirements, trainer notes and metadata for every topic (scripts live in the presets, see above).
 - `index.html`, `styles.css`, `app.js` render it. Plain HTML/CSS/JS in the browser; the only npm packages are server side (`@vercel/functions`, `@neondatabase/serverless`).
-- UI: hash routing. `#/` is the home grid (hero stats, section filter chips, one compact card per item). `#/item/<id>` is the topic page (requirements and trainer notes on the left, script panel with copy progress on the right, previous/next at the bottom). `#/admin` is account management (admins only), `#/account` is change password. The top bar shows the signed-in user, an Admin link with a pending-request badge, and Sign out.
+- UI: hash routing. `#/` is the hub dashboard (greeting, tool cards, recently opened FTP topics kept in localStorage, hub updates). `#/ftp` is the FTP topic grid (hero stats, section filter chips, one compact card per item). `#/ftp/item/<id>` is the topic page (requirements and trainer notes on the left, script panel with copy progress on the right, previous/next at the bottom); old `#/item/<id>` links redirect there. `#/tool/<id>` is a placeholder for tools not built yet. `#/admin` is account management (admins only), `#/account` is change password. Search filters the dashboard (tools and checklist topics) or the FTP grid.
 - Card icons: mapped by item id in `ICON_BY_ID` in app.js, or set `"icon"` on an item to one of the keys in `ICONS` (radio, car, search, belt, scroll, hand, scale, gavel, siren, doc). New items fall back to `doc`; add a fitting icon when adding items.
 
 ## Data shape
