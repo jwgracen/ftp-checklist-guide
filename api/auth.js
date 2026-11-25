@@ -1,7 +1,7 @@
 // /api/auth?action=...
 // GET  status  -> { hasUsers }             (public; tells the sign-in page whether to show first-time setup)
 // GET  me      -> current user             (signed in)
-// POST login, register, logout, password
+// POST login, register, logout, password, profile
 
 import {
   createSession, sessionCookie, clearCookie, json,
@@ -120,6 +120,21 @@ export async function POST(request) {
       await sql`UPDATE users SET password_hash = ${hash}, must_change = FALSE, token_version = ${v} WHERE id = ${u.id}`;
       const token = await createSession(u.username, v);
       return json({ ok: true }, 200, { "set-cookie": sessionCookie(token) });
+    }
+
+    // ----- officer profile (name, rank, badge, callsign) -----
+    if (action === "profile") {
+      const u = await currentUser(request);
+      if (!u) return json({ error: "Not signed in." }, 401);
+      const clean = (v, max) => String(v || "").replace(/\s+/g, " ").trim().slice(0, max);
+      const name = clean(b.name, 60);
+      const rank = clean(b.rank, 60);
+      const badge = clean(b.badge, 20).replace(/^#+\s*/, ""); // stored without the #; tools add it
+      const callsign = clean(b.callsign, 20).toUpperCase();
+      if (badge && !/^[A-Za-z0-9-]+$/.test(badge)) return json({ error: "Badge number can only have letters, numbers and dashes." }, 400);
+      if (callsign && !/^[A-Z0-9-]+$/.test(callsign)) return json({ error: "Callsign can only have letters, numbers and dashes." }, 400);
+      await sql`UPDATE users SET officer_name = ${name}, officer_rank = ${rank}, officer_badge = ${badge}, officer_callsign = ${callsign} WHERE id = ${u.id}`;
+      return json({ ok: true, profile: { name, rank, badge, callsign } });
     }
 
     return json({ error: "Unknown action." }, 400);

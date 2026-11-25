@@ -41,9 +41,10 @@
       name: "Traffic Citation Generator",
       unit: "Traffic Division",
       icon: "ticket",
-      status: "soon",
-      desc: "Fill in the stop once and get a finished citation report and narrative, with server time, callsign and dash camera details filled in for you.",
-      planned: ["Primary and secondary infractions", "Fines and impound options per infraction", "Server time and date autofill", "Street and district suggestions"],
+      status: "live",
+      route: "#/citations",
+      frame: "/citations/", // full-page tool, loaded in the tool frame
+      desc: "Traffic citations, parking tickets and impound reports with finished narratives, plus records, shifts, arrests, activity reports and career tracking.",
     },
   ];
   const toolById = (id) => TOOLS.find((t) => t.id === id);
@@ -51,9 +52,9 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Nov 2026", text: "Traffic Citation Generator is now in the hub. Set your officer profile on the Account page and it fills in your reports." },
     { date: "Nov 2026", text: "The site is now the LSPD Hub, a home for all department tools." },
     { date: "Nov 2026", text: "FTP Checklist Guide: all 9 topics have 10 wordings in both presets." },
-    { date: "Nov 2026", text: "Traffic Citation Generator is being moved into the hub." },
   ];
 
   // Recently opened FTP topics, kept in this browser only.
@@ -92,6 +93,7 @@
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     wrench: '<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/>',
     arrow: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+    badge: '<path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V5.8z"/><path d="M12 8.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/>',
   };
   const ICON_BY_ID = {
     "departmental-radio": "radio",
@@ -198,6 +200,8 @@
   function routeKey() {
     const h = location.hash || "#/";
     if (h.startsWith("#/ftp")) return "ftp";
+    const framed = TOOLS.find((t) => t.frame && h === t.route);
+    if (framed) return framed.id;
     if (h.startsWith("#/tool/")) return h.slice(7);
     if (h === "#/admin") return "admin";
     if (h === "#/account") return "account";
@@ -261,7 +265,9 @@
     const live = t.status === "live";
     const meta = t.id === "ftp" && data
       ? `<span class="pill">${allItems().length} topics</span><span class="pill">${data.sections.length} sections</span>`
-      : (t.planned ? `<span class="pill">${t.planned.length} planned features</span>` : "");
+      : t.id === "citations"
+        ? `<span class="pill">Citations</span><span class="pill">Parking</span><span class="pill">Impounds</span>`
+        : (t.planned ? `<span class="pill">${t.planned.length} planned features</span>` : "");
     return `<a class="tool-card${live ? "" : " soon"}" href="${toolHref(t)}">
       <div class="tool-top">
         <span class="tool-icon">${icon(t.icon)}</span>
@@ -298,6 +304,7 @@
           <div class="stat"><div class="stat-num">${allItems().length}</div><div class="stat-label">FTP topics</div></div>
         </div>
       </section>
+      ${me && !profileComplete(me.profile) ? `<div class="notice warn profile-nudge"><span><strong>Finish your officer profile.</strong> Add your name, rank, badge number and callsign so tools can fill them in for you.</span><a class="btn primary sm" href="#/account">Set up profile</a></div>` : ""}
 
       <section class="group">
         <div class="group-head"><h2>Tools</h2><span class="group-line"></span><span class="group-count">${tools.length} of ${TOOLS.length}</span></div>
@@ -336,6 +343,60 @@
       <span class="quick-text"><strong>${hl(item.title, q)}</strong><small>FTP Checklist · ${esc(sec.title)}</small></span>
       <span class="quick-go">${icon("arrow")}</span>
     </a>`;
+  }
+
+  // ---------- full-page tools (loaded in an iframe) ----------
+  // The frame is created once per tool and hidden, not destroyed, when you leave,
+  // so a half-filled form survives moving around the hub.
+  const toolFrame = document.getElementById("toolFrame");
+  const frames = {}; // tool id -> iframe
+
+  const profileComplete = (p) => !!(p && p.name && p.rank && p.badge && p.callsign);
+
+  function renderFrameTool(t) {
+    setCrumbs([["Dashboard", "#/"], [t.name]], t.name);
+    app.hidden = true;
+    toolFrame.hidden = false;
+    document.body.classList.add("frame-mode");
+    const p = me && me.profile;
+    let banner = toolFrame.querySelector(".frame-banner");
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.className = "frame-banner";
+      toolFrame.prepend(banner);
+    }
+    if (t.id === "citations" && !profileComplete(p)) {
+      banner.innerHTML = `<span class="fb-ico">${icon("user")}</span>
+        <span><strong>Set up your officer profile.</strong> Add your name, rank, badge number and callsign once and they fill in on every report.</span>
+        <a class="btn primary sm" href="#/account">Set up profile</a>`;
+      banner.hidden = false;
+    } else {
+      banner.hidden = true;
+    }
+    Object.keys(frames).forEach((id) => { frames[id].hidden = id !== t.id; });
+    if (!frames[t.id]) {
+      const f = document.createElement("iframe");
+      f.className = "tool-iframe";
+      f.src = t.frame;
+      f.title = t.name;
+      f.setAttribute("allow", "clipboard-read; clipboard-write");
+      toolFrame.appendChild(f);
+      frames[t.id] = f;
+    }
+  }
+
+  function leaveFrameMode() {
+    if (toolFrame.hidden) return;
+    toolFrame.hidden = true;
+    app.hidden = false;
+    document.body.classList.remove("frame-mode");
+  }
+
+  // Tell any open tool about a new officer profile.
+  function broadcastProfile() {
+    Object.values(frames).forEach((f) => {
+      try { f.contentWindow.postMessage({ type: "lspdhub:profile", profile: me.profile }, location.origin); } catch (e) { /* not loaded yet */ }
+    });
   }
 
   // ---------- placeholder page for tools that aren't built yet ----------
@@ -768,22 +829,76 @@
     renderAdmin();
   }
 
-  function renderAccount(notice) {
+  // LSPD ranks offered as suggestions; any text is still accepted.
+  const RANKS = ["Police Officer I", "Police Officer II", "Police Officer III", "Police Officer III+1",
+    "Detective I", "Detective II", "Detective III", "Sergeant I", "Sergeant II", "Lieutenant I", "Lieutenant II",
+    "Captain I", "Captain II", "Captain III", "Commander", "Deputy Chief of Police", "Assistant Chief of Police", "Chief of Police"];
+
+  function renderAccount(notice, profileNotice) {
     const forced = me && me.mustChange;
     setCrumbs([["Dashboard", "#/"], ["Your account"]], "Your account");
-    app.innerHTML = (forced ? "" : pageHead("user", me.username, me.role === "admin" ? "Admin account" : "Member account")) + `
-      ${forced ? `<div class="notice warn"><span>You're signed in with a temporary password. Set your own password to continue.</span></div>` : ""}
-      ${notice ? `<div class="notice ${notice.ok ? "ok" : "err"}"><span>${esc(notice.text)}</span></div>` : ""}
-      <section class="panel narrow">
-        <div class="panel-title"><span class="panel-ico">${icon("key")}</span>Change password</div>
-        <form id="pwForm" class="stack">
-          <label>Current password${forced ? " <small>(the temporary one)</small>" : ""}<input name="current" type="password" autocomplete="current-password" required></label>
-          <label>New password <small>(8+ characters)</small><input name="password" type="password" autocomplete="new-password" required></label>
-          <label>Confirm new password<input name="confirm" type="password" autocomplete="new-password" required></label>
-          <button class="btn primary" type="submit">Update password</button>
-          <p class="hint">Changing your password signs you out everywhere else.</p>
+    const p = (me && me.profile) || {};
+    const profilePanel = forced ? "" : `
+      <section class="panel profile-panel" id="officer-profile">
+        <div class="panel-title"><span class="panel-ico">${icon("badge")}</span>Officer profile</div>
+        <p class="hint">Your details are saved to your account and filled in automatically wherever a tool needs them, like the officer section, callsign and dash camera line in the Citation Generator. You can still change them on any single report.</p>
+        ${profileNotice ? `<div class="notice ${profileNotice.ok ? "ok" : "err"}"><span>${esc(profileNotice.text)}</span></div>` : ""}
+        <form id="profileForm" class="stack profile-grid">
+          <label>Full name<input name="name" value="${esc(p.name || "")}" placeholder="e.g. John Doe" maxlength="60" autocomplete="off"></label>
+          <label>Rank<input name="rank" value="${esc(p.rank || "")}" placeholder="e.g. Police Officer II" maxlength="60" list="rankList" autocomplete="off"></label>
+          <label>Badge number<input name="badge" value="${esc(p.badge || "")}" placeholder="e.g. 12345" maxlength="20" autocomplete="off"></label>
+          <label>Callsign<input name="callsign" value="${esc(p.callsign || "")}" placeholder="e.g. 1A12" maxlength="20" autocomplete="off"></label>
+          <datalist id="rankList">${RANKS.map((r) => `<option value="${esc(r)}">`).join("")}</datalist>
+          <div class="profile-preview" id="profilePreview"></div>
+          <button class="btn primary" type="submit">Save profile</button>
         </form>
       </section>`;
+
+    app.innerHTML = (forced ? "" : pageHead("user", me.username, me.role === "admin" ? "Admin account" : "Member account")) + `
+      ${forced ? `<div class="notice warn"><span>You're signed in with a temporary password. Set your own password to continue.</span></div>` : ""}
+      <div class="account-grid">
+        ${profilePanel}
+        <section class="panel">
+          <div class="panel-title"><span class="panel-ico">${icon("key")}</span>Change password</div>
+          ${notice ? `<div class="notice ${notice.ok ? "ok" : "err"}"><span>${esc(notice.text)}</span></div>` : ""}
+          <form id="pwForm" class="stack">
+            <label>Current password${forced ? " <small>(the temporary one)</small>" : ""}<input name="current" type="password" autocomplete="current-password" required></label>
+            <label>New password <small>(8+ characters)</small><input name="password" type="password" autocomplete="new-password" required></label>
+            <label>Confirm new password<input name="confirm" type="password" autocomplete="new-password" required></label>
+            <button class="btn primary" type="submit">Update password</button>
+            <p class="hint">Changing your password signs you out everywhere else.</p>
+          </form>
+        </section>
+      </div>`;
+
+    const pf = document.getElementById("profileForm");
+    if (pf) {
+      const preview = () => {
+        const f = Object.fromEntries(new FormData(pf));
+        const badge = f.badge.trim().replace(/^#+/, "");
+        const cs = f.callsign.trim().toUpperCase();
+        document.getElementById("profilePreview").innerHTML = `
+          <div class="pp-label">On your reports</div>
+          <div class="pp-row"><span>Callsign</span><b>${esc(cs) || "<em>not set</em>"}</b></div>
+          <div class="pp-row"><span>Officer</span><b>${esc([f.rank.trim(), f.name.trim()].filter(Boolean).join(" ")) || "<em>not set</em>"}</b></div>
+          <div class="pp-row"><span>Badge</span><b>${badge ? "#" + esc(badge) : "<em>not set</em>"}</b></div>
+          <div class="pp-row"><span>Dash camera</span><b>${cs ? "** " + esc(cs) + "'s DICV is attached. **" : "<em>needs a callsign</em>"}</b></div>`;
+      };
+      preview();
+      pf.addEventListener("input", preview);
+      pf.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const r = await postJSON("/api/auth?action=profile", Object.fromEntries(new FormData(pf)));
+        if (r.ok) {
+          me.profile = r.body.profile;
+          broadcastProfile();
+          renderAccount(null, { ok: true, text: "Profile saved. Your tools will use these details from now on." });
+        } else {
+          renderAccount(null, { ok: false, text: r.body.error || "Couldn't save your profile." });
+        }
+      });
+    }
+
     document.getElementById("pwForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(e.target));
@@ -814,6 +929,9 @@
     const id = currentId();
     const toolMatch = h.match(/^#\/tool\/([\w-]+)/);
     const tool = toolMatch && toolById(toolMatch[1]);
+    const framed = TOOLS.find((t) => t.frame && t.status === "live" && h === t.route);
+    if (framed) { renderFrameTool(framed); renderSidebar(); closeSidebar(); return; }
+    leaveFrameMode();
     if (h === "#/admin") renderAdmin();
     else if (h === "#/account" && me) renderAccount();
     else if (id) renderDetail(id);

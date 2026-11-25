@@ -2,7 +2,7 @@
 
 Static website for LSPD officers on GTA World (a text-based heavy-RP server). It's a hub of department tools behind one sign in. Current tools:
 - **FTP Checklist Guide** (live): every item on a probationary officer's (P1) checklist, with a dropdown of exactly what the FTO says in-game, in character, to teach it.
-- **Traffic Citation Generator** (in development, placeholder page only): the owner's existing citation + narrative generator, to be moved in later.
+- **Traffic Citation Generator** (live): the owner's desktop citation app, served at `/citations/` and shown in the hub at `#/citations`. See its section below.
 
 The repo is still named `ftp-checklist-guide`.
 
@@ -13,7 +13,7 @@ The repo is still named `ftp-checklist-guide`.
 - Layout: left sidebar (brand, Dashboard, Tools, Management for admins, user card + sign out at the bottom; it becomes a slide-in drawer under 900px), sticky top bar (breadcrumbs, search), then `<main id="app">`.
 - Look: navy/black with LSPD blue accent (`--accent*` CSS vars), gold only for the badge star and "in development" states, a red/blue light bar on the sidebar and sign-in card. Fonts: Inter and Barlow Condensed.
 
-- Live: https://ftp-checklist-guide.vercel.app
+- Live: https://lspdhub.vercel.app (Vercel project renamed from ftp-checklist-guide)
 - Hosting: Vercel, auto-deploys every push to `main`. No build step, no framework, no config.
 - Access: user accounts. `middleware.js` (Vercel Routing Middleware) runs before every request: no valid session cookie means the sign-in page (`lib/authpage.js`) is served instead, and `data/checklist.json` returns 401. For `/`, `/index.html` and `/data/*` it also checks the database that the account is still approved and the session version matches (so disabling, resetting or deleting an account signs that user out). `/lib/*`, `middleware.js`, package files and this file are never served.
 - Database: Neon Postgres via Vercel Storage (env `DATABASE_URL`). One `users` table, created automatically by `ensureSchema()` in `lib/db.js`. Usernames allow letters, numbers, spaces, _ and . (3 to 24 chars); extra spaces are collapsed, and they are unique case-insensitively (`username` lowercase, `display_name` as typed).
@@ -21,6 +21,18 @@ The repo is still named `ftp-checklist-guide`.
 - Account flow: anyone can request an account (status `pending`); an admin approves it on `#/admin`. The very first account becomes admin and requires the setup code (only its SHA-256, `SETUP_HASH`, is in code). Admins can approve, deny, make/remove admin, reset password (temporary password, user must change it on next sign-in), disable/enable and delete. The last admin can't be removed or disabled.
 - API: `api/auth.js` (`GET ?action=status|me`, `POST ?action=login|register|logout|password`), `api/admin.js` (admins only) and `api/script.js` (wording presets). Both export `GET`/`POST` web handlers. 8 failed logins lock an account for 15 minutes.
 - Local testing: there's no Vercel CLI here. Run the middleware and handlers in a small Node server with `globalThis.__TEST_SQL` set to a PGlite-backed tagged-template function (see `db()` in `lib/db.js`).
+
+## Traffic Citation Generator (`citations/index.html`)
+- One self-contained file (~950 KB, inline CSS/JS and images) copied from the owner's desktop (Electron) app. Citations, parking tickets, impound reports, records and statistics, shifts, arrests, activity reports, career, milestones, patrol map, penalty cheat sheet.
+- The hub loads it in an iframe (`frame` in its `TOOLS` entry). The iframe is created once and only hidden when you leave, so a half-filled form survives moving around the hub. `middleware.js` gives `/citations` the full account check.
+- Rules from the owner: the generated report HTML (citation, impound, parking tables) has a FIXED forum format. Never change its markup, wording or styling unless asked. Keep the app's look and behaviour as-is unless asked. Don't rename its localStorage keys (`lspd-citation-ui-settings-v1`, `lspd-citation-history-v1`, `lspd-shift-*`, `lspd-arrests-v1`, `lspd-activity-report-v1`, `lspd-career-v1`, `lspd-patrol-map-v1`) or the saved record shapes without migrating data.
+- Data is in the browser's localStorage, per browser. Records > Export backup / Import backup moves it between the desktop app and the site.
+- MDC and Streamable pages use Electron's webview; in a browser they show their "Open in Browser" fallback. That's expected.
+- Changes made for the hub: the officer fields (`in-callsign`, `in-officer-name/rank/badge`, the `pk-` versions), the dash camera text, the header chips and the start screen line no longer hard-code one officer. The "LSPD Hub officer profile bridge" script at the end of the file fills them from `/api/auth?action=me` on load, after Clear Form, and when the hub posts `{type: "lspdhub:profile"}`. It only fills fields that are empty or still hold the previous profile value. Badge shows as `#<number>`, dash camera as `** <CALLSIGN>'s DICV is attached. ** `.
+- When the owner sends a newer version of the app: copy it over `citations/index.html`, then redo those changes (blank the officer defaults and re-append the bridge script).
+
+## Officer profile
+- Columns `officer_name`, `officer_rank`, `officer_badge` (stored without `#`), `officer_callsign` (uppercase) on `users`. Returned as `user.profile` by `GET /api/auth?action=me`; saved with `POST /api/auth?action=profile`. Edited on `#/account`. The dashboard and the generator show a reminder until all four are set.
 
 ## Wording presets
 - Teaching scripts are NOT in `data/checklist.json` (it only has `lineCount`). They live in `lib/presets/src/<topic>.g1.json` and `.g2.json`, bundled by `python3 tools/build_presets.py` into `lib/presets/bundle.js` (generated; never edit it by hand). Always rerun the build after editing a source file and commit both.
@@ -33,7 +45,7 @@ The repo is still named `ftp-checklist-guide`.
 ## Files
 - `data/checklist.json` holds requirements, trainer notes and metadata for every topic (scripts live in the presets, see above).
 - `index.html`, `styles.css`, `app.js` render it. Plain HTML/CSS/JS in the browser; the only npm packages are server side (`@vercel/functions`, `@neondatabase/serverless`).
-- UI: hash routing. `#/` is the hub dashboard (greeting, tool cards, recently opened FTP topics kept in localStorage, hub updates). `#/ftp` is the FTP topic grid (hero stats, section filter chips, one compact card per item). `#/ftp/item/<id>` is the topic page (requirements and trainer notes on the left, script panel with copy progress on the right, previous/next at the bottom); old `#/item/<id>` links redirect there. `#/tool/<id>` is a placeholder for tools not built yet. `#/admin` is account management (admins only), `#/account` is change password. Search filters the dashboard (tools and checklist topics) or the FTP grid.
+- UI: hash routing. `#/` is the hub dashboard (greeting, tool cards, recently opened FTP topics kept in localStorage, hub updates). `#/ftp` is the FTP topic grid (hero stats, section filter chips, one compact card per item). `#/ftp/item/<id>` is the topic page (requirements and trainer notes on the left, script panel with copy progress on the right, previous/next at the bottom); old `#/item/<id>` links redirect there. `#/tool/<id>` is a placeholder for tools not built yet. `#/citations` is the Traffic Citation Generator. `#/admin` is account management (admins only), `#/account` is the officer profile and change password. Search filters the dashboard (tools and checklist topics) or the FTP grid.
 - Card icons: mapped by item id in `ICON_BY_ID` in app.js, or set `"icon"` on an item to one of the keys in `ICONS` (radio, car, search, belt, scroll, hand, scale, gavel, siren, doc). New items fall back to `doc`; add a fitting icon when adding items.
 
 ## Data shape

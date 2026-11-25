@@ -882,6 +882,52 @@ form.stack input {
 form.stack input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 form.stack .btn { align-self: flex-start; height: 42px; padding: 0 20px; }
 
+/* ---------- Full-page tools (iframe) ---------- */
+.tool-frame { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.tool-frame[hidden] { display: none; }
+body.frame-mode .main-col { height: 100vh; }
+body.frame-mode { overflow: hidden; }
+.tool-iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: #0a0c10; }
+.tool-iframe[hidden] { display: none; }
+.frame-banner {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 28px; font-size: 13.5px; color: var(--text-2);
+  border-bottom: 1px solid rgba(232, 195, 90, 0.3);
+  background: linear-gradient(90deg, rgba(232, 195, 90, 0.1), rgba(232, 195, 90, 0.02));
+}
+.frame-banner[hidden] { display: none; }
+.frame-banner strong { color: var(--gold); }
+.frame-banner .fb-ico { color: var(--gold); display: grid; }
+.frame-banner .fb-ico svg { width: 18px; height: 18px; }
+.frame-banner .btn { margin-left: auto; display: inline-flex; align-items: center; text-decoration: none; }
+.notice .btn.sm, .profile-nudge .btn { text-decoration: none; display: inline-flex; align-items: center; flex-shrink: 0; }
+.profile-nudge { margin: 20px 0 0; }
+.notice.warn { color: var(--text-2); background: rgba(232, 195, 90, 0.08); border: 1px solid rgba(232, 195, 90, 0.32); }
+.notice.warn strong { color: var(--gold); }
+
+/* ---------- Account page ---------- */
+.account-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; align-items: start; }
+.account-grid > .panel:only-child { max-width: 520px; }
+.profile-panel .hint { margin: -4px 0 16px; }
+.profile-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px 16px !important; }
+.profile-grid .profile-preview, .profile-grid .btn { grid-column: 1 / -1; }
+.profile-preview {
+  padding: 14px 16px; border-radius: 12px;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.08), rgba(5, 8, 15, 0.3));
+}
+.pp-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 8px; }
+.pp-row { display: flex; gap: 12px; padding: 4px 0; font-size: 13.5px; border-top: 1px solid var(--line); }
+.pp-row:first-of-type { border-top: 0; }
+.pp-row span { width: 96px; flex-shrink: 0; color: var(--muted); }
+.pp-row b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.pp-row em { color: var(--muted); font-weight: 400; }
+@media (max-width: 1000px) { .account-grid { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .profile-grid { grid-template-columns: 1fr; }
+  .frame-banner { padding: 10px 14px; }
+}
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 26px;
