@@ -13,7 +13,7 @@ The repo is still named `ftp-checklist-guide`.
 - Layout: left sidebar (brand, Dashboard, Tools, Management for admins, user card + sign out at the bottom; it becomes a slide-in drawer under 900px), sticky top bar (breadcrumbs, search), then `<main id="app">`.
 - Look: navy/black with LSPD blue accent (`--accent*` CSS vars), gold only for the badge star and "in development" states, a red/blue light bar on the sidebar and sign-in card. Fonts: Inter and Barlow Condensed.
 
-- Live: https://ftp-checklist-guide.vercel.app
+- Live: https://lspdhub.vercel.app (Vercel project renamed from ftp-checklist-guide)
 - Hosting: Vercel, auto-deploys every push to `main`. No build step, no framework, no config.
 - Access: user accounts. `middleware.js` (Vercel Routing Middleware) runs before every request: no valid session cookie means the sign-in page (`lib/authpage.js`) is served instead, and `data/checklist.json` returns 401. For `/`, `/index.html` and `/data/*` it also checks the database that the account is still approved and the session version matches (so disabling, resetting or deleting an account signs that user out). `/lib/*`, `middleware.js`, package files and this file are never served.
 - Database: Neon Postgres via Vercel Storage (env `DATABASE_URL`). One `users` table, created automatically by `ensureSchema()` in `lib/db.js`. Usernames allow letters, numbers, spaces, _ and . (3 to 24 chars); extra spaces are collapsed, and they are unique case-insensitively (`username` lowercase, `display_name` as typed).
