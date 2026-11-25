@@ -73,7 +73,7 @@
       status: "live",
       route: "#/citations",
       frame: "/citations/", // full-page tool, loaded in the tool frame
-      desc: "Traffic citations, parking tickets and impound reports with finished narratives, plus records and statistics, shifts, arrests and milestones.",
+      desc: "Traffic citations, parking tickets and impound reports with finished narratives, plus records and statistics, shifts and arrests.",
     },
     {
       id: "leaderboard",

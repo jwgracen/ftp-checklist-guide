@@ -2257,12 +2257,13 @@
   .ms-rank .ms-medal { animation: none; }
 
   /* ---------- LSPD Hub: pages removed from the hub version ----------
-     MDC, Streamable, Patrol Map, Activity Report and Career are turned off.
+     MDC, Streamable, Patrol Map, Activity Report, Career and Milestones are turned off.
      Their code and saved data stay in place; see HUB_REMOVED_PAGES in the script. */
   .nav-btn[data-nav="mdc"], .nav-btn[data-nav="streamable"], .nav-btn[data-nav="patrolmap"],
-  .nav-btn[data-nav="activity"], .nav-btn[data-nav="career"],
+  .nav-btn[data-nav="activity"], .nav-btn[data-nav="career"], .nav-btn[data-nav="milestones"],
   .start-card[data-nav="mdc"], .start-card[data-nav="streamable"], .start-card[data-nav="patrolmap"],
-  .start-card[data-nav="activity"], .start-card[data-nav="career"],
+  .start-card[data-nav="activity"], .start-card[data-nav="career"], .start-card[data-nav="milestones"],
+  #ms-toast, .sh-unlocks,
   #ar-toggle { display: none !important; }
 </style>
 </head>
@@ -10543,7 +10544,7 @@
   // ---------- Pages: home (start screen), generator, stats, parking, activity, milestones, mdc ----------
   var currentPage = "home", pageStack = [];
   var navBack = document.getElementById("nav-back");
-  var HUB_REMOVED_PAGES = ["mdc", "streamable", "patrolmap", "activity", "career"];
+  var HUB_REMOVED_PAGES = ["mdc", "streamable", "patrolmap", "activity", "career", "milestones"];
   function applyPage(p) {
     if (HUB_REMOVED_PAGES.indexOf(p) !== -1) p = "home";
     currentPage = p;
