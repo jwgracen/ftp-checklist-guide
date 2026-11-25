@@ -1,0 +1,260 @@
+// /api/reports?action=...   (signed in, approved users)
+//
+// The Citation Generator keeps every report in the officer's own browser. To build a
+// department leaderboard, it also sends a small summary of each citation and parking
+// ticket here (date, charges and fines; no names or plates).
+//
+// GET  mine                    -> { reports: [{ cid, sig }] }   what the server has for me
+// POST sync { upserts, deletes } -> { ok, saved, deleted, skipped }
+// GET  leaderboard?period=day|week|month|all&offset=0|-1|...&metric=total|fines
+//
+// All periods are in server time (UTC), the same clock the reports are written in.
+// Days run midnight to midnight, weeks Monday to Sunday, months the calendar month.
+
+import { json } from "../lib/auth.js";
+import { db, ensureSchema } from "../lib/db.js";
+import { currentUser } from "../lib/session.js";
+
+const MAX_PER_SYNC = 500;
+const MAX_CHARGES = 6;
+const MAX_FINE = 100000; // per charge; anything bigger is a typo, not a real fine
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const PERIODS = ["day", "week", "month", "all"];
+
+// "25/NOV/2026" + "07:34" (server time, which is UTC) -> Date
+function stopAt(date, time, fallbackMs) {
+  const m = /^(\d{1,2})\/([A-Za-z]{3})\/(\d{4})$/.exec(String(date || "").trim());
+  const t = /^(\d{1,2}):(\d{2})$/.exec(String(time || "").trim());
+  if (m) {
+    const mi = MONTHS.indexOf(m[2].toUpperCase());
+    if (mi >= 0) {
+      const d = new Date(Date.UTC(+m[3], mi, +m[1], t ? Math.min(+t[1], 23) : 0, t ? Math.min(+t[2], 59) : 0));
+      if (!isNaN(d)) return d;
+    }
+  }
+  const f = new Date(Number(fallbackMs) || Date.now());
+  return isNaN(f) ? new Date() : f;
+}
+
+// Validates one report summary from the generator. Returns a clean row or null.
+function cleanReport(r) {
+  if (!r || typeof r !== "object") return null;
+  const cid = String(r.cid || "").slice(0, 64);
+  if (!/^[A-Za-z0-9_.:-]{1,64}$/.test(cid)) return null;
+  const kind = r.kind === "parking" ? "parking" : "citation";
+  const charges = (Array.isArray(r.charges) ? r.charges : []).slice(0, MAX_CHARGES).map((c) => ({
+    code: String((c && c.code) || "").replace(/\s+/g, " ").trim().slice(0, 80),
+    fine: Math.max(0, Math.min(MAX_FINE, Math.round(Number(c && c.fine) || 0))),
+  })).filter((c) => c.code);
+  const at = stopAt(r.date, r.time, r.createdAt);
+  // A stop can't be more than a day in the future (time zones), or before the server existed.
+  if (at.getTime() > Date.now() + 36 * 3600e3 || at.getUTCFullYear() < 2015) return null;
+  return {
+    cid, kind, charges,
+    at: at.toISOString(),
+    count: charges.length,
+    total: charges.reduce((s, c) => s + c.fine, 0),
+    impound: !!r.impound,
+    sig: String(r.sig || "").slice(0, 200),
+  };
+}
+
+// [start, end) for a period in server time, plus a readable label.
+function periodRange(period, offset) {
+  const now = new Date();
+  const y = now.getUTCFullYear(), mo = now.getUTCMonth(), d = now.getUTCDate();
+  const fmt = (x) => `${String(x.getUTCDate()).padStart(2, "0")} ${MONTHS[x.getUTCMonth()].charAt(0)}${MONTHS[x.getUTCMonth()].slice(1).toLowerCase()} ${x.getUTCFullYear()}`;
+  if (period === "day") {
+    const s = new Date(Date.UTC(y, mo, d + offset));
+    const e = new Date(Date.UTC(y, mo, d + offset + 1));
+    const label = offset === 0 ? "Today" : offset === -1 ? "Yesterday" : fmt(s);
+    return { start: s, end: e, label, range: fmt(s) };
+  }
+  if (period === "week") {
+    const dow = (now.getUTCDay() + 6) % 7; // Monday = 0
+    const s = new Date(Date.UTC(y, mo, d - dow + 7 * offset));
+    const e = new Date(Date.UTC(y, mo, d - dow + 7 * offset + 7));
+    const last = new Date(e.getTime() - 86400e3);
+    const label = offset === 0 ? "This week" : offset === -1 ? "Last week" : `Week of ${fmt(s).replace(/ \d{4}$/, "")}`;
+    return { start: s, end: e, label, range: `${fmt(s)} to ${fmt(last)}` };
+  }
+  if (period === "month") {
+    const s = new Date(Date.UTC(y, mo + offset, 1));
+    const e = new Date(Date.UTC(y, mo + offset + 1, 1));
+    const name = s.toLocaleString("en-US", { month: "long", timeZone: "UTC" }) + " " + s.getUTCFullYear();
+    const label = offset === 0 ? "This month" : offset === -1 ? "Last month" : name;
+    return { start: s, end: e, label, range: name };
+  }
+  return { start: new Date(Date.UTC(2000, 0, 1)), end: new Date(Date.UTC(2100, 0, 1)), label: "All time", range: "Every report on record" };
+}
+
+function previousRange(period, offset) {
+  return period === "all" ? null : periodRange(period, offset - 1);
+}
+
+async function standings(sql, range) {
+  const s = range.start.toISOString(), e = range.end.toISOString();
+  const rows = await sql`
+    SELECT u.id, u.username, u.display_name, u.officer_name, u.officer_rank, u.officer_callsign,
+           COALESCE(SUM(r.fines_count), 0)::int AS fines,
+           COALESCE(SUM(r.fines_total), 0)::float8 AS total,
+           COUNT(r.id)::int AS reports,
+           COUNT(r.id) FILTER (WHERE r.kind = 'parking')::int AS parking,
+           COUNT(r.id) FILTER (WHERE r.impound)::int AS impounds,
+           MAX(r.stop_at) AS last_at
+    FROM users u
+    LEFT JOIN reports r ON r.user_id = u.id AND NOT r.excluded AND r.stop_at >= ${s}::timestamptz AND r.stop_at < ${e}::timestamptz
+    WHERE u.status = 'approved'
+    GROUP BY u.id`;
+  return rows;
+}
+
+function rankRows(rows, metric) {
+  const key = metric === "fines" ? "fines" : "total";
+  const other = key === "fines" ? "total" : "fines";
+  const active = rows.filter((r) => r.reports > 0);
+  active.sort((a, b) => b[key] - a[key] || b[other] - a[other] || b.reports - a.reports || String(a.display_name).localeCompare(String(b.display_name)));
+  // Ties share a position (1, 2, 2, 4).
+  let pos = 0;
+  active.forEach((r, i) => {
+    if (i === 0 || r[key] !== active[i - 1][key] || r[other] !== active[i - 1][other]) pos = i + 1;
+    r.pos = pos;
+  });
+  return active;
+}
+
+export async function GET(request) {
+  try {
+    await ensureSchema();
+    const me = await currentUser(request);
+    if (!me) return json({ error: "Not signed in." }, 401);
+    const url = new URL(request.url);
+    const action = url.searchParams.get("action");
+    const sql = db();
+
+    if (action === "mine") {
+      const rows = await sql`SELECT client_id, sig FROM reports WHERE user_id = ${me.id}`;
+      return json({ reports: rows.map((r) => ({ cid: r.client_id, sig: r.sig })) });
+    }
+
+    if (action === "leaderboard") {
+      const period = PERIODS.includes(url.searchParams.get("period")) ? url.searchParams.get("period") : "week";
+      const metric = url.searchParams.get("metric") === "fines" ? "fines" : "total";
+      const offset = period === "all" ? 0 : Math.max(-520, Math.min(0, parseInt(url.searchParams.get("offset"), 10) || 0));
+      const range = periodRange(period, offset);
+      const prev = previousRange(period, offset);
+
+      const [cur, before] = await Promise.all([standings(sql, range), prev ? standings(sql, prev) : Promise.resolve(null)]);
+      const ranked = rankRows(cur, metric);
+      const prevPos = new Map();
+      if (before) rankRows(before, metric).forEach((r) => prevPos.set(r.id, r.pos));
+
+      // Each officer's most cited charge in the period
+      const s = range.start.toISOString(), e = range.end.toISOString();
+      const top = await sql`
+        SELECT r.user_id, c->>'code' AS code, COUNT(*)::int AS n
+        FROM reports r, jsonb_array_elements(r.charges) AS c
+        WHERE NOT r.excluded AND r.stop_at >= ${s}::timestamptz AND r.stop_at < ${e}::timestamptz
+        GROUP BY r.user_id, c->>'code'`;
+      const topCharge = new Map();
+      top.forEach((t) => {
+        const cur2 = topCharge.get(t.user_id);
+        if (!cur2 || t.n > cur2.n) topCharge.set(t.user_id, { code: t.code, n: t.n });
+      });
+
+      const shape = (r) => ({
+        me: r.id === me.id,
+        username: r.display_name,
+        name: r.officer_name || r.display_name,
+        rank: r.officer_rank || "",
+        callsign: r.officer_callsign || "",
+        fines: r.fines,
+        total: r.total,
+        reports: r.reports,
+        parking: r.parking,
+        impounds: r.impounds,
+        avg: r.fines ? Math.round(r.total / r.fines) : 0,
+        topCharge: topCharge.get(r.id) || null,
+        lastAt: r.last_at,
+        pos: r.pos || null,
+        prevPos: prevPos.get(r.id) || null,
+      });
+
+      const rows = ranked.map(shape);
+      const idle = cur.filter((r) => r.reports === 0)
+        .sort((a, b) => String(a.officer_name || a.display_name).localeCompare(String(b.officer_name || b.display_name)))
+        .map(shape);
+      const totals = ranked.reduce((t, r) => ({ fines: t.fines + r.fines, total: t.total + r.total, reports: t.reports + r.reports }), { fines: 0, total: 0, reports: 0 });
+      totals.officers = ranked.length;
+      totals.roster = cur.length;
+      let prevTotals = null;
+      if (before) {
+        prevTotals = before.reduce((t, r) => ({ fines: t.fines + r.fines, total: t.total + r.total, reports: t.reports + r.reports }), { fines: 0, total: 0, reports: 0 });
+      }
+
+      return json({
+        period, offset, metric,
+        label: range.label, range: range.range,
+        start: range.start.toISOString(), end: range.end.toISOString(),
+        isCurrent: offset === 0,
+        rows, idle, totals, prevTotals,
+        generatedAt: new Date().toISOString(),
+      });
+    }
+
+    return json({ error: "Unknown action." }, 400);
+  } catch (e) {
+    console.error(e);
+    return json({ error: "Server error." }, 500);
+  }
+}
+
+export async function POST(request) {
+  try {
+    await ensureSchema();
+    const me = await currentUser(request);
+    if (!me) return json({ error: "Not signed in." }, 401);
+    const action = new URL(request.url).searchParams.get("action");
+    if (action !== "sync") return json({ error: "Unknown action." }, 400);
+
+    let b = {};
+    try { b = await request.json(); } catch (e) { /* empty */ }
+    const upserts = Array.isArray(b.upserts) ? b.upserts.slice(0, MAX_PER_SYNC) : [];
+    const deletes = Array.isArray(b.deletes) ? b.deletes.slice(0, MAX_PER_SYNC).map((x) => String(x).slice(0, 64)) : [];
+    const sql = db();
+
+    // Clean and de-duplicate (the last copy of a report wins), then write the whole batch at once.
+    const byCid = new Map();
+    let skipped = 0;
+    for (const raw of upserts) {
+      const r = cleanReport(raw);
+      if (r) byCid.set(r.cid, r); else skipped++;
+    }
+    const rows = [...byCid.values()].map((r) => ({
+      cid: r.cid, kind: r.kind, at: r.at, count: r.count, total: r.total, charges: r.charges, impound: r.impound, sig: r.sig,
+    }));
+    let saved = 0, deleted = 0;
+    if (rows.length) {
+      const res = await sql`
+        INSERT INTO reports (user_id, client_id, kind, stop_at, fines_count, fines_total, charges, impound, sig)
+        SELECT ${me.id}, x.cid, x.kind, x.at, x.count, x.total, x.charges, x.impound, x.sig
+        FROM jsonb_to_recordset(${JSON.stringify(rows)}::jsonb)
+          AS x(cid text, kind text, at timestamptz, count int, total int, charges jsonb, impound boolean, sig text)
+        ON CONFLICT (user_id, client_id) DO UPDATE SET
+          kind = EXCLUDED.kind, stop_at = EXCLUDED.stop_at, fines_count = EXCLUDED.fines_count,
+          fines_total = EXCLUDED.fines_total, charges = EXCLUDED.charges, impound = EXCLUDED.impound,
+          sig = EXCLUDED.sig, updated_at = NOW()
+        RETURNING id`;
+      saved = res.length;
+    }
+    const del = deletes.filter((x) => /^[A-Za-z0-9_.:-]{1,64}$/.test(x));
+    if (del.length) {
+      const res = await sql`DELETE FROM reports WHERE user_id = ${me.id} AND client_id = ANY(${del}::text[]) RETURNING id`;
+      deleted = res.length;
+    }
+    return json({ ok: true, saved, deleted, skipped });
+  } catch (e) {
+    console.error(e);
+    return json({ error: "Server error." }, 500);
+  }
+}
