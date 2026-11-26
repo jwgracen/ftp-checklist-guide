@@ -104,6 +104,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Nov 2026", text: "The daily Leaderboard now runs on Eastern time, so it resets at midnight IRL instead of midnight server time." },
     { date: "Nov 2026", text: "New Quick Copy: ready made /me lines for traffic stops, searches and booking that fill in your subject's name and vehicle." },
     { date: "Nov 2026", text: "Server time is now always visible in the top bar. Hover it to compare with your own time." },
     { date: "Nov 2026", text: "New look: a glass design with color accents across the whole hub, including every page of the Citation Generator." },
@@ -931,7 +932,7 @@
           </section>`}
         ${d.idle.length ? `<section class="lb-idle"><div class="lb-idle-head">No reports ${d.isCurrent ? esc(LB_UNIT[d.period]) : "in this period"} <em>${d.idle.length}</em></div>
           <div class="lb-idle-list">${d.idle.map((r) => `<span class="idle-chip${r.me ? " is-me" : ""}"><span class="avatar sm">${esc(initials(r.name))}</span>${esc(r.name)}</span>`).join("")}</div></section>` : ""}
-        <p class="lb-foot">Updated ${esc(agoText(d.generatedAt))}. Counts every citation and parking ticket generated in the Citation Generator, by the stop's date and time (server time). Editing or deleting a report there updates the board.</p>`;
+        <p class="lb-foot">Updated ${esc(agoText(d.generatedAt))}. Counts every citation and parking ticket generated in the Citation Generator, by the stop's date and time (server time). ${d.period === "day" ? "Days follow the real-life day in Eastern time, so reports after server midnight still count for today. " : ""}Editing or deleting a report there updates the board.</p>`;
     }
 
     app.innerHTML = `

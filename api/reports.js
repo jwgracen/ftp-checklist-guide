@@ -8,8 +8,9 @@
 // POST sync { upserts, deletes } -> { ok, saved, deleted, skipped }
 // GET  leaderboard?period=day|week|month|all&offset=0|-1|...&metric=total|fines
 //
-// All periods are in server time (UTC), the same clock the reports are written in.
-// Days run midnight to midnight, weeks Monday to Sunday, months the calendar month.
+// Days run midnight to midnight US Eastern time (the real-life day, see DAY_TZ). Weeks
+// (Monday to Sunday) and months (calendar month) are in server time (UTC), the same
+// clock the reports are written in.
 
 import { json } from "../lib/auth.js";
 import { db, ensureSchema } from "../lib/db.js";
@@ -59,16 +60,44 @@ function cleanReport(r) {
   };
 }
 
-// [start, end) for a period in server time, plus a readable label.
+// The daily board follows the real-life day in US Eastern time, not server time, so a
+// stop written after midnight server time (7 or 8 PM Eastern) still counts for "today".
+// Uses the IANA zone, so it's EST in winter and EDT in summer with no edits.
+const DAY_TZ = "America/New_York";
+const tzParts = new Intl.DateTimeFormat("en-US", {
+  timeZone: DAY_TZ, hourCycle: "h23",
+  year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric",
+});
+
+// Wall-clock fields of an instant in DAY_TZ.
+function zoned(date) {
+  const p = {};
+  tzParts.formatToParts(date).forEach((x) => { if (x.type !== "literal") p[x.type] = +x.value; });
+  return { y: p.year, mo: p.month - 1, d: p.day, h: p.hour % 24, mi: p.minute, s: p.second };
+}
+
+// The instant DAY_TZ's clock reads midnight on y/mo/d (overflowing days are fine).
+function zonedMidnight(y, mo, d) {
+  const wall = Date.UTC(y, mo, d);
+  const offsetAt = (t) => { const z = zoned(new Date(t)); return Date.UTC(z.y, z.mo, z.d, z.h, z.mi, z.s) - Math.floor(t / 1000) * 1000; };
+  let t = wall - offsetAt(wall);
+  t = wall - offsetAt(t); // second pass in case the offset differs at the real instant (DST)
+  return new Date(t);
+}
+
+// [start, end) for a period, plus a readable label. Days are US Eastern; weeks and
+// months are server time.
 function periodRange(period, offset) {
   const now = new Date();
   const y = now.getUTCFullYear(), mo = now.getUTCMonth(), d = now.getUTCDate();
   const fmt = (x) => `${String(x.getUTCDate()).padStart(2, "0")} ${MONTHS[x.getUTCMonth()].charAt(0)}${MONTHS[x.getUTCMonth()].slice(1).toLowerCase()} ${x.getUTCFullYear()}`;
   if (period === "day") {
-    const s = new Date(Date.UTC(y, mo, d + offset));
-    const e = new Date(Date.UTC(y, mo, d + offset + 1));
+    const et = zoned(now);
+    const s = zonedMidnight(et.y, et.mo, et.d + offset);
+    const e = zonedMidnight(et.y, et.mo, et.d + offset + 1);
+    // Eastern midnight is 04:00 or 05:00 UTC, so the UTC date of `s` is the Eastern date.
     const label = offset === 0 ? "Today" : offset === -1 ? "Yesterday" : fmt(s);
-    return { start: s, end: e, label, range: fmt(s) };
+    return { start: s, end: e, label, range: fmt(s) + " (Eastern)" };
   }
   if (period === "week") {
     const dow = (now.getUTCDay() + 6) % 7; // Monday = 0
