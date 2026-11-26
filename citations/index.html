@@ -2265,6 +2265,31 @@
   .start-card[data-nav="activity"], .start-card[data-nav="career"], .start-card[data-nav="milestones"],
   #ms-toast, .sh-unlocks,
   #ar-toggle { display: none !important; }
+
+  /* ---- Citation options box (hub addition): a copyable line about paying or contesting,
+     on the citation generator only (not parking). Sits in the left gutter on wide screens
+     and pushes the form over when there isn't room; above the form on narrow screens. ---- */
+  .cite-opts { display: none; }
+  body.page-generator .cite-opts { display: block; }
+  .cite-opts {
+    box-sizing: border-box; width: 250px; padding: .8rem .85rem .85rem; z-index: 30;
+    background: var(--panel) !important; border: 1px solid var(--border); border-radius: 14px;
+    backdrop-filter: var(--hub-blur); -webkit-backdrop-filter: var(--hub-blur); box-shadow: var(--shadow-panel);
+  }
+  .cite-opts-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+  .cite-opts-head h3 { margin: 0; font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--hub-tool); }
+  .cite-opts-head button { padding: .3rem .7rem; font-size: .78rem; display: inline-flex; align-items: center; gap: .35rem; }
+  .cite-opts-head button svg { width: 13px; height: 13px; }
+  .cite-opts-head button.copied { color: var(--hub-tool); border-color: rgba(var(--hub-tool-rgb),0.5); }
+  .cite-opts p { margin: 0; font-size: .8rem; line-height: 1.5; color: var(--text); cursor: text; user-select: all; }
+  @media (min-width: 1001px) {
+    .cite-opts { position: fixed; left: 1rem; top: calc(var(--nav-h) + 1.75rem); }
+    body.page-generator .wrap { margin-left: calc(266px + max(0px, (100vw - 266px - var(--page-width)) / 2)); }
+  }
+  @media (max-width: 1000px) {
+    .cite-opts { width: auto; max-width: var(--page-width); margin: 1.25rem 1rem -0.75rem; position: relative; }
+  }
+  @media print { .cite-opts { display: none !important; } }
 </style>
 </head>
 <body class="page-home">
@@ -2325,6 +2350,15 @@
     <div class="cheat-note"><strong>Discretionary guidance only.</strong> Nothing here is applied automatically. Impound and suspension are your call at any offense number, and you can cite without either.</div>
     <div id="cheat-content"></div>
   </div>
+</aside>
+
+<!-- Citation options box (hub addition, citation generator only). -->
+<aside class="cite-opts" id="cite-opts" aria-label="Citation options line">
+  <div class="cite-opts-head">
+    <h3>Citation options</h3>
+    <button type="button" class="secondary" id="cite-opts-copy" title="Copy this line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+  </div>
+  <p id="cite-opts-text">You have two options for handling the citation. You can either pay the citation amount or contest it through traffic court. Whichever option you choose, you have twenty eight days from today to do so. Keep in mind that paying it /is/ an admission of guilt.</p>
 </aside>
 
 <div class="wrap">
@@ -11475,6 +11509,33 @@
     (res[1].reports || []).forEach(function (r) { server[r.cid] = r.sig; });
     sync();
   }).catch(function () {});
+})();
+</script>
+
+<script>
+/* ---------- LSPD Hub citation options copy ---------- */
+(function () {
+  var btn = document.getElementById("cite-opts-copy"), txt = document.getElementById("cite-opts-text");
+  if (!btn || !txt) return;
+  var label = btn.querySelector("span"), timer = null;
+  function done(ok) {
+    label.textContent = ok ? "Copied" : "Copy failed";
+    btn.classList.toggle("copied", ok);
+    clearTimeout(timer);
+    timer = setTimeout(function () { label.textContent = "Copy"; btn.classList.remove("copied"); }, 1600);
+  }
+  function fallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); done(ok);
+  }
+  btn.addEventListener("click", function () {
+    var text = txt.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(text); });
+    else fallback(text);
+  });
 })();
 </script>
 
