@@ -2186,6 +2186,10 @@
      above the next panel by z-index alone. Lift the panel that has an open dropdown,
      or the cursor in one of its fields, above its neighbours. */
   .panel, .st-filters, .st-card { position: relative; }
+  /* The Records filter bar is a sticky toolbar in the app (top: nav height). Keep it sticky:
+     "relative" with that top offset pushed it 58px down over the stat cards. Denser glass so
+     the page scrolling under it stays readable. */
+  .st-filters { position: sticky; background: rgba(16,16,23,0.86) !important; }
   .panel:focus-within, .st-filters:focus-within, .st-card:focus-within,
   .panel:has(.combobox-panel.open), .panel:has(.pk-multi.open) { z-index: 40; }
   /* Dropdown lists are solid so the fields behind them don't show through */
