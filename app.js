@@ -104,6 +104,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Nov 2026", text: "Citation Generator: a Fine command box under Citation options. Type the Character ID and copy the ready /fine line for each charge." },
     { date: "Nov 2026", text: "Citation Generator: a Citation options box on the left with a one click copy of the pay or contest line for the driver." },
     { date: "Nov 2026", text: "The daily Leaderboard now runs on Eastern time, so it resets at midnight IRL instead of midnight server time." },
     { date: "Nov 2026", text: "New Quick Copy: ready made /me lines for traffic stops, searches and booking that fill in your subject's name and vehicle." },

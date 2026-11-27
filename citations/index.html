@@ -2273,10 +2273,11 @@
   /* ---- Citation options box (hub addition): a copyable line about paying or contesting,
      on the citation generator only (not parking). Sits in the left gutter on wide screens
      and pushes the form over when there isn't room; above the form on narrow screens. ---- */
-  .cite-opts { display: none; }
-  body.page-generator .cite-opts { display: block; }
+  .cite-side { display: none; }
+  body.page-generator .cite-side { display: flex; }
+  .cite-side { flex-direction: column; gap: .75rem; box-sizing: border-box; width: 250px; z-index: 30; }
   .cite-opts {
-    box-sizing: border-box; width: 250px; padding: .8rem .85rem .85rem; z-index: 30;
+    box-sizing: border-box; padding: .8rem .85rem .85rem;
     background: var(--panel) !important; border: 1px solid var(--border); border-radius: 14px;
     backdrop-filter: var(--hub-blur); -webkit-backdrop-filter: var(--hub-blur); box-shadow: var(--shadow-panel);
   }
@@ -2286,14 +2287,31 @@
   .cite-opts-head button svg { width: 13px; height: 13px; }
   .cite-opts-head button.copied { color: var(--hub-tool); border-color: rgba(var(--hub-tool-rgb),0.5); }
   .cite-opts p { margin: 0; font-size: .8rem; line-height: 1.5; color: var(--text); cursor: text; user-select: all; }
+  /* /fine command box */
+  .cite-fine-id { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .6rem; }
+  .cite-fine-id label { font-size: .72rem; font-weight: 600; color: var(--muted); }
+  .cite-fine-id input { width: 100%; box-sizing: border-box; padding: .45rem .6rem; font-size: .85rem; }
+  .cite-fine-lines { display: flex; flex-direction: column; gap: .45rem; }
+  .cite-fine-line { display: flex; align-items: flex-start; gap: .45rem; }
+  .cite-fine-line code {
+    flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .74rem; line-height: 1.45;
+    padding: .4rem .5rem; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    color: var(--text); word-break: break-word; user-select: all;
+  }
+  .cite-fine-line code .ph { color: #f5b14c; }
+  .cite-fine-line button { flex: none; padding: .38rem .55rem; font-size: .74rem; display: inline-flex; align-items: center; }
+  .cite-fine-line button svg { width: 13px; height: 13px; }
+  .cite-fine-line button.copied { color: var(--hub-tool); border-color: rgba(var(--hub-tool-rgb),0.5); }
+  .cite-fine-line button:disabled { opacity: .4; cursor: not-allowed; }
+  .cite-fine-empty { margin: 0; font-size: .78rem; color: var(--muted); line-height: 1.45; }
   @media (min-width: 1001px) {
-    .cite-opts { position: fixed; left: 1rem; top: calc(var(--nav-h) + 1.75rem); }
+    .cite-side { position: fixed; left: 1rem; top: calc(var(--nav-h) + 1.75rem); max-height: calc(100vh - var(--nav-h) - 2.5rem); overflow-y: auto; }
     body.page-generator .wrap { margin-left: calc(266px + max(0px, (100vw - 266px - var(--page-width)) / 2)); }
   }
   @media (max-width: 1000px) {
-    .cite-opts { width: auto; max-width: var(--page-width); margin: 1.25rem 1rem -0.75rem; position: relative; }
+    .cite-side { width: auto; max-width: var(--page-width); margin: 1.25rem 1rem -0.75rem; position: relative; }
   }
-  @media print { .cite-opts { display: none !important; } }
+  @media print { .cite-side { display: none !important; } }
 </style>
 </head>
 <body class="page-home">
@@ -2356,7 +2374,9 @@
   </div>
 </aside>
 
-<!-- Citation options box (hub addition, citation generator only). -->
+<!-- Citation side boxes (hub addition, citation generator only): the pay-or-contest
+     line and the in-game /fine commands. -->
+<div class="cite-side" id="cite-side">
 <aside class="cite-opts" id="cite-opts" aria-label="Citation options line">
   <div class="cite-opts-head">
     <h3>Citation options</h3>
@@ -2364,6 +2384,15 @@
   </div>
   <p id="cite-opts-text">You have two options for handling the citation. You can either pay the citation amount or contest it through traffic court. Whichever option you choose, you have twenty eight days from today to do so. Keep in mind that paying it /is/ an admission of guilt.</p>
 </aside>
+<section class="cite-opts" id="cite-fine" aria-label="In-game fine commands">
+  <div class="cite-opts-head"><h3>Fine command</h3></div>
+  <div class="cite-fine-id">
+    <label for="cite-fine-id">Character ID</label>
+    <input type="text" id="cite-fine-id" inputmode="numeric" autocomplete="off" placeholder="e.g. 231">
+  </div>
+  <div class="cite-fine-lines" id="cite-fine-lines"></div>
+</section>
+</div>
 
 <div class="wrap">
 
@@ -4401,6 +4430,18 @@
     return document.getElementById("in-primary-infraction").value === "excessive-speeding" &&
       document.getElementById("in-leniency").checked;
   }
+
+  // Hub addition: the selected charges (primary, then secondary) for the /fine box,
+  // using the same code and fine as the report's charges table.
+  window.lspdHubCharges = function () {
+    return ["primary", "secondary"].map(function (prefix) {
+      var key = document.getElementById("in-" + prefix + "-infraction").value;
+      if (!key || !INFRACTION_META[key]) return null;
+      var meta = (prefix === "primary" && leniencyActive()) ? LENIENCY_META : INFRACTION_META[key];
+      var fine = meta.fineType === "fixed" ? meta.fixedFine : document.getElementById("in-" + prefix + "-fine").value;
+      return { code: meta.code, fine: fine };
+    }).filter(Boolean);
+  };
 
   // Builds the primary infraction's narrative, split into "body" (everything
   // up through its own internal sentences) and "closing" (its final release
@@ -11551,29 +11592,82 @@
 </script>
 
 <script>
-/* ---------- LSPD Hub citation options copy ---------- */
+/* ---------- LSPD Hub citation options copy and /fine commands ---------- */
 (function () {
-  var btn = document.getElementById("cite-opts-copy"), txt = document.getElementById("cite-opts-text");
-  if (!btn || !txt) return;
-  var label = btn.querySelector("span"), timer = null;
-  function done(ok) {
-    label.textContent = ok ? "Copied" : "Copy failed";
-    btn.classList.toggle("copied", ok);
-    clearTimeout(timer);
-    timer = setTimeout(function () { label.textContent = "Copy"; btn.classList.remove("copied"); }, 1600);
+  var COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  function copyText(text, btn, labelEl) {
+    var timer = btn._t;
+    function done(ok) {
+      if (labelEl) labelEl.textContent = ok ? "Copied" : "Copy failed";
+      else btn.title = ok ? "Copied" : "Copy failed";
+      btn.classList.toggle("copied", ok);
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { if (labelEl) labelEl.textContent = "Copy"; btn.title = "Copy"; btn.classList.remove("copied"); }, 1600);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    else fallback();
   }
-  function fallback(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
-    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
-    document.body.removeChild(ta); done(ok);
+
+  // Pay-or-contest line
+  var optBtn = document.getElementById("cite-opts-copy"), optTxt = document.getElementById("cite-opts-text");
+  if (optBtn && optTxt) optBtn.addEventListener("click", function () { copyText(optTxt.textContent.trim(), optBtn, optBtn.querySelector("span")); });
+
+  // /fine [CHARACTER ID] [AMOUNT] [REASON], one line per selected charge
+  var idIn = document.getElementById("cite-fine-id"), box = document.getElementById("cite-fine-lines");
+  if (!idIn || !box || typeof window.lspdHubCharges !== "function") return;
+  var last = null;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function render() {
+    var id = idIn.value.trim();
+    var charges = window.lspdHubCharges();
+    var key = id + "|" + JSON.stringify(charges);
+    if (key === last) return;
+    last = key;
+    if (!charges.length) {
+      box.innerHTML = '<p class="cite-fine-empty">Pick a citation reason and the /fine line shows up here.</p>';
+      return;
+    }
+    box.innerHTML = charges.map(function (c, i) {
+      var amount = String(c.fine || "").replace(/[^0-9]/g, "");
+      var amtHtml = amount ? esc(amount) : '<span class="ph">[AMOUNT]</span>';
+      var idHtml = id ? esc(id) : '<span class="ph">[CHARACTER ID]</span>';
+      var ready = id && amount;
+      return '<div class="cite-fine-line"><code>/fine ' + idHtml + ' ' + amtHtml + ' ' + esc(c.code) + '</code>' +
+        '<button type="button" class="secondary" data-i="' + i + '" title="' + (ready ? "Copy" : "Type the Character ID first") + '"' + (ready ? "" : " disabled") + '>' + COPY_SVG + '</button></div>';
+    }).join("");
   }
-  btn.addEventListener("click", function () {
-    var text = txt.textContent.trim();
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(text); });
-    else fallback(text);
+  box.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-i]");
+    if (!btn || btn.disabled) return;
+    var c = window.lspdHubCharges()[+btn.getAttribute("data-i")];
+    if (!c) return;
+    copyText("/fine " + idIn.value.trim() + " " + String(c.fine).replace(/[^0-9]/g, "") + " " + c.code, btn, null);
   });
+  idIn.addEventListener("input", function () {
+    var clean = idIn.value.replace(/[^0-9]/g, "");
+    if (clean !== idIn.value) idIn.value = clean;
+    render();
+  });
+  // Charges change through the form's dropdowns, the leniency box, Clear Form and loading a
+  // saved record, so re-check on any form change and on a light timer.
+  document.addEventListener("change", render, true);
+  document.addEventListener("input", render, true);
+  setInterval(function () { if (document.body.classList.contains("page-generator")) render(); }, 700);
+  // Clear Form (second click) also clears the Character ID.
+  var clearBtn = document.getElementById("btn-clear");
+  if (clearBtn) clearBtn.addEventListener("click", function () {
+    setTimeout(function () {
+      if (!clearBtn.classList.contains("confirming") && !document.getElementById("in-primary-infraction").value) { idIn.value = ""; render(); }
+    }, 60);
+  });
+  render();
 })();
 </script>
 
