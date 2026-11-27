@@ -3164,8 +3164,20 @@
         <select id="pk-insurance">
           <option>Insured</option>
           <option>Uninsured</option>
-          <option>Expired</option>
         </select>
+      </div>
+      <div class="field full" id="pk-insurance-expired-row" style="display:none">
+        <label>Insurance Expiration <span style="font-weight:400">(shown on report as "Uninsured (Expired: DATE TIME)")</span></label>
+        <div class="grid">
+          <div class="field">
+            <label for="pk-insurance-expired-date">Expired Date</label>
+            <input type="text" id="pk-insurance-expired-date" placeholder="e.g. 23/MAR/2026">
+          </div>
+          <div class="field">
+            <label for="pk-insurance-expired-time">Expired Time</label>
+            <input type="text" id="pk-insurance-expired-time" placeholder="e.g. 18:13">
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -11037,6 +11049,13 @@
     pkDistrictNote.classList.remove("visible");
   });
 
+  // ---------- Insurance expiration (shown only for Uninsured) ----------
+  function pkSyncInsurance() {
+    pkEl("pk-insurance-expired-row").style.display = pkEl("pk-insurance").value === "Uninsured" ? "flex" : "none";
+  }
+  pkEl("pk-insurance").addEventListener("change", pkSyncInsurance);
+  pkSyncInsurance();
+
   // ---------- Form data ----------
   function pkSnapshot() {
     var snap = {};
@@ -11067,6 +11086,9 @@
       officerName: g("pk-officer-name"), rank: g("pk-officer-rank"), badge: g("pk-officer-badge"),
       vehicle: g("pk-vehicle"), plate: g("pk-plate"), owner: g("pk-owner"),
       registration: g("pk-registration"), insurance: g("pk-insurance"),
+      insuranceText: g("pk-insurance") === "Uninsured"
+        ? "Uninsured (Expired: " + g("pk-insurance-expired-date") + " " + g("pk-insurance-expired-time") + ")"
+        : g("pk-insurance"),
       district: g("pk-district"), street: g("pk-street"),
       photo: pkPhotoUrl(g("pk-photo-link")),
       charges: charges,
@@ -11108,7 +11130,7 @@
         '<td style="' + TD + 'width:50%">' + ST + 'C. REGISTERED OWNER:</strong> ' + e(d.owner) + '</td>' +
         '<td style="' + TD + 'width:50%">' + ST + 'D. REGISTRATION:</strong> ' + e(d.registration) + '</td>' +
       '</tr><tr>' +
-        '<td colspan="3" style="' + TD + 'width:50%">' + ST + 'E. INSURANCE:</strong> ' + e(d.insurance) + '</td>' +
+        '<td colspan="3" style="' + TD + 'width:50%">' + ST + 'E. INSURANCE:</strong> ' + e(d.insuranceText) + '</td>' +
       '</tr></tbody></table></td></tr>' +
       SEC + H3 + '4. LOCATION OF CITATION</h3>' + TBL + '<tr>' +
         '<td style="' + TD + 'width:50%">' + ST + 'A. DISTRICT:</strong> ' + e(d.district) + '</td>' +
@@ -11299,6 +11321,7 @@
     clearTimeout(pkClearTimer);
     pkResetClearBtn();
     pkDefaults.forEach(function (d) { d.el.value = d.value; d.el.checked = d.checked; });
+    pkSyncInsurance();
     pkSyncCharges();
     pkSyncViolLabel();
     pkEl("pk-ticket-shell").classList.remove("visible");
@@ -11324,6 +11347,10 @@
       if (!el || !pkEl("parking-page").contains(el)) return;
       if (el.type === "checkbox") el.checked = !!snap[id]; else el.value = snap[id];
     });
+    // "Expired" was dropped from the insurance list; older tickets load as Uninsured.
+    if (pkEl("pk-insurance").value !== snap["pk-insurance"] && snap["pk-insurance"] === "Expired") pkEl("pk-insurance").value = "Uninsured";
+    if (!pkEl("pk-insurance").value) pkEl("pk-insurance").value = "Insured";
+    pkSyncInsurance();
     pkSyncCharges();
     pkSyncViolLabel();
     pkDistrictAuto = false;
