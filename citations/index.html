@@ -5683,6 +5683,16 @@
     input.insertAdjacentElement("afterend", panel);
 
     var activeIndex = -1;
+    // Set while a pick re-announces the value to the rest of the form, so that
+    // "input" event doesn't reopen the list we just closed.
+    var picking = false;
+    function pick(value) {
+      input.value = value;
+      closePanel();
+      picking = true;
+      try { input.dispatchEvent(new Event("input", { bubbles: true })); }
+      finally { picking = false; }
+    }
 
     function render(list, sugg) {
       panel.innerHTML = "";
@@ -5718,14 +5728,13 @@
       item.textContent = opt;
       item.addEventListener("mousedown", function (e) {
         e.preventDefault();
-        input.value = opt;
-        closePanel();
-        input.dispatchEvent(new Event("input", { bubbles: true }));
+        pick(opt);
       });
       return item;
     }
 
     function filterAndRender() {
+      if (picking) return;
       var q = input.value.trim().toLowerCase();
       var list = q ? options.filter(function (o) { return o.toLowerCase().includes(q); }) : options;
       var sugg = input._suggest ? input._suggest().filter(function (o) { return !q || o.toLowerCase().includes(q); }) : [];
@@ -5761,9 +5770,7 @@
       } else if (e.key === "Enter") {
         if (activeIndex >= 0 && items[activeIndex]) {
           e.preventDefault();
-          input.value = items[activeIndex].textContent;
-          closePanel();
-          input.dispatchEvent(new Event("input", { bubbles: true }));
+          pick(items[activeIndex].textContent);
         } else {
           closePanel();
         }
