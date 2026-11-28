@@ -2,7 +2,7 @@
 // GET               -> { users: [...] }
 // POST { action, username }
 //   approve | deny | disable | enable | make-admin | remove-admin | reset | delete
-//   set-preset | reset-presets | reset-leaderboard
+//   set-preset | reset-presets | reset-leaderboard | set-carryover { amount }
 
 import { json, hashPassword, tempPassword } from "../lib/auth.js";
 import { db, ensureSchema, getUser, publicUser } from "../lib/db.js";
@@ -92,7 +92,16 @@ export async function POST(request) {
 
       case "reset-leaderboard": {
         const r = await sql`UPDATE reports SET excluded = TRUE WHERE user_id = ${target.id} AND NOT excluded RETURNING id`;
+        // Clearing the board starts them from zero, so the all-time carry-over goes too.
+        await sql`UPDATE users SET alltime_carryover = 0 WHERE id = ${target.id} AND alltime_carryover <> 0`;
         return json({ ok: true, message: `Cleared ${r.length} leaderboard ${r.length === 1 ? "report" : "reports"} for ${target.display_name}. Reports they write from now on will count.` });
+      }
+
+      case "set-carryover": {
+        const amt = Math.round(Number(String(b.amount ?? "").replace(/[$,\s]/g, "")));
+        if (!Number.isFinite(amt) || amt < 0 || amt > 1000000000) return json({ error: "Enter a dollar amount from 0 up." }, 400);
+        await sql`UPDATE users SET alltime_carryover = ${amt} WHERE id = ${target.id}`;
+        return json({ ok: true, message: amt ? `${target.display_name}'s all-time carry-over is now $${amt.toLocaleString("en-US")}.` : `Removed ${target.display_name}'s all-time carry-over.` });
       }
 
       case "reset-presets":

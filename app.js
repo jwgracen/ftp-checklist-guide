@@ -104,6 +104,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Nov 2026", text: "The All time Leaderboard can now include fines issued before the hub (a carry-over set by an admin). Daily, weekly and monthly boards only count reports." },
     { date: "Nov 2026", text: "Citation Generator: a Fine command box under Citation options. Type the Character ID and copy the ready /fine line for each charge." },
     { date: "Nov 2026", text: "Citation Generator: a Citation options box on the left with a one click copy of the pay or contest line for the driver." },
     { date: "Nov 2026", text: "The daily Leaderboard now runs on Eastern time, so it resets at midnight IRL instead of midnight server time." },
@@ -890,7 +891,7 @@
             <td><div class="lb-officer">${officerCell(r)}</div>
               <div class="lb-bar"><i style="width:${Math.max(2, (lbValue(r) / lead) * 100).toFixed(1)}%"></i></div></td>
             <td class="num">${num(r.fines)}</td>
-            <td class="num strong">${usd(r.total)}</td>
+            <td class="num strong">${usd(r.total)}${r.carry ? `<small title="Fines issued before the hub, carried over to the All time board">incl. ${usd(r.carry)} carried over</small>` : ""}</td>
             <td class="num hide-sm">${num(r.reports)}${r.parking ? `<small>${num(r.parking)} parking</small>` : ""}</td>
             <td class="num hide-sm">${usd(r.avg)}</td>
             <td class="hide-md">${r.topCharge ? `<span class="charge" title="${esc(r.topCharge.code)}">${esc(r.topCharge.code.replace(/\.\s.*$/, ""))}</span><small>${esc(r.topCharge.code.replace(/^[^.]*\.\s*/, ""))} · ${r.topCharge.n}×</small>` : "–"}</td>
@@ -922,7 +923,7 @@
           <div class="lb-kpi"><span>Fines issued</span><b>${usd(t.total)}</b>${delta(t.total, p && p.total, true)}</div>
           <div class="lb-kpi"><span>Fines written</span><b>${num(t.fines)}</b>${delta(t.fines, p && p.fines)}</div>
           <div class="lb-kpi"><span>Reports</span><b>${num(t.reports)}</b>${delta(t.reports, p && p.reports)}</div>
-          <div class="lb-kpi"><span>Officers on the board</span><b>${num(t.officers)}<small> of ${num(t.roster)}</small></b><div class="kpi-delta">${t.fines ? "Avg " + usd(t.total / t.fines) + " per fine" : "&nbsp;"}</div></div>
+          <div class="lb-kpi"><span>Officers on the board</span><b>${num(t.officers)}<small> of ${num(t.roster)}</small></b><div class="kpi-delta">${t.fines ? "Avg " + usd((t.reportTotal != null ? t.reportTotal : t.total) / t.fines) + " per fine" : "&nbsp;"}</div></div>
         </div>
         ${lbStanding()}
         ${d.rows.length ? podium(d.rows) + lbTable(d.rows) : `
@@ -934,7 +935,7 @@
           </section>`}
         ${d.idle.length ? `<section class="lb-idle"><div class="lb-idle-head">No reports ${d.isCurrent ? esc(LB_UNIT[d.period]) : "in this period"} <em>${d.idle.length}</em></div>
           <div class="lb-idle-list">${d.idle.map((r) => `<span class="idle-chip${r.me ? " is-me" : ""}"><span class="avatar sm">${esc(initials(r.name))}</span>${esc(r.name)}</span>`).join("")}</div></section>` : ""}
-        <p class="lb-foot">Updated ${esc(agoText(d.generatedAt))}. Counts every citation and parking ticket generated in the Citation Generator, by the stop's date and time (server time). ${d.period === "day" ? "Days follow the real-life day in Eastern time, so reports after server midnight still count for today. " : ""}Editing or deleting a report there updates the board.</p>`;
+        <p class="lb-foot">Updated ${esc(agoText(d.generatedAt))}. Counts every citation and parking ticket generated in the Citation Generator, by the stop's date and time (server time). ${d.period === "all" && t.carry ? `All time totals include ${usd(t.carry)} carried over from before the hub. ` : ""}${d.period === "day" ? "Days follow the real-life day in Eastern time, so reports after server midnight still count for today. " : ""}Editing or deleting a report there updates the board.</p>`;
     }
 
     app.innerHTML = `
@@ -1428,6 +1429,7 @@
       else acts.push(`<button class="btn sm" data-admin="make-admin" data-user="${esc(u.username)}">Make admin</button>`);
       if (u.presetGroup) acts.push(`<button class="btn sm" data-admin="reset-presets" data-user="${esc(u.username)}">Reset presets</button>`);
       acts.push(`<button class="btn sm" data-admin="reset-leaderboard" data-user="${esc(u.username)}">Clear leaderboard</button>`);
+      acts.push(`<button class="btn sm" data-admin="set-carryover" data-user="${esc(u.username)}" data-carry="${u.carryover || 0}" title="Dollars issued before the hub, added to their All time total">${u.carryover ? "Carry-over " + usd(u.carryover) : "Set carry-over"}</button>`);
       if (!isMe) acts.push(`<button class="btn sm" data-admin="reset" data-user="${esc(u.username)}">Reset password</button>`);
       if (!isMe && u.status === "approved") acts.push(`<button class="btn sm" data-admin="disable" data-user="${esc(u.username)}">Disable</button>`);
       if (u.status === "disabled") acts.push(`<button class="btn sm" data-admin="enable" data-user="${esc(u.username)}">Enable</button>`);
@@ -1468,12 +1470,12 @@
     "remove-admin": (u) => `Remove admin access from ${u}?`,
     "make-admin": (u) => `Give ${u} admin access? Admins can approve and remove accounts.`,
     "reset-presets": (u) => `Unlock every used preset for ${u} on every topic?`,
-    "reset-leaderboard": (u) => `Clear ${u}'s leaderboard? Every report they've synced so far stops counting. Their reports in the Citation Generator aren't touched, and new reports they write will count.`,
+    "reset-leaderboard": (u) => `Clear ${u}'s leaderboard? Every report they've synced so far stops counting. Their all-time carry-over is removed too. Their reports in the Citation Generator aren't touched, and new reports they write will count.`,
   };
 
-  async function adminAction(action, username) {
+  async function adminAction(action, username, extra) {
     if (CONFIRM[action] && !window.confirm(CONFIRM[action](username))) return;
-    const r = await postJSON("/api/admin", { action, username });
+    const r = await postJSON("/api/admin", Object.assign({ action, username }, extra || {}));
     adminNotice = r.ok
       ? { text: r.body.message, ok: true, temp: r.body.tempPassword || null }
       : { text: r.body.error || "Something went wrong.", ok: false };
@@ -1621,6 +1623,11 @@
       return;
     }
     const adm = e.target.closest("[data-admin]");
+    if (adm && adm.dataset.admin === "set-carryover") {
+      const v = window.prompt(`All-time carry-over for ${adm.dataset.user}: dollars issued before the hub. It's added to their All time leaderboard total only, and new reports add on top. Enter 0 to remove it.`, adm.dataset.carry || "0");
+      if (v !== null) adminAction("set-carryover", adm.dataset.user, { amount: v });
+      return;
+    }
     if (adm) { adminAction(adm.dataset.admin, adm.dataset.user); return; }
     const cp = e.target.closest("[data-copy]");
     if (cp) { await copy(cp.dataset.copy); showToast("Password copied"); return; }

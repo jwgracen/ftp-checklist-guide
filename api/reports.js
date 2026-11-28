@@ -125,6 +125,7 @@ async function standings(sql, range) {
   const s = range.start.toISOString(), e = range.end.toISOString();
   const rows = await sql`
     SELECT u.id, u.username, u.display_name, u.officer_name, u.officer_rank, u.officer_callsign,
+           COALESCE(u.alltime_carryover, 0)::float8 AS carry,
            COALESCE(SUM(r.fines_count), 0)::int AS fines,
            COALESCE(SUM(r.fines_total), 0)::float8 AS total,
            COUNT(r.id)::int AS reports,
@@ -141,7 +142,7 @@ async function standings(sql, range) {
 function rankRows(rows, metric) {
   const key = metric === "fines" ? "fines" : "total";
   const other = key === "fines" ? "total" : "fines";
-  const active = rows.filter((r) => r.reports > 0);
+  const active = rows.filter((r) => r.reports > 0 || r.carry > 0);
   active.sort((a, b) => b[key] - a[key] || b[other] - a[other] || b.reports - a.reports || String(a.display_name).localeCompare(String(b.display_name)));
   // Ties share a position (1, 2, 2, 4).
   let pos = 0;
@@ -174,6 +175,12 @@ export async function GET(request) {
       const prev = previousRange(period, offset);
 
       const [cur, before] = await Promise.all([standings(sql, range), prev ? standings(sql, prev) : Promise.resolve(null)]);
+      // The all-time carry-over (dollars from before the hub) only counts on the All time board.
+      cur.forEach((r) => {
+        r.reportTotal = r.total;
+        if (period === "all" && r.carry > 0) r.total += r.carry; else r.carry = 0;
+      });
+      if (before) before.forEach((r) => { r.reportTotal = r.total; r.carry = 0; });
       const ranked = rankRows(cur, metric);
       const prevPos = new Map();
       if (before) rankRows(before, metric).forEach((r) => prevPos.set(r.id, r.pos));
@@ -202,7 +209,8 @@ export async function GET(request) {
         reports: r.reports,
         parking: r.parking,
         impounds: r.impounds,
-        avg: r.fines ? Math.round(r.total / r.fines) : 0,
+        avg: r.fines ? Math.round(r.reportTotal / r.fines) : 0,
+        carry: r.carry || 0,
         topCharge: topCharge.get(r.id) || null,
         lastAt: r.last_at,
         pos: r.pos || null,
@@ -213,7 +221,7 @@ export async function GET(request) {
       const idle = cur.filter((r) => r.reports === 0)
         .sort((a, b) => String(a.officer_name || a.display_name).localeCompare(String(b.officer_name || b.display_name)))
         .map(shape);
-      const totals = ranked.reduce((t, r) => ({ fines: t.fines + r.fines, total: t.total + r.total, reports: t.reports + r.reports }), { fines: 0, total: 0, reports: 0 });
+      const totals = ranked.reduce((t, r) => ({ fines: t.fines + r.fines, total: t.total + r.total, reportTotal: t.reportTotal + r.reportTotal, carry: t.carry + r.carry, reports: t.reports + r.reports }), { fines: 0, total: 0, reportTotal: 0, carry: 0, reports: 0 });
       totals.officers = ranked.length;
       totals.roster = cur.length;
       let prevTotals = null;
