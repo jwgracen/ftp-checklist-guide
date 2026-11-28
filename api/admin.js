@@ -100,8 +100,8 @@ export async function POST(request) {
       case "set-carryover": {
         const amt = Math.round(Number(String(b.amount ?? "").replace(/[$,\s]/g, "")));
         if (!Number.isFinite(amt) || amt < 0 || amt > 1000000000) return json({ error: "Enter a dollar amount from 0 up." }, 400);
-        await sql`UPDATE users SET alltime_carryover = ${amt} WHERE id = ${target.id}`;
-        return json({ ok: true, message: amt ? `${target.display_name}'s all-time carry-over is now $${amt.toLocaleString("en-US")}.` : `Removed ${target.display_name}'s all-time carry-over.` });
+        await sql`UPDATE users SET alltime_carryover = ${amt}, alltime_carryover_at = NOW() WHERE id = ${target.id}`;
+        return json({ ok: true, message: amt ? `${target.display_name}'s all-time total is now set to $${amt.toLocaleString("en-US")}.` : `Removed ${target.display_name}'s all-time carry-over.` });
       }
 
       case "reset-presets":

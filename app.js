@@ -104,7 +104,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
-    { date: "Nov 2026", text: "The All time Leaderboard can now include fines issued before the hub (a carry-over set by an admin). Daily, weekly and monthly boards only count reports." },
+    { date: "Nov 2026", text: "The All time Leaderboard can start from an officer's full total set by an admin, with new reports adding on top. Daily, weekly and monthly boards only count reports." },
     { date: "Nov 2026", text: "Citation Generator: a Fine command box under Citation options. Type the Character ID and copy the ready /fine line for each charge." },
     { date: "Nov 2026", text: "Citation Generator: a Citation options box on the left with a one click copy of the pay or contest line for the driver." },
     { date: "Nov 2026", text: "The daily Leaderboard now runs on Eastern time, so it resets at midnight IRL instead of midnight server time." },
@@ -891,7 +891,7 @@
             <td><div class="lb-officer">${officerCell(r)}</div>
               <div class="lb-bar"><i style="width:${Math.max(2, (lbValue(r) / lead) * 100).toFixed(1)}%"></i></div></td>
             <td class="num">${num(r.fines)}</td>
-            <td class="num strong">${usd(r.total)}${r.carry ? `<small title="Fines issued before the hub, carried over to the All time board">incl. ${usd(r.carry)} carried over</small>` : ""}</td>
+            <td class="num strong">${usd(r.total)}${r.carry ? `<small title="Starting total set by an admin. Reports filed after it add on top.">from ${usd(r.carry)} starting total</small>` : ""}</td>
             <td class="num hide-sm">${num(r.reports)}${r.parking ? `<small>${num(r.parking)} parking</small>` : ""}</td>
             <td class="num hide-sm">${usd(r.avg)}</td>
             <td class="hide-md">${r.topCharge ? `<span class="charge" title="${esc(r.topCharge.code)}">${esc(r.topCharge.code.replace(/\.\s.*$/, ""))}</span><small>${esc(r.topCharge.code.replace(/^[^.]*\.\s*/, ""))} · ${r.topCharge.n}×</small>` : "–"}</td>
@@ -935,7 +935,7 @@
           </section>`}
         ${d.idle.length ? `<section class="lb-idle"><div class="lb-idle-head">No reports ${d.isCurrent ? esc(LB_UNIT[d.period]) : "in this period"} <em>${d.idle.length}</em></div>
           <div class="lb-idle-list">${d.idle.map((r) => `<span class="idle-chip${r.me ? " is-me" : ""}"><span class="avatar sm">${esc(initials(r.name))}</span>${esc(r.name)}</span>`).join("")}</div></section>` : ""}
-        <p class="lb-foot">Updated ${esc(agoText(d.generatedAt))}. Counts every citation and parking ticket generated in the Citation Generator, by the stop's date and time (server time). ${d.period === "all" && t.carry ? `All time totals include ${usd(t.carry)} carried over from before the hub. ` : ""}${d.period === "day" ? "Days follow the real-life day in Eastern time, so reports after server midnight still count for today. " : ""}Editing or deleting a report there updates the board.</p>`;
+        <p class="lb-foot">Updated ${esc(agoText(d.generatedAt))}. Counts every citation and parking ticket generated in the Citation Generator, by the stop's date and time (server time). ${d.period === "all" && t.carry ? `All time includes officers' starting totals (everything up to when the total was set); reports filed after that add on top. ` : ""}${d.period === "day" ? "Days follow the real-life day in Eastern time, so reports after server midnight still count for today. " : ""}Editing or deleting a report there updates the board.</p>`;
     }
 
     app.innerHTML = `
@@ -1429,7 +1429,7 @@
       else acts.push(`<button class="btn sm" data-admin="make-admin" data-user="${esc(u.username)}">Make admin</button>`);
       if (u.presetGroup) acts.push(`<button class="btn sm" data-admin="reset-presets" data-user="${esc(u.username)}">Reset presets</button>`);
       acts.push(`<button class="btn sm" data-admin="reset-leaderboard" data-user="${esc(u.username)}">Clear leaderboard</button>`);
-      acts.push(`<button class="btn sm" data-admin="set-carryover" data-user="${esc(u.username)}" data-carry="${u.carryover || 0}" title="Dollars issued before the hub, added to their All time total">${u.carryover ? "Carry-over " + usd(u.carryover) : "Set carry-over"}</button>`);
+      acts.push(`<button class="btn sm" data-admin="set-carryover" data-user="${esc(u.username)}" data-carry="${u.carryover || 0}" title="Their all-time total as of now; later reports add on top">${u.carryover ? "All-time total " + usd(u.carryover) : "Set all-time total"}</button>`);
       if (!isMe) acts.push(`<button class="btn sm" data-admin="reset" data-user="${esc(u.username)}">Reset password</button>`);
       if (!isMe && u.status === "approved") acts.push(`<button class="btn sm" data-admin="disable" data-user="${esc(u.username)}">Disable</button>`);
       if (u.status === "disabled") acts.push(`<button class="btn sm" data-admin="enable" data-user="${esc(u.username)}">Enable</button>`);
@@ -1624,7 +1624,7 @@
     }
     const adm = e.target.closest("[data-admin]");
     if (adm && adm.dataset.admin === "set-carryover") {
-      const v = window.prompt(`All-time carry-over for ${adm.dataset.user}: dollars issued before the hub. It's added to their All time leaderboard total only, and new reports add on top. Enter 0 to remove it.`, adm.dataset.carry || "0");
+      const v = window.prompt(`All-time total for ${adm.dataset.user} as of right now, including reports already on the board. Reports filed after this add on top. Only the All time board uses it. Enter 0 to remove it.`, adm.dataset.carry || "0");
       if (v !== null) adminAction("set-carryover", adm.dataset.user, { amount: v });
       return;
     }

@@ -128,6 +128,7 @@ async function standings(sql, range) {
            COALESCE(u.alltime_carryover, 0)::float8 AS carry,
            COALESCE(SUM(r.fines_count), 0)::int AS fines,
            COALESCE(SUM(r.fines_total), 0)::float8 AS total,
+           COALESCE(SUM(r.fines_total) FILTER (WHERE u.alltime_carryover_at IS NULL OR r.stop_at > u.alltime_carryover_at), 0)::float8 AS total_after,
            COUNT(r.id)::int AS reports,
            COUNT(r.id) FILTER (WHERE r.kind = 'parking')::int AS parking,
            COUNT(r.id) FILTER (WHERE r.impound)::int AS impounds,
@@ -178,7 +179,8 @@ export async function GET(request) {
       // The all-time carry-over (dollars from before the hub) only counts on the All time board.
       cur.forEach((r) => {
         r.reportTotal = r.total;
-        if (period === "all" && r.carry > 0) r.total += r.carry; else r.carry = 0;
+        // The carry-over already holds every report up to its cutoff, so add only later ones.
+        if (period === "all" && r.carry > 0) r.total = r.carry + r.total_after; else r.carry = 0;
       });
       if (before) before.forEach((r) => { r.reportTotal = r.total; r.carry = 0; });
       const ranked = rankRows(cur, metric);
