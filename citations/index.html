@@ -354,44 +354,68 @@
   .susp-line code { color: var(--text); font-family: inherit; font-weight: 600; }
   .susp-line button { padding: .3rem .7rem; font-size: .8rem; }
 
-  /* ---- Penalty cheat sheet (side panel on the citation generator) ---- */
+  /* ---- Penalty cheat sheet (floating card on the citation generator) ----
+     It never resizes the form. When there's room (body.cheat-docked, set by cheatDock()),
+     the form is centred between the left column and a reserved right column, the same
+     whether the card is open or closed. Without room the card floats over the right edge. */
   .cheat-panel, .cheat-tab { display: none; }
-  body.page-generator .cheat-tab { display: block; }
+  body.page-generator .cheat-tab { display: inline-flex; }
   body.page-generator.cheat-open .cheat-tab { display: none; }
   body.page-generator.cheat-open .cheat-panel { display: flex; }
   .cheat-tab {
-    position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 40;
-    writing-mode: vertical-rl; padding: .9rem .5rem; font-size: .8rem; font-weight: 600;
-    border-radius: var(--radius-md) 0 0 var(--radius-md); letter-spacing: .04em;
+    position: fixed; right: 1rem; top: calc(var(--nav-h) + 1.75rem); z-index: 40;
+    align-items: center; gap: .45rem; padding: .55rem .85rem; font-size: .8rem; font-weight: 600;
+    border-radius: 10px; letter-spacing: .01em;
   }
-  .cheat-tab:hover { transform: translateY(-50%); }
+  .cheat-tab svg { width: 14px; height: 14px; color: var(--hub-tool, var(--accent)); }
+  .cheat-tab:hover { transform: none; }
   .cheat-panel {
-    position: fixed; top: var(--nav-h); right: 0; bottom: 0; width: 340px; z-index: 40;
-    flex-direction: column; background: var(--panel); border-left: 1px solid var(--border);
-    box-shadow: -8px 0 24px rgba(0,0,0,0.25);
+    position: fixed; right: 1rem; top: calc(var(--nav-h) + 1.75rem); width: 280px; z-index: 40;
+    max-height: calc(100vh - var(--nav-h) - 2.5rem); box-sizing: border-box;
+    flex-direction: column; background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: var(--shadow-panel); overflow: hidden;
   }
-  .cheat-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .85rem 1rem; border-bottom: 1px solid var(--border); }
-  .cheat-head h2 { margin: 0; font-size: 1rem; }
-  .cheat-close { padding: .15rem .6rem; font-size: 1.1rem; line-height: 1.2; }
-  .cheat-body { overflow-y: auto; padding: .9rem 1rem 1.5rem; }
-  .cheat-note {
-    font-size: .78rem; color: var(--text); background: var(--accent-soft);
-    border: 1px solid var(--accent); border-radius: var(--radius-sm); padding: .55rem .7rem; margin-bottom: .9rem;
+  body:not(.cheat-docked) .cheat-panel { box-shadow: 0 18px 48px rgba(0,0,0,0.55); }
+  .cheat-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem .85rem .55rem; }
+  .cheat-head h2 { margin: 0; font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--hub-tool, var(--accent)); }
+  .cheat-head h2::before { display: none !important; }
+  button.cheat-close {
+    padding: 0; width: 26px; height: 26px; border-radius: 8px; font-size: 1rem; line-height: 1;
+    background: rgba(255,255,255,0.05) !important; color: var(--muted) !important; border: 1px solid rgba(255,255,255,0.1) !important; box-shadow: none !important;
   }
-  .cheat-card { margin-bottom: 1.1rem; }
-  .cheat-card h3 { font-size: .88rem; margin: 0 0 .1rem; }
-  .cheat-card .cheat-role { font-size: .72rem; color: var(--muted); margin-bottom: .45rem; text-transform: uppercase; letter-spacing: .05em; }
-  .cheat-table { width: 100%; border-collapse: collapse; font-size: .78rem; }
-  .cheat-table th { text-align: left; color: var(--muted); font-weight: 600; padding: .3rem .4rem; border-bottom: 1px solid var(--border); }
-  .cheat-table td { padding: .4rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-  .cheat-table tr.cheat-hit td { background: var(--accent-soft); font-weight: 600; }
-  .cheat-table .cheat-none { color: var(--muted); }
-  .cheat-empty { font-size: .85rem; color: var(--muted); }
-  .cheat-sub { font-size: .75rem; color: var(--muted); margin-top: .4rem; }
+  button.cheat-close:hover { color: var(--text) !important; background: rgba(255,255,255,0.1) !important; }
+  .cheat-body { overflow-y: auto; padding: 0 .85rem .85rem; display: flex; flex-direction: column; gap: .7rem; }
+  .cheat-note { margin: 0; font-size: .72rem; line-height: 1.45; color: var(--muted); }
+  .cheat-card { border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,0.025); overflow: hidden; }
+  .cheat-card-head { display: flex; align-items: baseline; gap: .45rem; padding: .55rem .65rem .45rem; }
+  .cheat-role {
+    flex: none; font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: .12rem .4rem; border-radius: 999px; color: var(--hub-tool, var(--accent)); background: rgba(var(--hub-tool-rgb, 62,224,138),0.12);
+  }
+  .cheat-name { min-width: 0; }
+  .cheat-name strong { display: block; font-size: .84rem; font-weight: 600; line-height: 1.25; }
+  .cheat-name small { display: block; font-size: .7rem; color: var(--muted); margin-top: .05rem; }
+  .cheat-rows { display: flex; flex-direction: column; }
+  .cheat-row {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .15rem .5rem;
+    padding: .4rem .65rem; border-top: 1px solid var(--border); font-size: .78rem;
+  }
+  .cheat-row .cr-label { color: var(--muted); }
+  .cheat-row .cr-fine { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cheat-row .cr-extra { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3rem; }
+  .cheat-chip { font-size: .66rem; font-weight: 600; padding: .08rem .4rem; border-radius: 999px; background: rgba(251,191,36,0.12); color: #fbbf24; }
+  .cheat-row.cheat-hit { background: rgba(var(--hub-tool-rgb, 62,224,138),0.1); box-shadow: inset 3px 0 0 var(--hub-tool, var(--accent)); }
+  .cheat-row.cheat-hit .cr-label { color: var(--text); font-weight: 600; }
+  .cheat-sub { padding: .45rem .65rem .55rem; border-top: 1px solid var(--border); font-size: .74rem; line-height: 1.45; color: var(--muted); }
+  .cheat-empty { font-size: .8rem; color: var(--muted); line-height: 1.45; }
   @media (min-width: 1001px) {
-    body.page-generator.cheat-open .wrap { margin-right: calc(340px + max(0px, (100vw - 340px - var(--page-width)) / 2)); }
+    /* Docked: reserve a 296px right column so opening the card changes nothing. */
+    body.page-generator.cheat-docked .wrap {
+      margin-left: calc(266px + max(0px, (100vw - 266px - 296px - var(--page-width)) / 2));
+      margin-right: calc(296px + max(0px, (100vw - 266px - 296px - var(--page-width)) / 2));
+    }
   }
-  @media (max-width: 1000px) { .cheat-panel { width: min(340px, 92vw); } }
+  @media (max-width: 1000px) { .cheat-panel { width: min(300px, calc(100vw - 2rem)); } }
   .actions {
     display: flex;
     gap: .75rem;
@@ -2362,14 +2386,14 @@
   </div>
 </section>
 
-<button type="button" class="secondary cheat-tab" id="cheat-tab" aria-controls="cheat-panel" aria-expanded="false">Penalty Cheat Sheet</button>
+<button type="button" class="secondary cheat-tab" id="cheat-tab" aria-controls="cheat-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg>Penalty Cheat Sheet</button>
 <aside class="cheat-panel" id="cheat-panel" aria-label="Penalty cheat sheet">
   <div class="cheat-head">
     <h2>Penalty Cheat Sheet</h2>
     <button type="button" class="secondary cheat-close" id="cheat-close" aria-label="Close cheat sheet">&times;</button>
   </div>
   <div class="cheat-body">
-    <div class="cheat-note"><strong>Discretionary guidance only.</strong> Nothing here is applied automatically. Impound and suspension are your call at any offense number, and you can cite without either.</div>
+    <p class="cheat-note">Guidance only, nothing is applied automatically. Impound and suspension are your call at any offense, and you can cite without either.</p>
     <div id="cheat-content"></div>
   </div>
 </aside>
@@ -4039,6 +4063,7 @@
     root.style.setProperty("--radius-pill", c.pill);
 
     root.style.setProperty("--page-width", WIDTHS[settings.width] || WIDTHS.standard);
+    if (window.lspdCheatDock) window.lspdCheatDock();
     root.setAttribute("data-reduce-motion", settings.reduceMotion ? "true" : "false");
 
     syncControls();
@@ -5205,24 +5230,35 @@
   function cheatMoney(n) { return "$" + n.toLocaleString("en-US"); }
   function cheatDays(n) { return n ? n + (n === 1 ? " day" : " days") : '<span class="cheat-none">None</span>'; }
 
+  function cheatTierLabel(l) {
+    if (/^1st & Consecutive$/i.test(l)) return "Every offense";
+    return l.replace(/ Offense$/i, "").replace(/ & Consecutive$/i, "+");
+  }
+  function cheatHead(code, role) {
+    var m = /^([^.]+\.)\s*(.*)$/.exec(code) || [null, "", code];
+    return '<div class="cheat-card-head"><span class="cheat-role">' + role + '</span><div class="cheat-name"><strong>' +
+      escHtml(m[2] || code) + "</strong>" + (m[1] ? "<small>" + escHtml(m[1].replace(/\.$/, "")) + "</small>" : "") + "</div></div>";
+  }
   function cheatCard(prefix, role) {
     var key = document.getElementById("in-" + prefix + "-infraction").value;
     if (!key) return "";
     if (prefix === "primary" && leniencyActive()) {
-      return '<div class="cheat-card"><h3>' + escHtml(LENIENCY_META.code) + '</h3><div class="cheat-role">' + role + ' · Leniency</div>' +
-        '<div class="cheat-sub">Cited down from Excessive Speeding, so it is not in the offense table. Fine range: ' +
+      return '<div class="cheat-card">' + cheatHead(LENIENCY_META.code, role + " · Leniency") +
+        '<div class="cheat-sub">Cited down from Excessive Speeding, so there is no offense table. Fine range: ' +
         escHtml(LENIENCY_META.fineOptions.join(", ")) + ".</div></div>";
     }
     var tiers = CHEAT_SHEET[key];
     if (!tiers) return "";
     var fineSel = INFRACTION_META[key].fineType === "fixed" ? tiers[0].fine : parseMoney(val("in-" + prefix + "-fine"));
     var rows = tiers.map(function (t) {
-      return '<tr' + (t.fine === fineSel ? ' class="cheat-hit"' : "") + "><td>" + t.label + "</td><td>" + cheatMoney(t.fine) +
-        "</td><td>" + cheatDays(t.imp) + "</td><td>" + cheatDays(t.sus) + "</td></tr>";
+      var extra = (t.imp ? '<span class="cheat-chip">Impound ' + t.imp + "d</span>" : "") +
+        (t.sus ? '<span class="cheat-chip">Suspend ' + t.sus + "d</span>" : "");
+      return '<div class="cheat-row' + (t.fine === fineSel ? " cheat-hit" : "") + '" title="' + escHtml(t.label) + ": " + cheatMoney(t.fine) +
+        ", impound " + (t.imp ? t.imp + " days" : "none") + ", suspension " + (t.sus ? t.sus + " days" : "none") + '">' +
+        '<span class="cr-label">' + escHtml(cheatTierLabel(t.label)) + '</span><span class="cr-fine">' + cheatMoney(t.fine) + "</span>" +
+        (extra ? '<span class="cr-extra">' + extra + "</span>" : "") + "</div>";
     }).join("");
-    return '<div class="cheat-card"><h3>' + escHtml(INFRACTION_META[key].code) + '</h3><div class="cheat-role">' + role + "</div>" +
-      '<table class="cheat-table"><thead><tr><th>Offense</th><th>Fine</th><th>Impound</th><th>Suspend</th></tr></thead><tbody>' + rows + "</tbody></table>" +
-      '<div class="cheat-sub">Highlighted row matches the fine currently selected.</div></div>';
+    return '<div class="cheat-card">' + cheatHead(INFRACTION_META[key].code, role) + '<div class="cheat-rows">' + rows + "</div></div>";
   }
 
   function cheatRender() {
@@ -5239,6 +5275,15 @@
   function cheatAutoOpen() {
     cheatSetOpen(!!(document.getElementById("in-primary-infraction").value || document.getElementById("in-secondary-infraction").value));
   }
+  // Dock the card in a reserved right column only when the form still gets its full width.
+  function cheatDock() {
+    var w = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--page-width")) || 980;
+    document.body.classList.toggle("cheat-docked", window.innerWidth >= 266 + 296 + w);
+  }
+  window.lspdCheatDock = cheatDock;
+  window.addEventListener("resize", cheatDock);
+  cheatDock();
+  setTimeout(cheatDock, 0);
   document.getElementById("cheat-tab").addEventListener("click", function () { cheatSetOpen(true); });
   document.getElementById("cheat-close").addEventListener("click", function () { cheatSetOpen(false); });
 
