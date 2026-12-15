@@ -5,6 +5,7 @@ Static website for LSPD officers on GTA World (a text-based heavy-RP server). It
 - **Traffic Citation Generator** (live): the owner's desktop citation app, served at `/citations/` and shown in the hub at `#/citations`. See its section below.
 - **Quick Copy** (live, `#/quickcopy`): ready made roleplay lines (/me, /do and spoken) by category and step, filled in with the subject's name, pronouns, vehicle and plate. Admins edit the shared lines. See its section below.
 - **Leaderboard** (live, `#/leaderboard`): fines issued by every officer, from reports generated in the Citation Generator. See its section below.
+- **Case Board** (live, `#/cases`): each officer's private investigation cases for complex scenes, with people, vehicles, evidence, places, a timeline, connections and a report builder. See its section below.
 
 The repo is still named `ftp-checklist-guide`.
 
@@ -22,7 +23,7 @@ The repo is still named `ftp-checklist-guide`.
 - Database: Neon Postgres via Vercel Storage (env `DATABASE_URL`). One `users` table, created automatically by `ensureSchema()` in `lib/db.js`. Usernames allow letters, numbers, spaces, _ and . (3 to 24 chars); extra spaces are collapsed, and they are unique case-insensitively (`username` lowercase, `display_name` as typed).
 - Secrets: `AUTH_SECRET` env var signs session cookies (HMAC). Passwords are PBKDF2-SHA256 with per-user salt (`lib/auth.js`, Web Crypto only so it runs in middleware and functions). Never commit secrets or plain passwords.
 - Account flow: anyone can request an account (status `pending`); an admin approves it on `#/admin`. The very first account becomes admin and requires the setup code (only its SHA-256, `SETUP_HASH`, is in code). Admins can approve, deny, make/remove admin, reset password (temporary password, user must change it on next sign-in), disable/enable and delete. The last admin can't be removed or disabled.
-- API: `api/auth.js` (`GET ?action=status|me`, `POST ?action=login|register|logout|password|profile`), `api/admin.js` (admins only), `api/script.js` (wording presets), `api/reports.js` (leaderboard) and `api/quickcopy.js` (Quick Copy lines). Both export `GET`/`POST` web handlers. 8 failed logins lock an account for 15 minutes.
+- API: `api/auth.js` (`GET ?action=status|me`, `POST ?action=login|register|logout|password|profile`), `api/admin.js` (admins only), `api/script.js` (wording presets), `api/reports.js` (leaderboard), `api/quickcopy.js` (Quick Copy lines) and `api/cases.js` (Case Board). Both export `GET`/`POST` web handlers. 8 failed logins lock an account for 15 minutes.
 - Local testing: there's no Vercel CLI here. Run the middleware and handlers in a small Node server with `globalThis.__TEST_SQL` set to a PGlite-backed tagged-template function (see `db()` in `lib/db.js`).
 
 ## Traffic Citation Generator (`citations/index.html`)
@@ -58,6 +59,18 @@ The repo is still named `ftp-checklist-guide`.
 - Editor (pencil, admins only): category name, icon, which subject fields to highlight, a token bar that inserts at the cursor, steps with a title and one line per row, move up/down, delete, add step, restore the built-in lines for that category, delete category, and "New category".
 - Writing default lines: one chat message per line, keep it under about 140 characters, no dashes as pauses.
 - The "/" shortcut jumps to search only when you're not typing in a field (so "/me" can be typed in editors).
+
+## Case Board (`cases.js`, `api/cases.js`)
+- Its own file, loaded after app.js. app.js hands every `#/cases...` hash to `window.LSPDCases.render(hash)` and calls `LSPDCases.leave()` on other routes; cases.js uses app.js helpers through `window.LSPDHub` (icon, esc, setCrumbs, api, postJSON, showToast, copy, getMe...). Signature color teal (`45, 212, 191`). CSS is the "Case Board" block in styles.css (`cb-` classes).
+- Routes: `#/cases` list, `#/cases/<id>` overview, `#/cases/<id>/<view>` for timeline, people, vehicles, evidence, places, board, report. The top search bar searches inside the open case (or filters the case list).
+- Storage: table `cases` (one row per case, owner `user_id`, whole case as JSON in `data`, `meta` summary for the list, `version` for conflicts) and `case_media` (uploaded photos as base64 plus a thumbnail). Cases are private to their owner; admins can't see them. The case document shape is documented at the top of cases.js. Never rename its keys without migrating saved cases.
+- Saving: autosave 0.7s after any change (`touch()`), `POST save` with `base` = version; a mismatch is 409 and the page shows "changed in another tab". Server limits: 300 cases per officer, 2 MB per case, 200 MB of photos per officer.
+- Photos: shrunk in the browser to JPEG (max 1920px) plus a 420px thumbnail, then `POST upload`; served by `GET media` to the owner only. Upload, paste (Ctrl+V) or drag into any editor. Links: imgur page or image links show as images, YouTube and Streamable play in the viewer, anything else is a link card. A broken image falls back to an icon. A photo no longer used anywhere in its case is deleted on save once it's 6 hours old.
+- Times are server time (UTC) stored as `YYYY-MM-DDTHH:MM` and shown as `15/DEC/2026 14:32`. Editors use a date box plus a 24 hour `HH:MM` box (never the browser's 12 hour local datetime input); the quick log takes just `HH:MM` (today's server date, or yesterday if that time is more than an hour ahead).
+- Linking: naming a person (full name, alias, unique last name), plate, model, place or exhibit number in a timeline entry links it automatically; `unrefs` remembers ones the officer unticked. Connections are `links` (`a <label> b`). The drawer shows connections, timeline events and "Trace a connection" (shortest chain over links and shared events). The Board lights up one item's ties (solid = connection, dashed = same event).
+- Evidence labels follow the department format `DATE TIME | LOCATION | INCIDENT` (collected time, where found, the case's "Incident for evidence labels").
+- Report: built from the case by `buildReport()`. Investigation or arrest (arrestee plus their charges, optionally only what's tied to them), plain text or forum BBCode, narrative written out ("At approximately 03:14 hours, ...") or time stamped. Statements come out as "Witness Statement Summary — Name". Uploaded photos aren't public, so only link media goes into BBCode.
+- Keep it calm: one accent color, role colors only as small dots and edges, details in the side drawer until asked for. The owner uses it on busy scenes to avoid being overwhelmed.  
 
 ## Officer profile
 - Columns `officer_name`, `officer_rank`, `officer_badge` (stored without `#`), `officer_callsign` (uppercase) on `users`. Returned as `user.profile` by `GET /api/auth?action=me`; saved with `POST /api/auth?action=profile`. Edited on `#/account`. The dashboard and the generator show a reminder until all four are set.
