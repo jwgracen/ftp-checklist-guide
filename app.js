@@ -6,6 +6,7 @@
 //   "#/ftp"               FTP Checklist Guide (topic grid)
 //   "#/ftp/item/<id>"     FTP topic page ("#/item/<id>" still works and redirects)
 //   "#/tool/<id>"         a tool that isn't built yet (placeholder page)
+//   "#/cases[/<id>[/<view>]]"  Case Board (cases.js)
 //   "#/admin", "#/account"
 
 (function () {
@@ -95,6 +96,16 @@
       route: "#/leaderboard",
       desc: "Who's issued the most fines and the biggest dollar total, by day, week and month. Built from every report officers generate on the hub.",
     },
+    {
+      id: "cases",
+      name: "Case Board",
+      unit: "Investigations",
+      icon: "board",
+      color: "45, 212, 191", // teal
+      status: "live",
+      route: "#/cases",
+      desc: "Keep every person, vehicle, piece of evidence and event from a big scene in one place, see how they tie together, and turn it into a report.",
+    },
   ];
   const toolById = (id) => TOOLS.find((t) => t.id === id);
   // Each tool's signature color ("r, g, b") as CSS variables: --tc for solid uses, --tc-rgb for tints.
@@ -104,6 +115,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Dec 2026", text: "New Case Board: open a case for a complex scene, log people, vehicles, evidence and a timeline, see how they connect and build the report from it." },
     { date: "Nov 2026", text: "The All time Leaderboard can start from an officer's full total set by an admin, with new reports adding on top. Daily, weekly and monthly boards only count reports." },
     { date: "Nov 2026", text: "Citation Generator: a Fine command box under Citation options. Type the Character ID and copy the ready /fine line for each charge." },
     { date: "Nov 2026", text: "Citation Generator: a Citation options box on the left with a one click copy of the pay or contest line for the driver." },
@@ -166,6 +178,19 @@
     chevL: '<path d="M15 18l-6-6 6-6"/>',
     chevR: '<path d="M9 18l6-6-6-6"/>',
     refresh: '<path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.5"/><path d="M20 4v4.5h-4.5"/>',
+    board: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8" cy="9" r="1.6"/><circle cx="16" cy="9.5" r="1.6"/><circle cx="11" cy="15.5" r="1.6"/><path d="M9.4 9.1l5 .3"/><path d="M8.6 10.5l1.7 3.6"/><path d="M15 10.8l-2.8 3.6"/>',
+    pin: '<path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+    evidence: '<path d="M6 7h12l-1 13H7z"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M9.5 11.5h5"/><path d="M9.5 15h3"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8"/>',
+    film: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',
+    upload: '<path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4.5 16v2.5A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5V16"/>',
+    x: '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 4.5h11l-2 4 2 4H5"/>',
+    route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>',
+    quote: '<path d="M5 18.5c2.5-1 4-3 4-6V7H5v5h4"/><path d="M15 18.5c2.5-1 4-3 4-6V7h-4v5h4"/>',
+    alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17.2v.1"/>',
+    more: '<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>',
     badge: '<path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V5.8z"/><path d="M12 8.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/>',
   };
   const ICON_BY_ID = {
@@ -273,6 +298,7 @@
   function routeKey() {
     const h = location.hash || "#/";
     if (h.startsWith("#/ftp")) return "ftp";
+    if (h.startsWith("#/cases")) return "cases";
     const framed = TOOLS.find((t) => t.frame && h === t.route);
     if (framed) return framed.id;
     if (h.startsWith("#/tool/")) return h.slice(7);
@@ -346,6 +372,8 @@
         ? `<span class="pill">Stops</span><span class="pill">Searches</span><span class="pill">Booking</span>`
       : t.id === "leaderboard"
         ? `<span class="pill">Daily</span><span class="pill">Weekly</span><span class="pill">Monthly</span>`
+      : t.id === "cases"
+        ? `<span class="pill">People</span><span class="pill">Evidence</span><span class="pill">Reports</span>`
       : t.id === "citations"
         ? `<span class="pill">Citations</span><span class="pill">Parking</span><span class="pill">Impounds</span>`
         : (t.planned ? `<span class="pill">${t.planned.length} planned features</span>` : "");
@@ -1591,7 +1619,10 @@
     const framed = TOOLS.find((t) => t.frame && t.status === "live" && h === t.route);
     if (framed) { renderFrameTool(framed); renderSidebar(); closeSidebar(); return; }
     leaveFrameMode();
-    if (h === "#/admin") renderAdmin();
+    const onCases = h.startsWith("#/cases");
+    if (!onCases && window.LSPDCases) window.LSPDCases.leave();
+    if (onCases) { if (window.LSPDCases) window.LSPDCases.render(h, scrollTop); }
+    else if (h === "#/admin") renderAdmin();
     else if (h === "#/account" && me) renderAccount();
     else if (id) renderDetail(id);
     else if (h === "#/ftp") renderGrid();
@@ -1695,7 +1726,7 @@
       // Searching filters the dashboard or the FTP grid. From any other page it
       // jumps to the closest one: FTP pages go to the FTP grid, the rest to the dashboard.
       const h = location.hash || "#/";
-      const onList = h === "#/" || h === "#" || h === "#/ftp";
+      const onList = h === "#/" || h === "#" || h === "#/ftp" || h.startsWith("#/cases");
       if (!onList && searchInput.value.trim()) {
         location.hash = h.startsWith("#/ftp") ? "#/ftp" : "#/";
       } else {
@@ -1724,6 +1755,12 @@
       location.href = "/";
     }
   });
+
+  // ---------- bridge for tools in their own files (cases.js) ----------
+  window.LSPDHub = {
+    app, searchInput, icon, esc, hl, setCrumbs, api, postJSON, showToast, copy, fmtDate, tcStyle, toolById, profileComplete,
+    getMe: () => me,
+  };
 
   // ---------- load ----------
   Promise.all([
