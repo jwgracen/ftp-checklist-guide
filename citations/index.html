@@ -4409,6 +4409,18 @@
     return possessive(lastName(fullName)) + " license was also suspended for " + d + (d === 1 ? " day" : " days") + ".";
   }
 
+  // "[LAST NAME]'s vehicle was impounded for [DAYS] day(s) as well." Added
+  // once a valid Duration (Days) is typed in Impound Details. Empty otherwise.
+  function impoundDaysValue() {
+    var v = String(document.getElementById("in-impound-days").value || "").trim();
+    return /^[1-9]\d*$/.test(v) ? parseInt(v, 10) : 0;
+  }
+  function impoundNarrativeSentence(fullName) {
+    var d = impoundDaysValue();
+    if (!fullName || !fullName.trim() || !d) return "";
+    return possessive(lastName(fullName)) + " vehicle was impounded for " + d + (d === 1 ? " day" : " days") + " as well.";
+  }
+
   var INFRACTION_META = {
     "excessive-speeding": {
       code: "IC 411. Excessive Speeding",
@@ -4501,7 +4513,8 @@
 
     if (key === "no-insurance") {
       var impounded = document.getElementById("in-impound").checked;
-      var impoundSentence = impounded
+      var impoundSentence = impoundNarrativeSentence(defendantName) ? ""
+        : impounded
         ? possessive(ln) + " vehicle was also impounded for one day due to the violation."
         : "Using my discretion, I opted not to impound the vehicle for no insurance.";
       var drivingText = street ? " on " + street : "";
@@ -4510,8 +4523,8 @@
           ", behind a " + vehicle + ", indexed \"" + plate + "\". " +
           "While behind the vehicle, my unit's ALPR system alerted to it being uninsured. " +
           "Due to this, a traffic stop was conducted where the driver was identified as \"" + defendantName + "\". " +
-          "Subsequently, I issued " + ln + " a citation for 407. No Insurance. " +
-          impoundSentence,
+          "Subsequently, I issued " + ln + " a citation for 407. No Insurance." +
+          (impoundSentence ? " " + impoundSentence : ""),
         closing: "After explaining the options and time frame to handle the ticket, " + ln + " was released from the stop."
       };
     }
@@ -4594,12 +4607,13 @@
     }
     if (key === "no-insurance") {
       var impounded = document.getElementById("in-impound").checked;
-      var impoundSentence = impounded
+      var impoundSentence = impoundNarrativeSentence(defendantName) ? ""
+        : impounded
         ? possessive(ln) + " vehicle was also impounded for one day due to the violation."
         : "Using my discretion, I opted not to impound the vehicle for no insurance.";
       return "Additionally, I found " + possessive(ln) +
-        " vehicle to be uninsured at the time of the stop, which resulted in a separate citation for 407. No Insurance. " +
-        impoundSentence;
+        " vehicle to be uninsured at the time of the stop, which resulted in a separate citation for 407. No Insurance." +
+        (impoundSentence ? " " + impoundSentence : "");
     }
     if (key === "failure-to-yield") {
       return "Additionally, I observed " + ln + " fail to yield at the intersection of " +
@@ -4640,6 +4654,8 @@
       var suspension = suspensionSentence(val("in-defendant-name"), val("in-suspension-days"));
       if (suspension) parts.push(suspension);
     }
+    var impoundLine = impoundNarrativeSentence(val("in-defendant-name"));
+    if (impoundLine) parts.push(impoundLine);
     parts.push(bc.closing);
     return parts.join(" ");
   }
@@ -5310,6 +5326,7 @@
     syncNarrative();
   });
   document.getElementById("in-suspension-days").addEventListener("input", syncNarrative);
+  document.getElementById("in-impound-days").addEventListener("input", syncNarrative);
   document.getElementById("in-leniency").addEventListener("change", function () {
     populateFineControl("primary");
     cheatRender();
