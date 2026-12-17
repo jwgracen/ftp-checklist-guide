@@ -2905,6 +2905,16 @@
           Impounded (vehicle impounded for 1 day — applies to the No Insurance citation)
         </label>
       </div>
+      <div class="charge-row" id="impound-other-row" style="display:none">
+        <label>
+          <input type="checkbox" id="in-impound-other">
+          <span id="impound-other-label">Impounded (adds a line to the narrative)</span>
+        </label>
+        <span class="field susp-days" id="impound-other-days-wrap" style="display:none;flex-direction:row;align-items:center;gap:.6rem">
+          <label for="in-impound-other-days" style="margin:0">Days</label>
+          <input type="number" id="in-impound-other-days" min="1" step="1" placeholder="e.g. 3" inputmode="numeric">
+        </span>
+      </div>
       <div class="charge-row" id="suspension-row">
         <label>
           <input type="checkbox" id="in-suspension">
@@ -4409,14 +4419,11 @@
     return possessive(lastName(fullName)) + " license was also suspended for " + d + (d === 1 ? " day" : " days") + ".";
   }
 
-  // "[LAST NAME]'s vehicle was impounded for [DAYS] day(s) as well." Added
-  // once a valid Duration (Days) is typed in Impound Details. Empty otherwise.
-  function impoundDaysValue() {
-    var v = String(document.getElementById("in-impound-days").value || "").trim();
-    return /^[1-9]\d*$/.test(v) ? parseInt(v, 10) : 0;
-  }
-  function impoundNarrativeSentence(fullName) {
-    var d = impoundDaysValue();
+  // "[LAST NAME]'s vehicle was impounded for [DAYS] day(s) as well." Used by
+  // the Impounded checkbox for charges other than No Insurance (which has its
+  // own fixed one day sentence). Empty until a name and valid days are present.
+  function impoundNarrativeSentence(fullName, days) {
+    var d = /^[1-9]\d*$/.test(String(days).trim()) ? parseInt(days, 10) : 0;
     if (!fullName || !fullName.trim() || !d) return "";
     return possessive(lastName(fullName)) + " vehicle was impounded for " + d + (d === 1 ? " day" : " days") + " as well.";
   }
@@ -4513,8 +4520,7 @@
 
     if (key === "no-insurance") {
       var impounded = document.getElementById("in-impound").checked;
-      var impoundSentence = impoundNarrativeSentence(defendantName) ? ""
-        : impounded
+      var impoundSentence = impounded
         ? possessive(ln) + " vehicle was also impounded for one day due to the violation."
         : "Using my discretion, I opted not to impound the vehicle for no insurance.";
       var drivingText = street ? " on " + street : "";
@@ -4523,8 +4529,8 @@
           ", behind a " + vehicle + ", indexed \"" + plate + "\". " +
           "While behind the vehicle, my unit's ALPR system alerted to it being uninsured. " +
           "Due to this, a traffic stop was conducted where the driver was identified as \"" + defendantName + "\". " +
-          "Subsequently, I issued " + ln + " a citation for 407. No Insurance." +
-          (impoundSentence ? " " + impoundSentence : ""),
+          "Subsequently, I issued " + ln + " a citation for 407. No Insurance. " +
+          impoundSentence,
         closing: "After explaining the options and time frame to handle the ticket, " + ln + " was released from the stop."
       };
     }
@@ -4607,13 +4613,12 @@
     }
     if (key === "no-insurance") {
       var impounded = document.getElementById("in-impound").checked;
-      var impoundSentence = impoundNarrativeSentence(defendantName) ? ""
-        : impounded
+      var impoundSentence = impounded
         ? possessive(ln) + " vehicle was also impounded for one day due to the violation."
         : "Using my discretion, I opted not to impound the vehicle for no insurance.";
       return "Additionally, I found " + possessive(ln) +
-        " vehicle to be uninsured at the time of the stop, which resulted in a separate citation for 407. No Insurance." +
-        (impoundSentence ? " " + impoundSentence : "");
+        " vehicle to be uninsured at the time of the stop, which resulted in a separate citation for 407. No Insurance. " +
+        impoundSentence;
     }
     if (key === "failure-to-yield") {
       return "Additionally, I observed " + ln + " fail to yield at the intersection of " +
@@ -4654,8 +4659,10 @@
       var suspension = suspensionSentence(val("in-defendant-name"), val("in-suspension-days"));
       if (suspension) parts.push(suspension);
     }
-    var impoundLine = impoundNarrativeSentence(val("in-defendant-name"));
-    if (impoundLine) parts.push(impoundLine);
+    if (document.getElementById("in-impound-other").checked) {
+      var impoundLine = impoundNarrativeSentence(val("in-defendant-name"), val("in-impound-other-days"));
+      if (impoundLine) parts.push(impoundLine);
+    }
     parts.push(bc.closing);
     return parts.join(" ");
   }
@@ -5187,6 +5194,15 @@
 
     document.getElementById("impound-row").style.display =
       (primaryKey === "no-insurance" || secondaryKey === "no-insurance") ? "flex" : "none";
+    // Impounded checkbox for every other charge the cheat sheet lists an impound for.
+    var impCharges = [primaryKey, secondaryKey].filter(function (k) { return k && k !== "no-insurance" && chargeCanImpound(k); });
+    if (!impCharges.length) document.getElementById("in-impound-other").checked = false;
+    document.getElementById("impound-other-row").style.display = impCharges.length ? "flex" : "none";
+    if (impCharges.length) {
+      document.getElementById("impound-other-label").textContent = "Impounded (adds a line to the narrative, applies to the " +
+        impCharges.map(function (k) { return INFRACTION_META[k].code.replace(/^IC /, ""); }).join(" and ") + (impCharges.length > 1 ? " citations)" : " citation)");
+    }
+    syncImpoundOtherRow();
     document.getElementById("intersection-row").style.display =
       (primaryKey === "failure-to-yield" || secondaryKey === "failure-to-yield") ? "grid" : "none";
 
@@ -5198,6 +5214,15 @@
 
     syncSuspensionRow();
     cheatRender();
+  }
+
+  var impoundOtherCarried = "";
+  function chargeCanImpound(key) {
+    return (CHEAT_SHEET[key] || []).some(function (t) { return t.imp > 0; });
+  }
+  function syncImpoundOtherRow() {
+    document.getElementById("impound-other-days-wrap").style.display =
+      document.getElementById("in-impound-other").checked ? "flex" : "none";
   }
 
   function syncSuspensionRow() {
@@ -5326,7 +5351,20 @@
     syncNarrative();
   });
   document.getElementById("in-suspension-days").addEventListener("input", syncNarrative);
-  document.getElementById("in-impound-days").addEventListener("input", syncNarrative);
+  document.getElementById("in-impound-other").addEventListener("change", function () {
+    syncImpoundOtherRow();
+    syncNarrative();
+  });
+  document.getElementById("in-impound-other-days").addEventListener("input", function () {
+    // Carry the days into Impound Details unless the officer typed something else there.
+    var dst = document.getElementById("in-impound-days");
+    if (!dst.value || dst.value === impoundOtherCarried) {
+      dst.value = this.value;
+      impoundOtherCarried = this.value;
+      if (dst.value) clearInvalid(dst);
+    }
+    syncNarrative();
+  });
   document.getElementById("in-leniency").addEventListener("change", function () {
     populateFineControl("primary");
     cheatRender();
@@ -6329,6 +6367,8 @@
     // Reports saved before the suspension toggle existed have no value for it.
     document.getElementById("in-suspension").checked = false;
     document.getElementById("in-suspension-days").value = "";
+    document.getElementById("in-impound-other").checked = false;
+    document.getElementById("in-impound-other-days").value = "";
     apply(false);
     updateConditionalFields();
     apply(true);
