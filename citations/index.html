@@ -2985,6 +2985,9 @@
           <option value="no-insurance">IC 407. No Insurance</option>
           <option value="excessive-speeding">IC 411. Excessive Speeding</option>
           <option value="failure-to-yield">IC 413. Failure to Yield at Intersection</option>
+          <option value="failure-to-stop">IC 412. Failure to Yield/Stop to a Traffic Control Device</option>
+          <option value="one-way">IC 424. Driving Against One-Way Traffic</option>
+          <option value="lane-entry">IC 417. Improper Lane Entry while Turning</option>
         </select>
       </div>
     </div>
@@ -4948,6 +4951,9 @@
     if (reasonKey === "no-insurance") return "Vehicle was impounded for " + dayWord + " due to it being uninsured.";
     if (reasonKey === "excessive-speeding") return "Vehicle was impounded due to an excessive speeding violation.";
     if (reasonKey === "failure-to-yield") return "Vehicle was impounded due to a failure to yield at intersection violation.";
+    if (reasonKey === "failure-to-stop") return "Vehicle was impounded due to a failure to yield/stop to a traffic control device violation.";
+    if (reasonKey === "one-way") return "Vehicle was impounded due to a driving against one-way traffic violation.";
+    if (reasonKey === "lane-entry") return "Vehicle was impounded due to an improper lane entry while turning violation.";
     if (reasonKey === "parking-uninsured") return "Vehicle was impounded for " + dayWord + " due to it being uninsured while illegally parked.";
     return "";
   }
@@ -5037,7 +5043,7 @@
 
   // Impound reason follows the chosen infractions until you pick one yourself.
   var impoundReasonTouched = false;
-  var IMPOUND_REASON_KEYS = ["no-insurance", "excessive-speeding", "failure-to-yield"];
+  var IMPOUND_REASON_KEYS = ["no-insurance", "excessive-speeding", "failure-to-yield", "failure-to-stop", "one-way", "lane-entry"];
   function autoImpoundReason() {
     if (impoundReasonTouched) return;
     var p = document.getElementById("in-primary-infraction").value;
@@ -7036,7 +7042,7 @@
     var impInner;
     if (!imp.length) impInner = empty("No impounds in this view.");
     else {
-      var reasonNames = { "parking-uninsured": "Uninsured while illegally parked", "no-insurance": "407 · No Insurance", "excessive-speeding": "411 · Excessive Speeding", "failure-to-yield": "413 · Failure to Yield" };
+      var reasonNames = { "parking-uninsured": "Uninsured while illegally parked", "no-insurance": "407 · No Insurance", "excessive-speeding": "411 · Excessive Speeding", "failure-to-yield": "413 · Failure to Yield", "failure-to-stop": "412 · Failure to Stop", "one-way": "424 · Driving Against One-Way", "lane-entry": "417 · Improper Lane Entry" };
       var reasons = countBy(imp, function (r) { return r.impound.reason; }).map(function (x) { return { key: x.key, label: reasonNames[x.key] || x.key, value: x.value }; });
       var durs = countBy(imp, function (r) { return r.impound.days; }).sort(function (x, y) { return x.key - y.key; });
       var totalDays = imp.reduce(function (s, r) { return s + (r.impound.days || 0); }, 0);
