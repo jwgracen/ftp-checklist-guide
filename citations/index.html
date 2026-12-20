@@ -78,7 +78,7 @@
       radial-gradient(ellipse 900px 500px at 12% -10%, rgba(var(--accent-rgb),0.10), transparent 60%),
       radial-gradient(ellipse 700px 500px at 110% 10%, rgba(62,140,255,0.08), transparent 60%);
   }
-  .wrap, .pk-wrap, .ar-wrap {
+  .wrap, .pk-wrap, .ar-wrap, .wr-wrap {
     position: relative;
     z-index: 1;
     max-width: var(--page-width);
@@ -619,9 +619,10 @@
   .app-nav .nav-sep { width: 1px; height: 22px; background: var(--border); margin: 0 .3rem; }
   .start-screen { display: none; position: relative; z-index: 1; min-height: calc(100vh - var(--nav-h)); align-items: center; justify-content: center; padding: 2rem 1rem 4rem; text-align: center; }
   body.page-home .start-screen { display: flex; }
-  body.page-home > .wrap, body.page-stats > .wrap, body.page-parking > .wrap, body.page-activity > .wrap, body.page-mdc > .wrap, body.page-streamable > .wrap { display: none; }
-  .pk-wrap, .ar-wrap { display: none; }
+  body.page-home > .wrap, body.page-stats > .wrap, body.page-parking > .wrap, body.page-warnings > .wrap, body.page-activity > .wrap, body.page-mdc > .wrap, body.page-streamable > .wrap { display: none; }
+  .pk-wrap, .ar-wrap, .wr-wrap { display: none; }
   body.page-parking > .pk-wrap { display: block; }
+  body.page-warnings > .wr-wrap { display: block; }
   body.page-activity > .ar-wrap { display: block; }
   .start-inner { max-width: 760px; width: 100%; }
   .start-seal { width: 132px; height: 132px; object-fit: contain; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5)); }
@@ -2346,6 +2347,7 @@
     <button type="button" class="nav-btn" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="nav-label">Home</span></button>
     <button type="button" class="nav-btn" data-nav="generator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="nav-label">Generator</span></button>
     <button type="button" class="nav-btn" data-nav="parking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 17V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg><span class="nav-label">Parking</span></button>
+    <button type="button" class="nav-btn" data-nav="warnings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><span class="nav-label">Warnings</span></button>
     <button type="button" class="nav-btn" data-nav="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="nav-label">Statistics</span></button>
     <button type="button" class="nav-btn" data-nav="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h4"/></svg><span class="nav-label">Activity Report</span></button>
     <button type="button" class="nav-btn" data-nav="career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg><span class="nav-label">Career</span></button>
@@ -2374,6 +2376,7 @@
     <div class="start-choices">
       <button type="button" class="start-card" data-nav="generator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="sc-title">Citation Generator</span><span class="sc-desc">Write a citation or impound report</span></button>
       <button type="button" class="start-card" data-nav="parking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 17V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg><span class="sc-title">Parking Tickets</span><span class="sc-desc">Write a parking ticket or impound report</span></button>
+      <button type="button" class="start-card" data-nav="warnings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><span class="sc-title">Written Warnings</span><span class="sc-desc">Build the narrative for a written warning</span></button>
       <button type="button" class="start-card" data-nav="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="sc-title">Records &amp; Statistics</span><span class="sc-desc">Saved reports, stats and repeat offenders</span></button>
       <button type="button" class="start-card" data-nav="career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg><span class="sc-title">Career Dashboard</span><span class="sc-desc">Your service record: rank history, records, badges and career stats</span></button>
       <button type="button" class="start-card" data-nav="milestones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span class="sc-title">Milestones</span><span class="sc-desc">Tiered goals, progress bars and your trophy case</span></button>
@@ -3371,6 +3374,132 @@
     </div>
     <p class="impound-title-preview" id="pk-impound-title-preview">Title: <code id="pk-impound-title-text"></code></p>
     <div class="report-shell" id="pk-impound-shell"></div>
+  </div>
+
+</div>
+
+<div class="wr-wrap" id="warnings-page">
+
+  <header class="page-head">
+    <div class="brand">
+      <img class="brand-mark" id="wr-brand-mark" alt="Los Santos Police Department">
+      <div>
+        <h1>Written Warning Narrative</h1>
+        <p>Fill in the fields below and the narrative is written for you in plain text, ready to copy.</p>
+      </div>
+    </div>
+    <div class="head-right">
+    <div class="officer-chip">
+      <span class="dot"></span>
+      <span class="avatar">--</span>
+      <span class="meta">
+        <span class="name">Officer</span><br>
+        <span class="role">Set up your officer profile</span>
+      </span>
+    </div>
+    </div>
+  </header>
+
+  <div class="panel">
+    <h2>1. General Information</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="wr-date">Date</label>
+        <input type="text" id="wr-date" placeholder="e.g. 23/MAR/2026">
+      </div>
+    </div>
+    <div style="margin-top:.9rem">
+      <button type="button" class="secondary" id="wr-btn-autofill-date">Autofill Date</button>
+      <span class="hint" style="margin-left:.5rem">Server date (UTC). Filled in automatically when you open this page.</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>2. Driver</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="wr-title">Title</label>
+        <select id="wr-title">
+          <option>Mr.</option>
+          <option>Mrs.</option>
+          <option>Ms.</option>
+          <option value="">None</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="wr-name">Full Name</label>
+        <input type="text" id="wr-name" placeholder="e.g. John Doe">
+      </div>
+    </div>
+    <p class="hint">The narrative uses the title and last name only, e.g. Mrs. Kelley.</p>
+  </div>
+
+  <div class="panel">
+    <h2>3. Vehicle Information</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="wr-color">Color</label>
+        <input type="text" id="wr-color" class="combobox-input" placeholder="e.g. Black" autocomplete="off">
+        <datalist id="wr-color-list">
+          <option value="Black"></option><option value="White"></option><option value="Silver"></option><option value="Gray"></option>
+          <option value="Red"></option><option value="Blue"></option><option value="Green"></option><option value="Yellow"></option>
+          <option value="Orange"></option><option value="Brown"></option><option value="Beige"></option><option value="Purple"></option>
+          <option value="Pink"></option><option value="Gold"></option>
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="wr-vehicle">Make &amp; Model</label>
+        <input type="text" id="wr-vehicle" class="combobox-input" placeholder="e.g. Vapid Radius" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="wr-plate">Identification Plate</label>
+        <input type="text" id="wr-plate" placeholder="e.g. BXC-711">
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>4. Location and Violation</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="wr-street">Street <span style="font-weight:400">(pick from list or type your own)</span></label>
+        <input type="text" id="wr-street" class="combobox-input" placeholder="e.g. Vespucci Boulevard" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="wr-violation">Violation <span style="font-weight:400">(pick from list or type your own)</span></label>
+        <input type="text" id="wr-violation" class="combobox-input" placeholder="e.g. traveling 93 MPH" autocomplete="off">
+        <datalist id="wr-violation-list">
+          <option value="speeding"></option>
+          <option value="failing to stop at a red light"></option>
+          <option value="failing to stop at a stop sign"></option>
+          <option value="failing to yield at an intersection"></option>
+          <option value="failing to signal a lane change"></option>
+          <option value="reckless driving"></option>
+          <option value="an expired registration"></option>
+          <option value="having no insurance"></option>
+          <option value="illegal window tint"></option>
+          <option value="an equipment violation"></option>
+          <option value="illegal parking"></option>
+        </datalist>
+      </div>
+    </div>
+    <p class="hint">Finish the sentence "...was stopped for ___". For speed, type it out, e.g. "traveling 93 MPH".</p>
+  </div>
+
+  <div class="panel">
+    <h2>5. Narrative</h2>
+    <div class="field full">
+      <label for="wr-narrative">Generated Narrative (editable)</label>
+      <textarea id="wr-narrative" style="min-height:150px" placeholder="The narrative fills in here as you complete the fields above. You can still edit it by hand."></textarea>
+    </div>
+    <p class="narrative-edit-note">Updates as you type. Once you edit the text by hand it stops updating, until you press Re-fill Narrative.</p>
+  </div>
+
+  <div class="actions">
+    <button id="wr-btn-copy">Copy Narrative</button>
+    <button id="wr-btn-refill" class="secondary">Re-fill Narrative</button>
+    <button id="wr-btn-clear" class="secondary danger">Clear Form</button>
+    <span id="wr-status" class="pk-status"></span>
   </div>
 
 </div>
@@ -10751,6 +10880,81 @@
   // keep the HUD clock ticking while the map is open
   setInterval(function () { if (PM.visible && !PM.raf) pmHud(); }, 15000);
 
+  // ---------- Written warnings: plain text narrative only ----------
+  (function () {
+    function g(id) { return document.getElementById(id); }
+    var narr = g("wr-narrative"), statusEl = g("wr-status");
+    var edited = false;
+    function status(msg) {
+      statusEl.textContent = msg;
+      if (msg) setTimeout(function () { if (statusEl.textContent === msg) statusEl.textContent = ""; }, 4000);
+    }
+    function cap(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
+    function article(word) { return /^[aeio]/i.test(word) ? "an" : "a"; }
+
+    function build() {
+      var date = val("wr-date"), title = val("wr-title"), name = val("wr-name");
+      var color = cap(val("wr-color")), vehicle = val("wr-vehicle"), plate = val("wr-plate");
+      var street = val("wr-street"), violation = val("wr-violation").replace(/[.\s]+$/, "");
+      var ref = name ? (title ? title + " " : "") + lastName(name) : "the driver";
+
+      var base = [color, vehicle].filter(Boolean).join(" ");
+      var vehText = "";
+      if (base || plate) {
+        var noun = base || "vehicle";
+        vehText = " while operating " + article(noun) + " " + noun + (plate ? ", indexed \"" + plate + "\"" + (violation ? "," : "") : "");
+      }
+      var first = (date ? "On " + date + ", " + ref : cap(ref)) + " was stopped" +
+        (street ? " on " + street : "") + vehText + (violation ? " for " + violation : "") + ".";
+      var second = "Following the stop, " + ref + " was issued a written warning for the offense.";
+      return first + " " + second;
+    }
+    function sync() { if (!edited) narr.value = build(); }
+
+    function fillDate() {
+      var d = lspdServerNow();
+      g("wr-date").value = pad2(d.getDate()) + "/" + MONTHS_UP[d.getMonth()] + "/" + d.getFullYear();
+    }
+
+    initCombobox("wr-color", "wr-color-list");
+    initCombobox("wr-vehicle", "vehicle-list");
+    initCombobox("wr-street", "street-list");
+    initCombobox("wr-violation", "wr-violation-list");
+    g("wr-brand-mark").src = document.querySelector(".brand-mark").src;
+
+    ["wr-date", "wr-title", "wr-name", "wr-color", "wr-vehicle", "wr-plate", "wr-street", "wr-violation"].forEach(function (id) {
+      g(id).addEventListener("input", sync);
+      g(id).addEventListener("change", sync);
+    });
+    narr.addEventListener("input", function () { edited = true; });
+
+    g("wr-btn-autofill-date").addEventListener("click", function () { fillDate(); sync(); status("Date filled (server time)."); });
+    g("wr-btn-refill").addEventListener("click", function () { edited = false; narr.value = build(); status("Narrative refilled from current inputs."); });
+    g("wr-btn-copy").addEventListener("click", function () {
+      var text = narr.value.trim();
+      if (!text) { status("Nothing to copy yet."); return; }
+      clip(text, function (ok) { status(ok ? "Narrative copied." : "Copy failed. Select the text and copy it by hand."); });
+    });
+
+    var clearBtn = g("wr-btn-clear"), clearTimer = null;
+    function resetClearBtn() { clearBtn.classList.remove("confirming"); clearBtn.textContent = "Clear Form"; clearTimer = null; }
+    clearBtn.addEventListener("click", function () {
+      if (!clearTimer) {
+        clearBtn.classList.add("confirming");
+        clearBtn.textContent = "Click again to confirm";
+        clearTimer = setTimeout(resetClearBtn, 3000);
+        return;
+      }
+      clearTimeout(clearTimer); resetClearBtn();
+      ["wr-name", "wr-color", "wr-vehicle", "wr-plate", "wr-street", "wr-violation"].forEach(function (id) { g(id).value = ""; });
+      g("wr-title").selectedIndex = 0;
+      edited = false; fillDate(); sync();
+      status("Form cleared.");
+    });
+
+    fillDate(); sync();
+  })();
+
   // ---------- Pages: home (start screen), generator, stats, parking, activity, milestones, mdc ----------
   var currentPage = "home", pageStack = [];
   var navBack = document.getElementById("nav-back");
@@ -10758,7 +10962,7 @@
   function applyPage(p) {
     if (HUB_REMOVED_PAGES.indexOf(p) !== -1) p = "home";
     currentPage = p;
-    document.body.classList.remove("page-home", "page-generator", "page-stats", "page-parking", "page-activity", "page-milestones", "page-career", "page-shifts", "page-arrests", "page-patrolmap", "page-mdc", "page-streamable");
+    document.body.classList.remove("page-home", "page-generator", "page-stats", "page-parking", "page-warnings", "page-activity", "page-milestones", "page-career", "page-shifts", "page-arrests", "page-patrolmap", "page-mdc", "page-streamable");
     document.body.classList.add("page-" + p);
     Array.prototype.forEach.call(document.querySelectorAll(".nav-btn[data-nav]"), function (b) {
       if (b.getAttribute("data-nav") === p) b.setAttribute("aria-current", "page");
