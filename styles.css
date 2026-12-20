@@ -933,7 +933,8 @@ body.frame-mode { overflow: hidden; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .lb-body { margin-top: 18px; }
-.lb-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.lb-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1280px) { .lb-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .lb-kpi { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
 .lb-kpi span { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .lb-kpi b { display: block; font-size: 26px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; margin-top: 6px; font-variant-numeric: tabular-nums; }

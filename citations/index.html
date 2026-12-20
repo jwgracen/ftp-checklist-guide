@@ -623,6 +623,11 @@
   .pk-wrap, .ar-wrap, .wr-wrap { display: none; }
   body.page-parking > .pk-wrap { display: block; }
   body.page-warnings > .wr-wrap { display: block; }
+  /* Warnings tab in Records & Statistics: only the period and search filters apply. */
+  .st-wtab #st-kind, .st-wtab #st-district, .st-wtab #st-charge-chips, .st-wtab #st-impound-only { display: none !important; }
+  .st-table td .st-wacts { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: flex-end; }
+  .st-table td .st-wacts .st-btn { padding: .3rem .6rem; font-size: .75rem; }
+  .st-table td.st-wnarr { max-width: 340px; white-space: normal; color: var(--muted); font-size: .78rem; line-height: 1.35; }
   body.page-activity > .ar-wrap { display: block; }
   .start-inner { max-width: 760px; width: 100%; }
   .start-seal { width: 132px; height: 132px; object-fit: contain; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5)); }
@@ -3397,6 +3402,10 @@
         <span class="role">Set up your officer profile</span>
       </span>
     </div>
+    <button type="button" class="records-trigger" id="btn-records-wr" title="Logged warnings in Records &amp; Statistics">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+      Records <span class="records-count" id="wr-records-count">0</span>
+    </button>
     </div>
   </header>
 
@@ -3407,10 +3416,14 @@
         <label for="wr-date">Date</label>
         <input type="text" id="wr-date" placeholder="e.g. 23/MAR/2026">
       </div>
+      <div class="field">
+        <label for="wr-time">Time (24HR) <span style="font-weight:400">(records only, not in the narrative)</span></label>
+        <input type="text" id="wr-time" placeholder="e.g. 18:13">
+      </div>
     </div>
     <div style="margin-top:.9rem">
-      <button type="button" class="secondary" id="wr-btn-autofill-date">Autofill Date</button>
-      <span class="hint" style="margin-left:.5rem">Server date (UTC). Filled in automatically when you open this page.</span>
+      <button type="button" class="secondary" id="wr-btn-autofill-date">Autofill Date &amp; Time</button>
+      <span class="hint" style="margin-left:.5rem">Server time (UTC). Filled in when you open this page with an empty form.</span>
     </div>
   </div>
 
@@ -3496,11 +3509,13 @@
   </div>
 
   <div class="actions">
-    <button id="wr-btn-copy">Copy Narrative</button>
+    <button id="wr-btn-log">Copy &amp; Log Warning</button>
+    <button id="wr-btn-copy" class="secondary">Copy Only</button>
     <button id="wr-btn-refill" class="secondary">Re-fill Narrative</button>
     <button id="wr-btn-clear" class="secondary danger">Clear Form</button>
     <span id="wr-status" class="pk-status"></span>
   </div>
+  <p class="hint" id="wr-logged-note">Copy &amp; Log saves the warning to Records &amp; Statistics and counts it on the hub Leaderboard. Copy Only just copies the text.</p>
 
 </div>
 
@@ -3597,6 +3612,7 @@
       <button type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
       <button type="button" role="tab" data-tab="log" aria-selected="false">Report Log</button>
       <button type="button" role="tab" data-tab="offenders" aria-selected="false">Drivers &amp; Vehicles</button>
+      <button type="button" role="tab" data-tab="warnings" aria-selected="false">Warnings</button>
       <button type="button" role="tab" data-tab="arrests" aria-selected="false">Arrests</button>
     </div>
 
@@ -6164,6 +6180,26 @@
       if (Array.isArray(parsedArrests)) arrestList = parsedArrests.filter(function (a) { return a && typeof a === "object" && a.id; });
     }
   } catch (e) { arrestList = []; }
+  // Written warnings: their own list (not in the citation history, so nothing that
+  // reads reports, fines or charges sees them). Synced to the hub Leaderboard as kind
+  // "warning" by the leaderboard sync script at the end of the file.
+  var WARN_KEY = "lspd-warnings-v1";
+  var warningList = [];
+  try {
+    var rawWarn = localStorage.getItem(WARN_KEY);
+    if (rawWarn) {
+      var parsedWarn = JSON.parse(rawWarn);
+      if (Array.isArray(parsedWarn)) warningList = parsedWarn.filter(function (w) { return w && typeof w === "object" && w.id; });
+    }
+  } catch (err) { warningList = []; }
+  function warningSave() { try { localStorage.setItem(WARN_KEY, JSON.stringify(warningList)); return true; } catch (err) { return false; } }
+  function findWarning(id) { for (var i = 0; i < warningList.length; i++) if (warningList[i].id === id) return warningList[i]; return null; }
+  function priorWarnings(kind, value) {
+    var v = kind === "plate" ? normPlate(value) : normName(value);
+    if (!v || (kind === "name" && v.indexOf(" ") === -1)) return [];
+    return warningList.filter(function (w) { return kind === "plate" ? normPlate(w.plate) === v : normName(w.name) === v; });
+  }
+  var wrApi = {}; // filled by the Warnings page: load(warning), refresh()
   function arrestSave() {
     setTimeout(msRefresh, 0); // keep the Milestones page in step with the arrests
     setTimeout(pmRefresh, 0); // and the Patrol Map
@@ -6568,13 +6604,21 @@
     var input = document.getElementById(kind === "plate" ? "in-plate" : "in-defendant-name");
     var box = document.getElementById("hint-" + kind);
     var list = priorRecords(kind, input.value);
-    if (!list.length) { box.classList.remove("visible"); box.innerHTML = ""; return; }
-    box.innerHTML = hintHtml(kind, list);
+    var warned = priorWarnings(kind, input.value);
+    if (!list.length && !warned.length) { box.classList.remove("visible"); box.innerHTML = ""; return; }
+    var html = list.length ? hintHtml(kind, list) : "";
+    if (warned.length) html = list.length ? html.replace('<button type="button" class="hint-link"', warnHintHtml(warned, false) + ' <button type="button" class="hint-link"') : warnHintHtml(warned, true);
+    box.innerHTML = html;
     var repeat = list.some(function (r) { return (r.charges || []).length; }) && list.length >= 1;
     box.classList.toggle("warn", repeat);
     box.classList.add("visible");
   }
   function refreshHints() { refreshHint("name"); refreshHint("plate"); }
+  function warnHintHtml(list, alone) {
+    var last = list.slice().sort(function (a, b) { return stopDate(b) - stopDate(a); })[0];
+    return (alone ? "" : "<br>") + "<strong>Written warning" + (list.length === 1 ? "" : "s") + ": " + list.length + ".</strong> " +
+      "Last on " + escHtml(last.date || "?") + (last.violation ? " for " + escHtml(last.violation) : "") + ".";
+  }
 
   (function setupHints() {
     [["name", "in-defendant-name"], ["plate", "in-plate"]].forEach(function (pair) {
@@ -7065,6 +7109,10 @@
       kpi("Unique drivers", a.uniqueDrivers, a.repeatDrivers + " stopped more than once", a.uniqueDrivers, p && p.uniqueDrivers) +
       kpi("Citations / stop", a.reports ? (a.citations / a.reports).toFixed(2) : "—", "Share with 2 charges: " + pct(list.filter(function (r) { return (r.charges || []).length > 1; }).length, a.reports) + "%", null, null) +
       kpi("Parking tickets", a.parking, a.reports ? pct(a.parking, a.reports) + "% of all reports" : "", a.parking, p && p.parking) +
+      (warningList.length ? (function () {
+        var wn = filteredWarnings(0).length, wp = filteredWarnings(1), ts = a.reports - a.parking;
+        return kpi("Written warnings", wn, (wn + ts) ? pct(wn, wn + ts) + "% of traffic stops ended in a warning" : "", wn, wp && wp.length);
+      })() : "") +
       "</div>";
 
     // Activity
@@ -7333,6 +7381,111 @@
     return html;
   }
 
+  // ---------- Written warnings (stats tab) ----------
+  function filteredWarnings(back) {
+    var range = periodRange(back);
+    if (!range) return null;
+    return warningList.filter(function (w) {
+      if (ST.search) {
+        var q = ST.search.toLowerCase();
+        var hay = [w.name, w.plate, w.vehicle, w.color, w.street, w.violation].join(" ").toLowerCase();
+        if (hay.indexOf(q) === -1 && normPlate(w.plate).indexOf(normPlate(ST.search)) === -1) return false;
+      }
+      var d = stopDate(w);
+      if (range.start && d < range.start) return false;
+      if (range.end && d >= range.end) return false;
+      return true;
+    });
+  }
+  // Traffic citation stops (not parking) in the same period, for the discretion rate.
+  function citationStopsIn(back) {
+    var range = periodRange(back);
+    if (!range) return null;
+    return historyList.filter(function (r) {
+      if (r.kind === "parking" || !(r.charges || []).length) return false;
+      var d = stopDate(r);
+      return !(range.start && d < range.start) && !(range.end && d >= range.end);
+    }).length;
+  }
+  function warnViolationKey(v) { return String(v || "").toLowerCase().replace(/\d+/g, "##").replace(/\s+/g, " ").trim(); }
+  function warnWho(w) { return w.name ? ((w.title ? w.title + " " : "") + w.name) : "—"; }
+  var wDelArm = null;
+  function renderWarningStats(list) {
+    if (!warningList.length) {
+      return '<div class="st-card st-welcome"><h2>No written warnings logged yet</h2><p>Open the Warnings tab, fill in the stop and press Copy &amp; Log Warning. Every warning you log shows up here and counts on the hub Leaderboard.</p>' +
+        '<p><button type="button" class="st-btn" data-action="go-warnings">Go to Warnings</button></p></div>';
+    }
+    var prev = filteredWarnings(1);
+    var cites = citationStopsIn(0) || 0;
+    var drivers = {};
+    list.forEach(function (w) { var n = normName(w.name); if (n) { var g = drivers[n] || (drivers[n] = { name: w.name, n: 0 }); g.n++; } });
+    var driverKeys = Object.keys(drivers);
+    var vio = countBy(list, function (w) { return warnViolationKey(w.violation); });
+    var vioLabel = {};
+    list.slice().sort(function (a, b) { return stopDate(a) - stopDate(b); }).forEach(function (w) {
+      var t = String(w.violation || "").trim().replace(/\d+/g, "##");
+      if (t) vioLabel[warnViolationKey(w.violation)] = t.charAt(0).toUpperCase() + t.slice(1);
+    });
+    function vioName(k) { return vioLabel[k] || (k.charAt(0).toUpperCase() + k.slice(1)); }
+    // Drivers warned in view who were later cited (same name, citation after the warning).
+    var later = driverKeys.filter(function (k) {
+      var first = list.filter(function (w) { return normName(w.name) === k; }).map(stopDate).sort(function (a, b) { return a - b; })[0];
+      return historyList.some(function (r) { return normName(r.name) === k && (r.charges || []).length && stopDate(r) > first; });
+    });
+    var top = vio[0];
+    var html = '<div class="st-kpis">' +
+      kpi("Warnings", list.length, "written warnings logged", list.length, prev && prev.length) +
+      kpi("Discretion rate", (list.length + cites) ? pct(list.length, list.length + cites) + "%" : "—", list.length + " warning" + (list.length === 1 ? "" : "s") + " to " + cites + " citation stop" + (cites === 1 ? "" : "s"), null, null) +
+      kpi("Drivers warned", driverKeys.length, driverKeys.filter(function (k) { return drivers[k].n > 1; }).length + " warned more than once", null, null) +
+      kpi("Later cited", later.length, "warned drivers who got a citation afterward", null, null) +
+      kpi("Top violation", top ? e(vioName(top.key)) : "—", top ? top.value + " of " + list.length + " warnings" : "", null, null) +
+      "</div>";
+
+    var act = activityBuckets(list);
+    var buckets = act.buckets.map(function (b) {
+      var head = act.unit === "hour" ? b.label : act.unit === "week" ? "Week of " + fmtDay(b.from) : fmtDay(b.from);
+      return { value: b.list.length, label: b.label, tip: head + "\n" + b.list.length + " warning" + (b.list.length === 1 ? "" : "s"),
+        action: act.unit !== "hour" ? "focus-range" : null, actionValue: isoDay(b.from) + "|" + isoDay(addDays(b.to, -1)) };
+    });
+    html += '<div class="st-grid">' + card("Warnings by " + act.unit, list.length + " in view", columns(buckets, { labels: 10 }), true);
+    html += card("Violations", "Numbers are grouped, e.g. any speed", hbars(vio.slice(0, 10).map(function (x) {
+      var label = vioName(x.key);
+      return { key: x.key, label: label, value: x.value, sub: pct(x.value, list.length) + "%", tip: label + ": " + x.value };
+    }), { emptyMsg: "No violations in this view." }));
+    html += card("Top streets", "Click to search", hbars(countBy(list, function (w) { return w.street; }).slice(0, 10).map(function (x) {
+      return { key: x.key, label: x.key, value: x.value, action: "search", tip: x.key + ": " + x.value + " warning(s)\nClick to search" };
+    }), { emptyMsg: "No streets in this view." }));
+    html += card("Warned more than once", "Same driver name", hbars(driverKeys.filter(function (k) { return drivers[k].n > 1; })
+      .sort(function (a, b) { return drivers[b].n - drivers[a].n; }).slice(0, 8)
+      .map(function (k) { return { key: drivers[k].name, label: drivers[k].name, value: drivers[k].n, sub: "warnings", action: "search", tip: "Click to search" }; }),
+      { emptyMsg: "Nobody in this view has been warned twice." }));
+    html += "</div>";
+
+    var sorted = list.slice().sort(function (a, b) { return stopDate(b) - stopDate(a); });
+    var pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+    if (ST.page >= pages) ST.page = pages - 1;
+    var slice = sorted.slice(ST.page * PAGE_SIZE, ST.page * PAGE_SIZE + PAGE_SIZE);
+    var rows = slice.map(function (w) {
+      var veh = [w.color, w.vehicle].filter(Boolean).join(" ");
+      return "<tr><td>" + e(w.date || "—") + '<span class="sub">' + e(w.time || "") + "</span></td>" +
+        "<td>" + e(warnWho(w)) + "</td>" +
+        "<td>" + e(veh || "—") + '<span class="sub">' + e(w.plate || "") + "</span></td>" +
+        "<td>" + e(w.violation || "—") + '<span class="sub">' + e(w.street || "") + "</span></td>" +
+        '<td class="st-wnarr">' + e(w.narrative || "") + "</td>" +
+        '<td><div class="st-wacts"><button type="button" class="st-btn" data-action="w-copy" data-value="' + e(w.id) + '">Copy</button>' +
+        '<button type="button" class="st-btn" data-action="w-edit" data-value="' + e(w.id) + '">Edit</button>' +
+        '<button type="button" class="st-btn danger" data-action="w-delete" data-value="' + e(w.id) + '">Delete</button></div></td></tr>';
+    }).join("");
+    var pager = '<div class="st-pager"><span>' + (list.length ? "Showing " + (ST.page * PAGE_SIZE + 1) + "–" + (ST.page * PAGE_SIZE + slice.length) + " of " + list.length : "No warnings match these filters") + "</span>" +
+      '<div class="btns"><button type="button" class="st-btn" data-action="page" data-value="-1"' + (ST.page === 0 ? " disabled" : "") + '>Previous</button>' +
+      '<span style="align-self:center">Page ' + (ST.page + 1) + " / " + pages + "</span>" +
+      '<button type="button" class="st-btn" data-action="page" data-value="1"' + (ST.page >= pages - 1 ? " disabled" : "") + ">Next</button></div></div>";
+    html += card("Warning log", "Newest first", list.length ?
+      '<div class="st-table-wrap"><table class="st-table"><thead><tr><th style="cursor:default">When</th><th style="cursor:default">Driver</th><th style="cursor:default">Vehicle</th><th style="cursor:default">Violation</th><th style="cursor:default">Narrative</th><th style="cursor:default"></th></tr></thead><tbody>' + rows + "</tbody></table></div>" + pager
+      : empty("No warnings match these filters."), true);
+    return html;
+  }
+
   // ---------- Main render ----------
   function renderStats() {
     var n = historyList.length;
@@ -7343,6 +7496,15 @@
       b.setAttribute("aria-selected", b.getAttribute("data-tab") === ST.tab ? "true" : "false");
     });
     syncFilterBar();
+    statsPage.classList.toggle("st-wtab", ST.tab === "warnings");
+    if (ST.tab === "warnings") {
+      document.getElementById("st-filters").style.display = warningList.length ? "" : "none";
+      document.getElementById("st-subtitle").textContent = warningList.length + " written warning" + (warningList.length === 1 ? "" : "s") + " logged on this browser";
+      var wl = filteredWarnings(0);
+      document.getElementById("st-fsummary").innerHTML = "Showing <b>" + wl.length + "</b> of " + warningList.length + " warnings";
+      stView.innerHTML = renderWarningStats(wl);
+      return;
+    }
     if (ST.tab === "arrests") {
       document.getElementById("st-filters").style.display = "none";
       document.getElementById("st-subtitle").textContent = arrestList.length + " arrest" + (arrestList.length === 1 ? "" : "s") + " logged";
@@ -7350,7 +7512,8 @@
       return;
     }
     if (!n) {
-      stView.innerHTML = '<div class="st-card st-welcome"><h2>No reports yet</h2><p>Every citation or impound you generate is saved here automatically. Once you\'ve filed a few, this page fills with your stats, a searchable log and repeat-offender tracking.</p></div>';
+      stView.innerHTML = (warningList.length ? '<div class="st-card st-welcome" style="margin-bottom:1rem"><h2>' + warningList.length + ' written warning' + (warningList.length === 1 ? "" : "s") + ' logged</h2><p>Your warnings have their own stats.</p><p><button type="button" class="st-btn" data-action="tab" data-value="warnings">Open the Warnings tab</button></p></div>' : "") +
+        '<div class="st-card st-welcome"><h2>No reports yet</h2><p>Every citation or impound you generate is saved here automatically. Once you\'ve filed a few, this page fills with your stats, a searchable log and repeat-offender tracking.</p></div>';
       document.getElementById("st-fsummary").textContent = "";
       return;
     }
@@ -10880,11 +11043,15 @@
   // keep the HUD clock ticking while the map is open
   setInterval(function () { if (PM.visible && !PM.raf) pmHud(); }, 15000);
 
-  // ---------- Written warnings: plain text narrative only ----------
+  // ---------- Written warnings page ----------
+  // Builds the plain text narrative. Copy & Log saves the warning to warningList
+  // (Records & Statistics > Warnings, and the hub Leaderboard); Copy Only doesn't.
   (function () {
     function g(id) { return document.getElementById(id); }
-    var narr = g("wr-narrative"), statusEl = g("wr-status");
-    var edited = false;
+    var narr = g("wr-narrative"), statusEl = g("wr-status"), note = g("wr-logged-note");
+    var NOTE_DEFAULT = note.innerHTML;
+    var edited = false, logId = null;
+    var FIELDS = ["wr-date", "wr-time", "wr-name", "wr-color", "wr-vehicle", "wr-plate", "wr-street", "wr-violation"];
     function status(msg) {
       statusEl.textContent = msg;
       if (msg) setTimeout(function () { if (statusEl.textContent === msg) statusEl.textContent = ""; }, 4000);
@@ -10897,7 +11064,6 @@
       var color = cap(val("wr-color")), vehicle = val("wr-vehicle"), plate = val("wr-plate");
       var street = val("wr-street"), violation = val("wr-violation").replace(/[.\s]+$/, "");
       var ref = name ? (title ? title + " " : "") + lastName(name) : "the driver";
-
       var base = [color, vehicle].filter(Boolean).join(" ");
       var vehText = "";
       if (base || plate) {
@@ -10906,14 +11072,84 @@
       }
       var first = (date ? "On " + date + ", " + ref : cap(ref)) + " was stopped" +
         (street ? " on " + street : "") + vehText + (violation ? " for " + violation : "") + ".";
-      var second = "Following the stop, " + ref + " was issued a written warning for the offense.";
-      return first + " " + second;
+      return first + " Following the stop, " + ref + " was issued a written warning for the offense.";
     }
     function sync() { if (!edited) narr.value = build(); }
-
-    function fillDate() {
+    function fillNow() {
       var d = lspdServerNow();
       g("wr-date").value = pad2(d.getDate()) + "/" + MONTHS_UP[d.getMonth()] + "/" + d.getFullYear();
+      g("wr-time").value = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+      clearInvalid(g("wr-date")); clearInvalid(g("wr-time"));
+    }
+    function isBlank() {
+      return !logId && ["wr-name", "wr-color", "wr-vehicle", "wr-plate", "wr-street", "wr-violation"].every(function (id) { return !val(id); });
+    }
+    function showNote() {
+      var w = logId && findWarning(logId);
+      if (w) note.innerHTML = "<strong>Logged.</strong> This warning (" + escHtml(w.date + " " + w.time) + ") is in Records &amp; Statistics and on the Leaderboard. Copy &amp; Log again saves any changes to it; Clear Form starts a new one.";
+      else note.innerHTML = NOTE_DEFAULT;
+    }
+    function counts() { g("wr-records-count").textContent = warningList.length; }
+
+    // Past warnings and citations for this driver or plate, under Full Name.
+    var hint = document.createElement("div");
+    hint.className = "history-hint";
+    hint.setAttribute("aria-live", "polite");
+    g("wr-name").closest(".field").appendChild(hint);
+    function refreshHint() {
+      var name = val("wr-name"), plate = val("wr-plate");
+      var mine = function (w) { return w.id !== logId; };
+      var warned = priorWarnings("name", name).filter(mine), byPlate = priorWarnings("plate", plate).filter(mine);
+      byPlate.forEach(function (w) { if (warned.indexOf(w) === -1) warned.push(w); });
+      var cites = priorRecords("name", name);
+      priorRecords("plate", plate).forEach(function (r) { if (cites.indexOf(r) === -1) cites.push(r); });
+      cites = cites.filter(function (r) { return (r.charges || []).length; });
+      if (!warned.length && !cites.length) { hint.classList.remove("visible"); hint.innerHTML = ""; return; }
+      var parts = [];
+      if (warned.length) {
+        var last = warned.slice().sort(function (a, b) { return stopDate(b) - stopDate(a); })[0];
+        parts.push("<strong>Already warned " + warned.length + " time" + (warned.length === 1 ? "" : "s") + ".</strong> Last on " + escHtml(last.date || "?") + (last.violation ? " for " + escHtml(last.violation) : "") + ".");
+      }
+      if (cites.length) parts.push("<strong>" + cites.length + " past citation report" + (cites.length === 1 ? "" : "s") + "</strong> for this driver or plate.");
+      hint.innerHTML = parts.join(" ") + '<button type="button" class="hint-link" data-wr-hint="1">View history</button>';
+      hint.classList.toggle("warn", warned.length > 0);
+      hint.classList.add("visible");
+    }
+    hint.addEventListener("click", function (ev) {
+      if (!ev.target.closest("[data-wr-hint]")) return;
+      var q = val("wr-name") || val("wr-plate");
+      openStats({ tab: "warnings", search: q });
+    });
+
+    function logWarning() {
+      var checks = [
+        ["wr-date", /^\d{1,2}\/[A-Za-z]{3}\/\d{4}$/.test(val("wr-date"))],
+        ["wr-time", /^\d{1,2}:\d{2}$/.test(val("wr-time"))],
+        ["wr-name", !!val("wr-name")],
+        ["wr-violation", !!val("wr-violation")]
+      ];
+      var bad = checks.filter(function (c) { return !c[1]; });
+      checks.forEach(function (c) {
+        var el = g(c[0]);
+        if (c[1]) clearInvalid(el);
+        else { el.classList.add("field-invalid"); el.closest(".field").classList.add("has-invalid"); }
+      });
+      if (bad.length) { status("Fill in the highlighted fields to log this warning."); g(bad[0][0]).focus(); return null; }
+      var now = Date.now(), w = logId && findWarning(logId);
+      if (!w) {
+        w = { id: "w-" + now.toString(36) + Math.random().toString(36).slice(2, 7), createdAt: now };
+        warningList.push(w);
+        logId = w.id;
+      }
+      w.date = val("wr-date").toUpperCase(); w.time = val("wr-time");
+      w.title = g("wr-title").value; w.name = val("wr-name");
+      w.color = cap(val("wr-color")); w.vehicle = val("wr-vehicle"); w.plate = val("wr-plate");
+      w.street = val("wr-street"); w.violation = val("wr-violation").replace(/[.\s]+$/, "");
+      w.narrative = narr.value.trim() || build();
+      w.updatedAt = now;
+      if (!warningSave()) status("This browser is blocking saved data, so the warning couldn't be logged.");
+      counts(); showNote(); refreshHint();
+      return w;
     }
 
     initCombobox("wr-color", "wr-color-list");
@@ -10922,20 +11158,40 @@
     initCombobox("wr-violation", "wr-violation-list");
     g("wr-brand-mark").src = document.querySelector(".brand-mark").src;
 
-    ["wr-date", "wr-title", "wr-name", "wr-color", "wr-vehicle", "wr-plate", "wr-street", "wr-violation"].forEach(function (id) {
-      g(id).addEventListener("input", sync);
+    var hintTimer = null;
+    FIELDS.concat(["wr-title"]).forEach(function (id) {
+      g(id).addEventListener("input", function () { clearInvalid(g(id)); sync(); clearTimeout(hintTimer); hintTimer = setTimeout(refreshHint, 200); });
       g(id).addEventListener("change", sync);
+    });
+    g("wr-time").addEventListener("blur", function () {
+      var m = this.value.trim().match(/^(\d{2})(\d{2})$/);
+      if (m) { this.value = m[1] + ":" + m[2]; sync(); }
     });
     narr.addEventListener("input", function () { edited = true; });
 
-    g("wr-btn-autofill-date").addEventListener("click", function () { fillDate(); sync(); status("Date filled (server time)."); });
+    g("wr-btn-autofill-date").addEventListener("click", function () { fillNow(); sync(); status("Date and time filled (server time)."); });
     g("wr-btn-refill").addEventListener("click", function () { edited = false; narr.value = build(); status("Narrative refilled from current inputs."); });
     g("wr-btn-copy").addEventListener("click", function () {
       var text = narr.value.trim();
       if (!text) { status("Nothing to copy yet."); return; }
-      clip(text, function (ok) { status(ok ? "Narrative copied." : "Copy failed. Select the text and copy it by hand."); });
+      clip(text, function (ok) { status(ok ? "Narrative copied (not logged)." : "Copy failed. Select the text and copy it by hand."); });
     });
+    g("wr-btn-log").addEventListener("click", function () {
+      var wasNew = !(logId && findWarning(logId));
+      var w = logWarning();
+      if (!w) return;
+      clip(w.narrative, function (ok) {
+        status((ok ? "Narrative copied. " : "Copy failed, select the text and copy it by hand. ") + (wasNew ? "Warning logged." : "Logged warning updated."));
+      });
+    });
+    g("btn-records-wr").addEventListener("click", function () { openStats({ tab: "warnings" }); });
 
+    function clearForm() {
+      ["wr-name", "wr-color", "wr-vehicle", "wr-plate", "wr-street", "wr-violation"].forEach(function (id) { g(id).value = ""; clearInvalid(g(id)); });
+      g("wr-title").selectedIndex = 0;
+      edited = false; logId = null;
+      fillNow(); sync(); showNote(); refreshHint();
+    }
     var clearBtn = g("wr-btn-clear"), clearTimer = null;
     function resetClearBtn() { clearBtn.classList.remove("confirming"); clearBtn.textContent = "Clear Form"; clearTimer = null; }
     clearBtn.addEventListener("click", function () {
@@ -10946,13 +11202,35 @@
         return;
       }
       clearTimeout(clearTimer); resetClearBtn();
-      ["wr-name", "wr-color", "wr-vehicle", "wr-plate", "wr-street", "wr-violation"].forEach(function (id) { g(id).value = ""; });
-      g("wr-title").selectedIndex = 0;
-      edited = false; fillDate(); sync();
+      clearForm();
       status("Form cleared.");
     });
 
-    fillDate(); sync();
+    // Opening the page with an empty form refreshes the date and time.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav="warnings"]'), function (b) {
+      b.addEventListener("click", function () { if (isBlank()) { fillNow(); sync(); } counts(); refreshHint(); });
+    });
+
+    // Used by Records & Statistics (Edit, Delete, Import).
+    wrApi.load = function (w) {
+      logId = w.id;
+      g("wr-date").value = w.date || ""; g("wr-time").value = w.time || "";
+      var t = g("wr-title"); t.value = w.title == null ? "Mr." : w.title; if (t.selectedIndex < 0) t.selectedIndex = 0;
+      g("wr-name").value = w.name || ""; g("wr-color").value = w.color || ""; g("wr-vehicle").value = w.vehicle || "";
+      g("wr-plate").value = w.plate || ""; g("wr-street").value = w.street || ""; g("wr-violation").value = w.violation || "";
+      FIELDS.forEach(function (id) { clearInvalid(g(id)); });
+      edited = !!w.narrative && w.narrative !== build();
+      narr.value = w.narrative || build();
+      counts(); showNote(); refreshHint();
+      goPage("warnings");
+      status("Editing a logged warning. Copy & Log saves your changes.");
+    };
+    wrApi.refresh = function () {
+      if (logId && !findWarning(logId)) logId = null;
+      counts(); showNote(); refreshHint();
+    };
+
+    fillNow(); sync(); counts();
   })();
 
   // ---------- Pages: home (start screen), generator, stats, parking, activity, milestones, mdc ----------
@@ -11109,6 +11387,27 @@
       case "open-record": openRecord(v); return;
       case "open-arrest": axView(v); return;
       case "go-arrests": goPage("arrests"); return;
+      case "go-warnings": goPage("warnings"); return;
+      case "w-copy":
+        var wc = findWarning(v);
+        if (wc) clip(wc.narrative || "", function (ok) { el.textContent = ok ? "Copied" : "Copy failed"; setTimeout(function () { el.textContent = "Copy"; }, 1600); });
+        return;
+      case "w-edit":
+        var we = findWarning(v);
+        if (we && wrApi.load) wrApi.load(we);
+        return;
+      case "w-delete":
+        if (wDelArm !== v) {
+          wDelArm = v;
+          el.textContent = "Click to confirm"; el.classList.add("confirming");
+          setTimeout(function () { if (wDelArm === v) { wDelArm = null; renderStats(); } }, 3000);
+          return;
+        }
+        wDelArm = null;
+        warningList = warningList.filter(function (w) { return w.id !== v; });
+        warningSave();
+        if (wrApi.refresh) wrApi.refresh();
+        break;
       case "reset-filters":
         ST.period = "all"; ST.from = ""; ST.to = ""; ST.search = ""; ST.district = ""; ST.charges = []; ST.impoundOnly = false; ST.kind = "";
         break;
@@ -11161,7 +11460,7 @@
 
   // ---------- Backup / import / delete all ----------
   function backupJson() {
-    return JSON.stringify({ app: "lspd-traffic-citation-generator", version: 1, exportedAt: new Date().toISOString(), reports: historyList, arrests: arrestList }, null, 2);
+    return JSON.stringify({ app: "lspd-traffic-citation-generator", version: 1, exportedAt: new Date().toISOString(), reports: historyList, arrests: arrestList, warnings: warningList }, null, 2);
   }
   function flashHeader(msg) {
     var s = document.getElementById("st-subtitle");
@@ -11201,6 +11500,16 @@
             else if ((a.updatedAt || 0) > (ex.updatedAt || 0)) arrestList[arrestList.indexOf(ex)] = a;
           });
           arrestSave();
+        }
+        if (!Array.isArray(data) && Array.isArray(data.warnings)) {
+          data.warnings.forEach(function (w) {
+            if (!w || !w.id) return;
+            var ex = findWarning(w.id);
+            if (!ex) warningList.push(w);
+            else if ((w.updatedAt || 0) > (ex.updatedAt || 0)) warningList[warningList.indexOf(ex)] = w;
+          });
+          warningSave();
+          if (wrApi.refresh) wrApi.refresh();
         }
         var added = 0, updated = 0;
         reports.forEach(function (r) {
@@ -11813,7 +12122,8 @@
 <script>
 /* ---------- LSPD Hub leaderboard sync ----------
    Sends a short summary of every citation and parking ticket in this browser's report
-   history to the officer's hub account, for the hub Leaderboard. Only the date, time,
+   history, and every logged written warning, to the officer's hub account, for the hub
+   Leaderboard. Only the date, time,
    charges, fines and impound flag are sent; no names, plates or narratives.
    - Runs on load (so reports made before, or imported from the desktop app, count too)
      and again whenever the report history is saved (generate, edit, delete).
@@ -11822,11 +12132,15 @@
    - If the hub can't be reached (file opened on its own, offline), nothing happens. */
 (function () {
   var HISTORY_KEY = "lspd-citation-history-v1";
+  var WARN_KEY = "lspd-warnings-v1"; // written warnings, sent as kind "warning" with no charges
   var SYNCED_PREFIX = "lspdhub:synced:"; // + username -> ids this browser has synced
   var user = null, server = null, busy = false, again = false, timer = null;
 
   function readHistory() {
     try { var l = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; }
+  }
+  function readWarnings() {
+    try { var l = JSON.parse(localStorage.getItem(WARN_KEY) || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; }
   }
   function readSynced() {
     try { return JSON.parse(localStorage.getItem(SYNCED_PREFIX + user) || "[]"); } catch (e) { return []; }
@@ -11861,6 +12175,12 @@
     var list = readHistory().filter(function (r) { return r && r.id && (r.charges || []).length; });
     var local = {};
     list.forEach(function (r) { var s = summary(r); local[s.cid] = s; });
+    readWarnings().forEach(function (w) {
+      if (!w || !w.id) return;
+      var s = { cid: String(w.id), kind: "warning", date: w.date || "", time: w.time || "", createdAt: w.createdAt || null, charges: [], impound: false };
+      s.sig = ["warning", s.date, s.time].join("|");
+      local[s.cid] = s;
+    });
     var upserts = Object.keys(local).filter(function (cid) { return server[cid] !== local[cid].sig; }).map(function (cid) { return local[cid]; });
     var deletes = readSynced().filter(function (cid) { return !local[cid] && server[cid] !== undefined; });
     var batches = [];
@@ -11889,7 +12209,7 @@
   var origSet = Storage.prototype.setItem;
   Storage.prototype.setItem = function (k, v) {
     var out = origSet.apply(this, arguments);
-    if (this === window.localStorage && k === HISTORY_KEY) schedule();
+    if (this === window.localStorage && (k === HISTORY_KEY || k === WARN_KEY)) schedule();
     return out;
   };
   window.addEventListener("pagehide", function () { if (timer) { clearTimeout(timer); sync(); } });

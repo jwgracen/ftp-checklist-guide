@@ -2,11 +2,12 @@
 //
 // The Citation Generator keeps every report in the officer's own browser. To build a
 // department leaderboard, it also sends a small summary of each citation and parking
-// ticket here (date, charges and fines; no names or plates).
+// ticket here (date, charges and fines; no names or plates), and of each logged written
+// warning (kind "warning": date and time only, never any charges or fines).
 //
 // GET  mine                    -> { reports: [{ cid, sig }] }   what the server has for me
 // POST sync { upserts, deletes } -> { ok, saved, deleted, skipped }
-// GET  leaderboard?period=day|week|month|all&offset=0|-1|...&metric=total|fines
+// GET  leaderboard?period=day|week|month|all&offset=0|-1|...&metric=total|fines|warnings
 //
 // Days run midnight to midnight US Eastern time (the real-life day, see DAY_TZ). Weeks
 // (Monday to Sunday) and months (calendar month) are in server time (UTC), the same
@@ -42,8 +43,9 @@ function cleanReport(r) {
   if (!r || typeof r !== "object") return null;
   const cid = String(r.cid || "").slice(0, 64);
   if (!/^[A-Za-z0-9_.:-]{1,64}$/.test(cid)) return null;
-  const kind = r.kind === "parking" ? "parking" : "citation";
-  const charges = (Array.isArray(r.charges) ? r.charges : []).slice(0, MAX_CHARGES).map((c) => ({
+  const kind = r.kind === "parking" ? "parking" : r.kind === "warning" ? "warning" : "citation";
+  // A written warning never carries charges or fines, whatever was sent.
+  const charges = (kind === "warning" || !Array.isArray(r.charges) ? [] : r.charges).slice(0, MAX_CHARGES).map((c) => ({
     code: String((c && c.code) || "").replace(/\s+/g, " ").trim().slice(0, 80),
     fine: Math.max(0, Math.min(MAX_FINE, Math.round(Number(c && c.fine) || 0))),
   })).filter((c) => c.code);
@@ -55,7 +57,7 @@ function cleanReport(r) {
     at: at.toISOString(),
     count: charges.length,
     total: charges.reduce((s, c) => s + c.fine, 0),
-    impound: !!r.impound,
+    impound: kind !== "warning" && !!r.impound,
     sig: String(r.sig || "").slice(0, 200),
   };
 }
@@ -129,7 +131,9 @@ async function standings(sql, range) {
            COALESCE(SUM(r.fines_count), 0)::int AS fines,
            COALESCE(SUM(r.fines_total), 0)::float8 AS total,
            COALESCE(SUM(r.fines_total) FILTER (WHERE u.alltime_carryover_at IS NULL OR r.stop_at > u.alltime_carryover_at), 0)::float8 AS total_after,
-           COUNT(r.id)::int AS reports,
+           COUNT(r.id) FILTER (WHERE r.kind <> 'warning')::int AS reports,
+           COUNT(r.id) FILTER (WHERE r.kind = 'warning')::int AS warnings,
+           COUNT(r.id) FILTER (WHERE r.kind = 'citation')::int AS citations,
            COUNT(r.id) FILTER (WHERE r.kind = 'parking')::int AS parking,
            COUNT(r.id) FILTER (WHERE r.impound)::int AS impounds,
            MAX(r.stop_at) AS last_at
@@ -140,10 +144,12 @@ async function standings(sql, range) {
   return rows;
 }
 
+// Ranks by total dollars, number of fines, or written warnings. The warnings board only
+// lists officers who issued at least one; the fines boards only officers with reports.
 function rankRows(rows, metric) {
-  const key = metric === "fines" ? "fines" : "total";
-  const other = key === "fines" ? "total" : "fines";
-  const active = rows.filter((r) => r.reports > 0 || r.carry > 0);
+  const key = metric === "fines" ? "fines" : metric === "warnings" ? "warnings" : "total";
+  const other = key === "fines" ? "total" : key === "total" ? "fines" : "warnings";
+  const active = rows.filter((r) => (key === "warnings" ? r.warnings > 0 : r.reports > 0 || r.carry > 0));
   active.sort((a, b) => b[key] - a[key] || b[other] - a[other] || b.reports - a.reports || String(a.display_name).localeCompare(String(b.display_name)));
   // Ties share a position (1, 2, 2, 4).
   let pos = 0;
@@ -170,7 +176,7 @@ export async function GET(request) {
 
     if (action === "leaderboard") {
       const period = PERIODS.includes(url.searchParams.get("period")) ? url.searchParams.get("period") : "week";
-      const metric = url.searchParams.get("metric") === "fines" ? "fines" : "total";
+      const metric = ["fines", "warnings"].includes(url.searchParams.get("metric")) ? url.searchParams.get("metric") : "total";
       const offset = period === "all" ? 0 : Math.max(-520, Math.min(0, parseInt(url.searchParams.get("offset"), 10) || 0));
       const range = periodRange(period, offset);
       const prev = previousRange(period, offset);
@@ -211,6 +217,10 @@ export async function GET(request) {
         reports: r.reports,
         parking: r.parking,
         impounds: r.impounds,
+        warnings: r.warnings,
+        citations: r.citations,
+        // Share of traffic stops (citations + warnings) that ended in a warning.
+        discretion: r.warnings + r.citations ? Math.round((r.warnings / (r.warnings + r.citations)) * 100) : null,
         avg: r.fines ? Math.round(r.reportTotal / r.fines) : 0,
         carry: r.carry || 0,
         topCharge: topCharge.get(r.id) || null,
@@ -220,15 +230,17 @@ export async function GET(request) {
       });
 
       const rows = ranked.map(shape);
-      const idle = cur.filter((r) => r.reports === 0)
+      const onBoard = new Set(ranked.map((r) => r.id));
+      const idle = cur.filter((r) => !onBoard.has(r.id))
         .sort((a, b) => String(a.officer_name || a.display_name).localeCompare(String(b.officer_name || b.display_name)))
         .map(shape);
-      const totals = ranked.reduce((t, r) => ({ fines: t.fines + r.fines, total: t.total + r.total, reportTotal: t.reportTotal + r.reportTotal, carry: t.carry + r.carry, reports: t.reports + r.reports }), { fines: 0, total: 0, reportTotal: 0, carry: 0, reports: 0 });
+      // Totals cover every officer, not just the ones ranked on this board.
+      const totals = cur.reduce((t, r) => ({ fines: t.fines + r.fines, total: t.total + r.total, reportTotal: t.reportTotal + r.reportTotal, carry: t.carry + r.carry, reports: t.reports + r.reports, warnings: t.warnings + r.warnings, citations: t.citations + r.citations }), { fines: 0, total: 0, reportTotal: 0, carry: 0, reports: 0, warnings: 0, citations: 0 });
       totals.officers = ranked.length;
       totals.roster = cur.length;
       let prevTotals = null;
       if (before) {
-        prevTotals = before.reduce((t, r) => ({ fines: t.fines + r.fines, total: t.total + r.total, reports: t.reports + r.reports }), { fines: 0, total: 0, reports: 0 });
+        prevTotals = before.reduce((t, r) => ({ fines: t.fines + r.fines, total: t.total + r.total, reports: t.reports + r.reports, warnings: t.warnings + r.warnings }), { fines: 0, total: 0, reports: 0, warnings: 0 });
       }
 
       return json({

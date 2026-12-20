@@ -814,8 +814,11 @@
   const num = (n) => Math.round(n || 0).toLocaleString("en-US");
   const plural = (n, one, many) => `${num(n)} ${n === 1 ? one : (many || one + "s")}`;
   function lbSave() { try { localStorage.setItem(LB_KEY, JSON.stringify({ period: lb.period, metric: lb.metric })); } catch (e) { /* ignore */ } }
-  const lbValue = (r) => (lb.metric === "fines" ? r.fines : r.total);
-  const lbFmt = (v) => (lb.metric === "fines" ? plural(v, "fine") : usd(v));
+  const lbValue = (r) => (lb.metric === "fines" ? r.fines : lb.metric === "warnings" ? r.warnings : r.total);
+  const lbFmt = (v) => (lb.metric === "fines" ? plural(v, "fine") : lb.metric === "warnings" ? plural(v, "warning") : usd(v));
+  const isWarn = () => lb.metric === "warnings";
+  // "40% of stops": the share of an officer's traffic stops that ended in a written warning.
+  const discText = (r) => (r.discretion == null ? "" : `${r.discretion}% of stops`);
 
   function agoText(iso) {
     if (!iso) return "";
@@ -855,6 +858,13 @@
     const rows = lbData.rows;
     const mine = rows.find((r) => r.me);
     const when = lbData.isCurrent ? LB_UNIT[lbData.period] : "in this period";
+    if (!mine && isWarn()) {
+      const first = rows[0];
+      return `<div class="lb-standing"><span class="ls-ico">${icon("ticket")}</span><div>
+        <strong>You haven't logged a written warning ${esc(when)}.</strong>
+        <span>${first ? `${esc(first.name)} leads with ${lbFmt(lbValue(first))}. ` : ""}Use Copy &amp; Log on the Warnings tab of the <a href="#/citations">Citation Generator</a> and it shows up here.</span>
+      </div></div>`;
+    }
     if (!mine) {
       const first = rows[0];
       return `<div class="lb-standing"><span class="ls-ico">${icon("ticket")}</span><div>
@@ -873,7 +883,9 @@
       gap = need > 0 ? `${lbFmt(need)} behind ${esc(ahead.name)} at #${ahead.pos}.` : `Level with ${esc(ahead.name)}.`;
     }
     return `<div class="lb-standing mine"><span class="ls-pos">#${mine.pos}</span><div>
-      <strong>You're ${ordinal(mine.pos)} ${esc(when)} with ${usd(mine.total)} from ${plural(mine.fines, "fine")}.</strong>
+      <strong>${isWarn()
+        ? `You're ${ordinal(mine.pos)} ${esc(when)} with ${plural(mine.warnings, "written warning")}${mine.discretion != null ? `, ${mine.discretion}% of your traffic stops` : ""}.`
+        : `You're ${ordinal(mine.pos)} ${esc(when)} with ${usd(mine.total)} from ${plural(mine.fines, "fine")}.`}</strong>
       <span>${gap}</span>
     </div></div>`;
   }
@@ -891,9 +903,9 @@
         <span class="avatar xl">${esc(initials(r.name))}</span>
         <div class="pod-name">${esc(r.name)}${r.me ? ' <span class="you">You</span>' : ""}</div>
         <div class="pod-sub">${esc([r.rank, r.callsign].filter(Boolean).join(" · ")) || "&nbsp;"}</div>
-        <div class="pod-value">${lb.metric === "fines" ? num(r.fines) : usd(r.total)}</div>
-        <div class="pod-label">${lb.metric === "fines" ? (r.fines === 1 ? "fine issued" : "fines issued") : "in fines"}</div>
-        <div class="pod-meta">${lb.metric === "fines" ? usd(r.total) : plural(r.fines, "fine")} · ${plural(r.reports, "report")}</div>
+        <div class="pod-value">${isWarn() ? num(r.warnings) : lb.metric === "fines" ? num(r.fines) : usd(r.total)}</div>
+        <div class="pod-label">${isWarn() ? (r.warnings === 1 ? "written warning" : "written warnings") : lb.metric === "fines" ? (r.fines === 1 ? "fine issued" : "fines issued") : "in fines"}</div>
+        <div class="pod-meta">${isWarn() ? `${discText(r) || "No citations"} · ${plural(r.citations, "citation stop")}` : `${lb.metric === "fines" ? usd(r.total) : plural(r.fines, "fine")} · ${plural(r.reports, "report")}`}</div>
         <div class="pod-step"></div>
       </div>`;
     }).join("")}</div>`;
@@ -910,6 +922,7 @@
           <th class="c-pos">#</th>${showMv ? '<th class="c-mv"></th>' : ""}<th>Officer</th>
           <th class="num ${lb.metric === "fines" ? "sorted" : ""}">Fines</th>
           <th class="num ${lb.metric === "total" ? "sorted" : ""}">Total</th>
+          <th class="num ${isWarn() ? "sorted" : "hide-sm"}">Warnings</th>
           <th class="num hide-sm">Reports</th><th class="num hide-sm">Avg fine</th><th class="hide-md">Most cited</th>
         </tr></thead>
         <tbody>${rows.map((r) => `
@@ -920,6 +933,7 @@
               <div class="lb-bar"><i style="width:${Math.max(2, (lbValue(r) / lead) * 100).toFixed(1)}%"></i></div></td>
             <td class="num">${num(r.fines)}</td>
             <td class="num strong">${usd(r.total)}${r.carry ? `<small title="Starting total set by an admin. Reports filed after it add on top.">from ${usd(r.carry)} starting total</small>` : ""}</td>
+            <td class="num ${isWarn() ? "strong" : "hide-sm"}">${num(r.warnings)}${r.warnings && discText(r) ? `<small title="Share of this officer's traffic stops (citations and warnings) that ended in a written warning">${esc(discText(r))}</small>` : ""}</td>
             <td class="num hide-sm">${num(r.reports)}${r.parking ? `<small>${num(r.parking)} parking</small>` : ""}</td>
             <td class="num hide-sm">${usd(r.avg)}</td>
             <td class="hide-md">${r.topCharge ? `<span class="charge" title="${esc(r.topCharge.code)}">${esc(r.topCharge.code.replace(/\.\s.*$/, ""))}</span><small>${esc(r.topCharge.code.replace(/^[^.]*\.\s*/, ""))} · ${r.topCharge.n}×</small>` : "–"}</td>
@@ -934,7 +948,7 @@
     const d = lbData;
     const sameView = d && d.period === lb.period && d.offset === lb.offset && d.metric === lb.metric;
     const seg = LB_PERIODS.map(([k, label]) => `<button type="button" class="seg-btn${lb.period === k ? " on" : ""}" data-lb-period="${k}">${label}</button>`).join("");
-    const metricSeg = [["total", "Total fines ($)"], ["fines", "Number of fines"]]
+    const metricSeg = [["total", "Total fines ($)"], ["fines", "Number of fines"], ["warnings", "Warnings"]]
       .map(([k, label]) => `<button type="button" class="seg-btn${lb.metric === k ? " on" : ""}" data-lb-metric="${k}">${label}</button>`).join("");
     const label = sameView ? d.label : "Loading…";
     const range = sameView ? d.range : "";
@@ -951,27 +965,33 @@
           <div class="lb-kpi"><span>Fines issued</span><b>${usd(t.total)}</b>${delta(t.total, p && p.total, true)}</div>
           <div class="lb-kpi"><span>Fines written</span><b>${num(t.fines)}</b>${delta(t.fines, p && p.fines)}</div>
           <div class="lb-kpi"><span>Reports</span><b>${num(t.reports)}</b>${delta(t.reports, p && p.reports)}</div>
+          <div class="lb-kpi"><span>Written warnings</span><b>${num(t.warnings)}</b>${delta(t.warnings || 0, p && p.warnings)}${t.warnings ? `<div class="kpi-delta">${Math.round((t.warnings / (t.warnings + t.citations)) * 100)}% of traffic stops</div>` : ""}</div>
           <div class="lb-kpi"><span>Officers on the board</span><b>${num(t.officers)}<small> of ${num(t.roster)}</small></b><div class="kpi-delta">${t.fines ? "Avg " + usd((t.reportTotal != null ? t.reportTotal : t.total) / t.fines) + " per fine" : "&nbsp;"}</div></div>
         </div>
         ${lbStanding()}
         ${d.rows.length ? podium(d.rows) + lbTable(d.rows) : `
           <section class="panel lb-empty">
             <div class="build-art">${icon("trophy")}</div>
-            <h2>No fines ${d.isCurrent ? esc(LB_UNIT[d.period]) + " yet" : "in this period"}</h2>
-            <p>${d.isCurrent ? "The first officer to generate a citation or parking ticket takes the top spot." : "Nobody generated a citation or parking ticket in this period."}</p>
+            <h2>No ${isWarn() ? "written warnings" : "fines"} ${d.isCurrent ? esc(LB_UNIT[d.period]) + " yet" : "in this period"}</h2>
+            <p>${isWarn()
+              ? (d.isCurrent ? "The first officer to log a written warning takes the top spot." : "Nobody logged a written warning in this period.")
+              : (d.isCurrent ? "The first officer to generate a citation or parking ticket takes the top spot." : "Nobody generated a citation or parking ticket in this period.")}</p>
             ${d.isCurrent ? `<a class="btn primary" href="#/citations">Open the Citation Generator</a>` : ""}
           </section>`}
-        ${d.idle.length ? `<section class="lb-idle"><div class="lb-idle-head">No reports ${d.isCurrent ? esc(LB_UNIT[d.period]) : "in this period"} <em>${d.idle.length}</em></div>
+        ${d.idle.length ? `<section class="lb-idle"><div class="lb-idle-head">No ${isWarn() ? "warnings" : "reports"} ${d.isCurrent ? esc(LB_UNIT[d.period]) : "in this period"} <em>${d.idle.length}</em></div>
           <div class="lb-idle-list">${d.idle.map((r) => `<span class="idle-chip${r.me ? " is-me" : ""}"><span class="avatar sm">${esc(initials(r.name))}</span>${esc(r.name)}</span>`).join("")}</div></section>` : ""}
-        <p class="lb-foot">Updated ${esc(agoText(d.generatedAt))}. Counts every citation and parking ticket generated in the Citation Generator, by the stop's date and time (server time). ${d.period === "all" && t.carry ? `All time includes officers' starting totals (everything up to when the total was set); reports filed after that add on top. ` : ""}${d.period === "day" ? "Days follow the real-life day in Eastern time, so reports after server midnight still count for today. " : ""}Editing or deleting a report there updates the board.</p>`;
+        <p class="lb-foot">Updated ${esc(agoText(d.generatedAt))}. Counts every citation and parking ticket generated in the Citation Generator, plus written warnings logged with Copy &amp; Log, by the stop's date and time (server time). Warnings carry no fines, so they only count on the Warnings board. ${d.period === "all" && t.carry ? `All time includes officers' starting totals (everything up to when the total was set); reports filed after that add on top. ` : ""}${d.period === "day" ? "Days follow the real-life day in Eastern time, so reports after server midnight still count for today. " : ""}Editing or deleting a report there updates the board.</p>`;
     }
 
     app.innerHTML = `
       <section class="hero lb-hero">
         <div class="hero-text">
           <div class="eyebrow"><span class="dot"></span>Traffic Division · Leaderboard</div>
-          <h1>Who's writing <span class="accent">the most paper?</span></h1>
-          <p>Fines issued by every officer on the hub, ranked by ${lb.metric === "fines" ? "how many fines they've written" : "total dollars issued"}.</p>
+          ${isWarn()
+            ? `<h1>Not every stop <span class="accent">needs a ticket.</span></h1>
+          <p>Written warnings logged by every officer on the hub, with the share of their traffic stops that ended in one.</p>`
+            : `<h1>Who's writing <span class="accent">the most paper?</span></h1>
+          <p>Fines issued by every officer on the hub, ranked by ${lb.metric === "fines" ? "how many fines they've written" : "total dollars issued"}.</p>`}
         </div>
         <div class="hero-trophy">${icon("trophy")}</div>
       </section>
