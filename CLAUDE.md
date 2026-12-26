@@ -9,6 +9,15 @@ Static website for LSPD officers on GTA World (a text-based heavy-RP server). It
 
 The repo is still named `ftp-checklist-guide`.
 
+## Collaboration
+- The owner is GitHub user `jwgracen`. As of December 2026 the owner is adding a second collaborator, so a session may be run by either of them. "The owner" in this file always means `jwgracen`; don't assume the person you're working with is the owner.
+- Rules in this file marked as the owner's (fixed report formats, features turned off, and so on) apply to everyone. If a collaborator asks for something that conflicts with one, point it out and suggest they check with the owner first.
+- Fetch and check for new commits on `main` before starting and before pushing, and never overwrite the other person's work. `app.js`, `styles.css` and `citations/index.html` are large shared files, so keep edits small and targeted to avoid merge conflicts.
+- Pushing to `main` deploys to the live site right away. Work on a branch first.
+- The repo is public. Never commit email addresses, other personal details, secrets or passwords. Don't write the collaborator's email into any file here.
+- Claude's private memory isn't shared between people. Anything both people's sessions need to know belongs in this file; keep it up to date when behaviour changes.
+- GitHub access, a hub account (approved on `#/admin`) and Vercel/database access are three separate things. Having one doesn't give the others.
+
 ## Hub shell and adding tools
 - Every tool is one entry in `TOOLS` at the top of `app.js` (`id`, `name`, `unit`, `icon`, `status`, `route`, `desc`, optional `planned[]`). The sidebar, the dashboard cards and the router all read from it.
 - `status: "soon"` shows an "In development" card and a placeholder page at `#/tool/<id>`. To make a tool live: set `status: "live"` and a `route` (e.g. `#/citations`), add a render function, and add its route to `render()` and `routeKey()` in app.js. Give it its own breadcrumbs with `setCrumbs()`.
