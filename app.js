@@ -115,6 +115,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Dec 2026", text: "Citation Generator: 12 new infractions (403, 406, 410, 415, 416, 422, 423, 425, 426, 427, 436 and 442) with full narratives, and the infraction list is now in penal code order. Parking tickets can charge IC 406. Unregistered Vehicle." },
     { date: "Dec 2026", text: "Citation Generator: fuller, more court-ready narratives for every infraction, whether it's the primary, secondary or a later charge." },
     { date: "Dec 2026", text: "Quick Copy: new {officerfirstname} placeholder for your first name. Admins add scenarios with New scenario and sections with Add a section in the editor." },
     { date: "Dec 2026", text: "Citation Generator: add up to six infractions on one citation with the + button, each written into the narrative. Admins can edit every narrative line under Management, Citation narratives." },

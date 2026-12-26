@@ -13,15 +13,28 @@
   const icon = (n) => hub().icon(n);
   const toast = (m, err) => hub().showToast(m, err);
 
+  // Penal code order, matching the generator's dropdowns.
   const INFRACTIONS = [
-    { key: "excessive-speeding", code: "IC 411", name: "Excessive Speeding" },
+    { key: "no-license", code: "IC 403", name: "Failure to Produce Driver's License" },
+    { key: "unregistered", code: "IC 406", name: "Unregistered Vehicle" },
     { key: "no-insurance", code: "IC 407", name: "No Insurance" },
-    { key: "failure-to-yield", code: "IC 413", name: "Failure to Yield at Intersection" },
+    { key: "speeding-410", code: "IC 410", name: "Speeding" },
+    { key: "excessive-speeding", code: "IC 411", name: "Excessive Speeding" },
     { key: "failure-to-stop", code: "IC 412", name: "Failure to Yield/Stop to a Traffic Control Device" },
-    { key: "tinted-windows", code: "IC 429", name: "Tinted Windows" },
-    { key: "one-way", code: "IC 424", name: "Driving Against One-Way Traffic" },
+    { key: "failure-to-yield", code: "IC 413", name: "Failure to Yield at Intersection" },
+    { key: "crosswalk", code: "IC 415", name: "Failure to Yield for Crosswalk" },
+    { key: "emergency-vehicle", code: "IC 416", name: "Failure to Yield to an Emergency Vehicle" },
     { key: "lane-entry", code: "IC 417", name: "Improper Lane Entry while Turning" },
     { key: "headlights", code: "IC 421", name: "Drive Without Headlights" },
+    { key: "unsafe-reversing", code: "IC 422", name: "Unsafe Reversing" },
+    { key: "obstructing-traffic", code: "IC 423", name: "Obstructing Traffic" },
+    { key: "one-way", code: "IC 424", name: "Driving Against One-Way Traffic" },
+    { key: "imprudent-driving", code: "IC 425", name: "Imprudent Driving" },
+    { key: "electronic-device", code: "IC 426", name: "Use of an Electronic Device while Driving" },
+    { key: "noise", code: "IC 427", name: "Vehicular Noise Violation" },
+    { key: "tinted-windows", code: "IC 429", name: "Tinted Windows" },
+    { key: "unsafe-vehicle", code: "IC 436", name: "Operation of Unsafe Motor Vehicle" },
+    { key: "vespucci-beach", code: "IC 442", name: "Operation of an Unauthorized Vehicle on Vespucci Beach" },
   ];
   // In the order they're listed under each infraction.
   const PARTS = [
