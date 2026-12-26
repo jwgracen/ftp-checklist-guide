@@ -2872,6 +2872,7 @@
           <option value="tinted-windows">IC 429. Tinted Windows</option>
           <option value="one-way">IC 424. Driving Against One-Way Traffic</option>
           <option value="lane-entry">IC 417. Improper Lane Entry while Turning</option>
+          <option value="headlights">IC 421. Drive Without Headlights</option>
         </select>
       </div>
       <div class="field" id="primary-fine-wrap" style="display:none">
@@ -4612,6 +4613,11 @@
       code: "IC 417. Improper Lane Entry while Turning",
       fineType: "variable",
       fineOptions: ["$2,500", "$5,000", "$7,500"]
+    },
+    "headlights": {
+      code: "IC 421. Drive Without Headlights",
+      fineType: "fixed",
+      fixedFine: "$2,500"
     }
   };
 
@@ -4743,6 +4749,18 @@
       };
     }
 
+    // The owner's wording for IC 421 ends with the citation, so it has no closing line.
+    if (key === "headlights") {
+      return {
+        body: "At approximately " + timeText + " on " + date + ", I observed " + defendantName + " operating a " + vehicle +
+          " on " + street + " without its headlights illuminated. " +
+          "I initiated a traffic stop on the vehicle and made contact with the driver. " +
+          "I advised the defendant of the reason for the stop and informed them that operating a motor vehicle without the required headlights illuminated is a violation of traffic regulations. " +
+          "The defendant was subsequently issued a citation for IC 421. Drive Without Headlights.",
+        closing: ""
+      };
+    }
+
     return null;
   }
 
@@ -4812,7 +4830,7 @@
       var impoundLine = impoundNarrativeSentence(val("in-defendant-name"), val("in-impound-other-days"));
       if (impoundLine) parts.push(impoundLine);
     }
-    parts.push(bc.closing);
+    if (bc.closing) parts.push(bc.closing);
     return parts.join(" ");
   }
 
@@ -5421,6 +5439,9 @@
       { label: "1st Offense", fine: 2500, imp: 0, sus: 0 },
       { label: "2nd Offense", fine: 5000, imp: 0, sus: 0 },
       { label: "3rd & Consecutive", fine: 7500, imp: 2, sus: 3 }
+    ],
+    "headlights": [
+      { label: "1st Offense", fine: 2500, imp: 0, sus: 0 }
     ]
   };
 
@@ -6580,7 +6601,7 @@
   }
 
   function chargeShort(key) {
-    return { "excessive-speeding": "411", "speeding-410": "410", "no-insurance": "407", "failure-to-yield": "413", "failure-to-stop": "412", "tinted-windows": "429", "one-way": "424", "lane-entry": "417", "parking-418": "418 (Parking)", "parking-407": "407 (Parking)" }[key] || key;
+    return { "excessive-speeding": "411", "speeding-410": "410", "no-insurance": "407", "failure-to-yield": "413", "failure-to-stop": "412", "tinted-windows": "429", "one-way": "424", "lane-entry": "417", "headlights": "421", "parking-418": "418 (Parking)", "parking-407": "407 (Parking)" }[key] || key;
   }
 
   function hintHtml(kind, list) {
@@ -6844,10 +6865,11 @@
     "tinted-windows": "429 · Tinted Windows",
     "one-way": "424 · Driving Against One-Way",
     "lane-entry": "417 · Improper Lane Entry",
+    "headlights": "421 · Drive Without Headlights",
     "parking-418": "418 · Prohibited Parking (Parking)",
     "parking-407": "407 · No Insurance (Parking)"
   };
-  var CHARGE_ORDER = ["excessive-speeding", "speeding-410", "no-insurance", "failure-to-yield", "failure-to-stop", "tinted-windows", "one-way", "lane-entry", "parking-418", "parking-407"];
+  var CHARGE_ORDER = ["excessive-speeding", "speeding-410", "no-insurance", "failure-to-yield", "failure-to-stop", "tinted-windows", "one-way", "lane-entry", "headlights", "parking-418", "parking-407"];
   var MONTHS_UP = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
   var DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   var statsPage = document.getElementById("stats-page");
