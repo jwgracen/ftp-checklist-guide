@@ -2979,6 +2979,10 @@
         <label for="in-evidence-additional">B. Additional Evidence <span style="font-weight:400">(optional)</span></label>
         <textarea id="in-evidence-additional" placeholder="Describe any additional evidence, if any."></textarea>
       </div>
+      <div class="field full">
+        <label for="in-evidence-picture-link">Picture Link <span style="font-weight:400">(optional, added to the report as (( LINK )))</span></label>
+        <input type="text" id="in-evidence-picture-link" placeholder="e.g. https://i.imgur.com/abc123.png" autocomplete="off">
+      </div>
     </div>
   </div>
 
@@ -4952,15 +4956,44 @@
     var dashLink = val("in-dash-link");
     document.getElementById("out-evidence-dash").textContent =
       dashLink ? (dashText ? dashText + " " : "") + "(( " + dashLink + " ))" : dashText;
-    document.getElementById("out-evidence-additional").textContent = val("in-evidence-additional");
+    document.getElementById("out-evidence-additional").textContent =
+      withLink(val("in-evidence-additional"), val("in-evidence-picture-link"));
 
     document.getElementById("report-shell").classList.add("visible");
     document.getElementById("citation-toolbar").classList.add("visible");
   }
 
+  // "Text (( LINK ))", like the dashcam line. Used for the Additional Evidence
+  // picture link.
+  function withLink(text, link) {
+    return link ? (text ? text + " " : "") + "(( " + link + " ))" : text;
+  }
+
+  // Additional Evidence auto line: No Insurance or Tinted Windows as the primary
+  // or secondary charge fills in the matching photograph line. The box is only
+  // rewritten while it is empty or still holds one of these automatic texts, so
+  // anything the officer typed is kept.
+  (function setupEvidencePhotoLine() {
+    var PHOTO = { "no-insurance": "expired insurance", "tinted-windows": "tint meter" };
+    var ORDER = ["no-insurance", "tinted-windows"];
+    var box = document.getElementById("in-evidence-additional");
+    function line(key) { return "** A photograph of the " + PHOTO[key] + " would be attached. **"; }
+    function autoText(keys) {
+      return ORDER.filter(function (k) { return keys.indexOf(k) !== -1; }).map(line).join("\n");
+    }
+    var known = ["", autoText(["no-insurance"]), autoText(["tinted-windows"]), autoText(ORDER)];
+    function refresh() {
+      if (known.indexOf(box.value.trim()) === -1) return;
+      box.value = autoText([val("in-primary-infraction"), val("in-secondary-infraction")]);
+    }
+    ["in-primary-infraction", "in-secondary-infraction"].forEach(function (id) {
+      document.getElementById(id).addEventListener("change", refresh);
+    });
+  })();
+
   // ---------- Fail-safe: required-field validation ----------
   // Every visible field in the form is required, except the ones listed here.
-  var OPTIONAL_FIELDS = ["in-secondary-infraction", "in-evidence-additional"];
+  var OPTIONAL_FIELDS = ["in-secondary-infraction", "in-evidence-additional", "in-evidence-picture-link"];
 
   function isVisible(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
 
@@ -6539,7 +6572,7 @@
     set("out-narrative", rec.narrative || "");
     var dashText = g("in-evidence-dash"), dashLink = g("in-dash-link");
     set("out-evidence-dash", dashLink ? (dashText ? dashText + " " : "") + "(( " + dashLink + " ))" : dashText);
-    set("out-evidence-additional", g("in-evidence-additional"));
+    set("out-evidence-additional", withLink(g("in-evidence-additional"), g("in-evidence-picture-link")));
     return table.outerHTML;
   }
 
