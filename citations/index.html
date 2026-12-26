@@ -2893,6 +2893,7 @@
           <option value="tinted-windows">IC 429. Tinted Windows</option>
           <option value="one-way">IC 424. Driving Against One-Way Traffic</option>
           <option value="lane-entry">IC 417. Improper Lane Entry while Turning</option>
+          <option value="headlights">IC 421. Drive Without Headlights</option>
         </select>
       </div>
       <div class="field" id="secondary-fine-wrap" style="display:none">
@@ -4806,6 +4807,9 @@
     if (key === "lane-entry") {
       return "Additionally, I observed " + ln + " make a turn into the incorrect lane" +
         (street ? " on " + street : "") + ", which resulted in a separate citation for 417. Improper Lane Entry while Turning.";
+    }
+    if (key === "headlights") {
+      return "Additionally, " + defendantName + " was also seen operating the vehicle without its headlights illuminated during active hours and was also cited for IC 421. Drive Without Headlights.";
     }
     return "";
   }
