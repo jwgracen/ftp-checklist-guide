@@ -115,6 +115,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Dec 2026", text: "Leaderboard: the daily, weekly and monthly boards now reset at 4 AM Eastern instead of midnight." },
     { date: "Dec 2026", text: "Citation Generator: 12 new infractions (403, 406, 410, 415, 416, 422, 423, 425, 426, 427, 436 and 442) with full narratives, and the infraction list is now in penal code order. Parking tickets can charge IC 406. Unregistered Vehicle." },
     { date: "Dec 2026", text: "Citation Generator: fuller, more court-ready narratives for every infraction, whether it's the primary, secondary or a later charge." },
     { date: "Dec 2026", text: "Quick Copy: new {officerfirstname} placeholder for your first name. Admins add scenarios with New scenario and sections with Add a section in the editor." },
@@ -987,7 +988,7 @@
           </section>`}
         ${d.idle.length ? `<section class="lb-idle"><div class="lb-idle-head">No ${isWarn() ? "warnings" : "reports"} ${d.isCurrent ? esc(LB_UNIT[d.period]) : "in this period"} <em>${d.idle.length}</em></div>
           <div class="lb-idle-list">${d.idle.map((r) => `<span class="idle-chip${r.me ? " is-me" : ""}"><span class="avatar sm">${esc(initials(r.name))}</span>${esc(r.name)}</span>`).join("")}</div></section>` : ""}
-        <p class="lb-foot">Updated ${esc(agoText(d.generatedAt))}. Counts every citation and parking ticket generated in the Citation Generator, plus written warnings logged with Copy &amp; Log, by the stop's date and time (server time). Warnings carry no fines, so they only count on the Warnings board. ${d.period === "all" && t.carry ? `All time includes officers' starting totals (everything up to when the total was set); reports filed after that add on top. ` : ""}${d.period === "day" ? "Days follow the real-life day in Eastern time, so reports after server midnight still count for today. " : ""}Editing or deleting a report there updates the board.</p>`;
+        <p class="lb-foot">Updated ${esc(agoText(d.generatedAt))}. Counts every citation and parking ticket generated in the Citation Generator, plus written warnings logged with Copy &amp; Log, by the stop's date and time (server time). Warnings carry no fines, so they only count on the Warnings board. ${d.period === "all" && t.carry ? `All time includes officers' starting totals (everything up to when the total was set); reports filed after that add on top. ` : ""}${d.period !== "all" ? "Days, weeks and months reset at 4 AM Eastern time, so a report at 2 AM still counts for the day before. " : ""}Editing or deleting a report there updates the board.</p>`;
     }
 
     app.innerHTML = `

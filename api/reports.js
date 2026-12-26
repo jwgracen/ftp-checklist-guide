@@ -9,9 +9,9 @@
 // POST sync { upserts, deletes } -> { ok, saved, deleted, skipped }
 // GET  leaderboard?period=day|week|month|all&offset=0|-1|...&metric=total|fines|warnings
 //
-// Days run midnight to midnight US Eastern time (the real-life day, see DAY_TZ). Weeks
-// (Monday to Sunday) and months (calendar month) are in server time (UTC), the same
-// clock the reports are written in.
+// Every board resets at 4 AM US Eastern (see DAY_TZ and RESET_HOUR): days run 4 AM to
+// 4 AM, weeks Monday 4 AM to the next Monday 4 AM, months the 1st at 4 AM to the next
+// 1st at 4 AM. Reports themselves keep their server time (UTC) stop_at.
 
 import { json } from "../lib/auth.js";
 import { db, ensureSchema } from "../lib/db.js";
@@ -66,6 +66,7 @@ function cleanReport(r) {
 // stop written after midnight server time (7 or 8 PM Eastern) still counts for "today".
 // Uses the IANA zone, so it's EST in winter and EDT in summer with no edits.
 const DAY_TZ = "America/New_York";
+const RESET_HOUR = 4; // boards roll over at 4 AM Eastern, not midnight
 const tzParts = new Intl.DateTimeFormat("en-US", {
   timeZone: DAY_TZ, hourCycle: "h23",
   year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric",
@@ -78,40 +79,42 @@ function zoned(date) {
   return { y: p.year, mo: p.month - 1, d: p.day, h: p.hour % 24, mi: p.minute, s: p.second };
 }
 
-// The instant DAY_TZ's clock reads midnight on y/mo/d (overflowing days are fine).
-function zonedMidnight(y, mo, d) {
-  const wall = Date.UTC(y, mo, d);
+// The instant DAY_TZ's clock reads RESET_HOUR on y/mo/d (overflowing days are fine).
+function zonedReset(y, mo, d) {
+  const wall = Date.UTC(y, mo, d, RESET_HOUR);
   const offsetAt = (t) => { const z = zoned(new Date(t)); return Date.UTC(z.y, z.mo, z.d, z.h, z.mi, z.s) - Math.floor(t / 1000) * 1000; };
   let t = wall - offsetAt(wall);
   t = wall - offsetAt(t); // second pass in case the offset differs at the real instant (DST)
   return new Date(t);
 }
 
-// [start, end) for a period, plus a readable label. Days are US Eastern; weeks and
-// months are server time.
+// [start, end) for a period, plus a readable label. All in US Eastern, rolling over at
+// RESET_HOUR, so 1 AM Eastern still belongs to the day (and week, month) before.
 function periodRange(period, offset) {
   const now = new Date();
-  const y = now.getUTCFullYear(), mo = now.getUTCMonth(), d = now.getUTCDate();
+  const et = zoned(now);
+  // The board's current date: before 4 AM it's still yesterday.
+  const today = new Date(Date.UTC(et.y, et.mo, et.d - (et.h < RESET_HOUR ? 1 : 0)));
+  const y = today.getUTCFullYear(), mo = today.getUTCMonth(), d = today.getUTCDate();
+  // A 4 AM Eastern instant is 08:00 or 09:00 UTC, so its UTC date is the Eastern date.
   const fmt = (x) => `${String(x.getUTCDate()).padStart(2, "0")} ${MONTHS[x.getUTCMonth()].charAt(0)}${MONTHS[x.getUTCMonth()].slice(1).toLowerCase()} ${x.getUTCFullYear()}`;
   if (period === "day") {
-    const et = zoned(now);
-    const s = zonedMidnight(et.y, et.mo, et.d + offset);
-    const e = zonedMidnight(et.y, et.mo, et.d + offset + 1);
-    // Eastern midnight is 04:00 or 05:00 UTC, so the UTC date of `s` is the Eastern date.
+    const s = zonedReset(y, mo, d + offset);
+    const e = zonedReset(y, mo, d + offset + 1);
     const label = offset === 0 ? "Today" : offset === -1 ? "Yesterday" : fmt(s);
-    return { start: s, end: e, label, range: fmt(s) + " (Eastern)" };
+    return { start: s, end: e, label, range: fmt(s) + " (4 AM Eastern)" };
   }
   if (period === "week") {
-    const dow = (now.getUTCDay() + 6) % 7; // Monday = 0
-    const s = new Date(Date.UTC(y, mo, d - dow + 7 * offset));
-    const e = new Date(Date.UTC(y, mo, d - dow + 7 * offset + 7));
+    const dow = (today.getUTCDay() + 6) % 7; // Monday = 0
+    const s = zonedReset(y, mo, d - dow + 7 * offset);
+    const e = zonedReset(y, mo, d - dow + 7 * offset + 7);
     const last = new Date(e.getTime() - 86400e3);
     const label = offset === 0 ? "This week" : offset === -1 ? "Last week" : `Week of ${fmt(s).replace(/ \d{4}$/, "")}`;
     return { start: s, end: e, label, range: `${fmt(s)} to ${fmt(last)}` };
   }
   if (period === "month") {
-    const s = new Date(Date.UTC(y, mo + offset, 1));
-    const e = new Date(Date.UTC(y, mo + offset + 1, 1));
+    const s = zonedReset(y, mo + offset, 1);
+    const e = zonedReset(y, mo + offset + 1, 1);
     const name = s.toLocaleString("en-US", { month: "long", timeZone: "UTC" }) + " " + s.getUTCFullYear();
     const label = offset === 0 ? "This month" : offset === -1 ? "Last month" : name;
     return { start: s, end: e, label, range: name };
