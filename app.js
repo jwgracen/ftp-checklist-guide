@@ -115,6 +115,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Dec 2026", text: "Citation Generator: fuller, more court-ready narratives for every infraction, whether it's the primary, secondary or a later charge." },
     { date: "Dec 2026", text: "Quick Copy: new {officerfirstname} placeholder for your first name. Admins add scenarios with New scenario and sections with Add a section in the editor." },
     { date: "Dec 2026", text: "Citation Generator: add up to six infractions on one citation with the + button, each written into the narrative. Admins can edit every narrative line under Management, Citation narratives." },
     { date: "Dec 2026", text: "New Case Board: open a case for a complex scene, log people, vehicles, evidence and a timeline, see how they connect and build the report from it." },
