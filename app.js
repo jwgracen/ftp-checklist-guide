@@ -115,6 +115,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Dec 2026", text: "Quick Copy: new {officerfirstname} placeholder for your first name. Admins add scenarios with New scenario and sections with Add a section in the editor." },
     { date: "Dec 2026", text: "Citation Generator: add up to six infractions on one citation with the + button, each written into the narrative. Admins can edit every narrative line under Management, Citation narratives." },
     { date: "Dec 2026", text: "New Case Board: open a case for a complex scene, log people, vehicles, evidence and a timeline, see how they connect and build the report from it." },
     { date: "Nov 2026", text: "The All time Leaderboard can start from an officer's full total set by an admin, with new reports adding on top. Daily, weekly and monthly boards only count reports." },
@@ -468,7 +469,7 @@
   const QC_TOKENS = [
     ["{name}", "Full name"], ["{first}", "First name"], ["{last}", "Last name"], ["{vehicle}", "Vehicle"], ["{plate}", "Plate"],
     ["{him}", "him / her / them"], ["{his}", "his / her / their"],
-    ["{officer}", "Your name"], ["{officerlast}", "Your last name"], ["{rank}", "Your rank"], ["{callsign}", "Your callsign"],
+    ["{officer}", "Your name"], ["{officerfirstname}", "Your first name"], ["{officerlast}", "Your last name"], ["{rank}", "Your rank"], ["{callsign}", "Your callsign"],
   ];
   const qc = {
     lib: null, defaults: null, meta: {}, loading: false, error: null,
@@ -500,6 +501,7 @@
       him: { text: pron[0], fb: false },
       his: { text: pron[1], fb: false },
       officer: v(offWords.join(" "), "Officer"),
+      officerfirstname: v(offWords[0] || "", "Officer"),
       officerlast: v(offWords.length ? offWords[offWords.length - 1] : "", "Officer"),
       rank: v(p.rank || "", "Officer"),
       callsign: v(p.callsign || "", "my unit"),
@@ -582,11 +584,11 @@
       const n = c.sections.reduce((t, x) => t + x.lines.length, 0);
       const on = cat && (qc.draft ? qc.draft._origId === c.id : c.id === cat.id);
       return `<button type="button" class="chip${on ? " active" : ""}" data-qc-cat="${esc(c.id)}" ${qc.draft ? "disabled" : ""}>${icon(c.icon || "chat")}${esc(c.name)}<span>${n}</span></button>`;
-    }).join("")}${qcIsAdmin() && !qc.draft ? `<button type="button" class="chip qc-add" data-qc="new-cat">${icon("plus")}New category</button>` : ""}${qc.draft && !qc.draft._origId ? `<button type="button" class="chip active">${icon(qc.draft.icon || "chat")}${esc(qc.draft.name || "New category")}</button>` : ""}</div>`;
+    }).join("")}${qcIsAdmin() && !qc.draft ? `<button type="button" class="chip qc-add" data-qc="new-cat">${icon("plus")}New scenario</button>` : ""}${qc.draft && !qc.draft._origId ? `<button type="button" class="chip active">${icon(qc.draft.icon || "chat")}${esc(qc.draft.name || "New scenario")}</button>` : ""}</div>`;
 
     let body;
     if (!cat) {
-      body = `<section class="panel lb-empty"><div class="build-art">${icon("chat")}</div><h2>No categories yet</h2><p>${qcIsAdmin() ? "Add the first category with New category." : "An admin hasn't added any lines yet."}</p></section>`;
+      body = `<section class="panel lb-empty"><div class="build-art">${icon("chat")}</div><h2>No scenarios yet</h2><p>${qcIsAdmin() ? "Add the first scenario with New scenario." : "An admin hasn't added any lines yet."}</p></section>`;
     } else if (qc.draft) {
       body = qcEditor(qc.draft);
     } else {
@@ -597,7 +599,7 @@
         <section class="panel qc-cat">
           <div class="qc-cat-head">
             <span class="detail-icon">${icon(cat.icon || "chat")}</span>
-            <div class="qc-cat-title"><h2>${esc(cat.name)}</h2><small>${plural(total, "line")} in ${plural(cat.sections.length, "step")}. Click a line to copy it.</small></div>
+            <div class="qc-cat-title"><h2>${esc(cat.name)}</h2><small>${plural(total, "line")} in ${plural(cat.sections.length, "section")}. Click a line to copy it.</small></div>
             <div class="qc-cat-actions">
               <div class="qc-progress" title="Lines copied for this subject"><div class="bar"><i style="width:${total ? (done / total) * 100 : 0}%"></i></div><span>${done} of ${total} copied</span></div>
               ${done ? `<button type="button" class="btn sm" data-qc="reset-sent">Reset</button>` : ""}
@@ -642,10 +644,10 @@
       <section class="panel qc-editor">
         <div class="qc-cat-head">
           <span class="detail-icon">${icon("pencil")}</span>
-          <div class="qc-cat-title"><h2>${d._origId ? "Editing " + esc(d.name) : "New category"}</h2><small>Changes are shared with every officer once you save. One line per row; each row is one chat message.</small></div>
+          <div class="qc-cat-title"><h2>${d._origId ? "Editing " + esc(d.name) : "New scenario"}</h2><small>Changes are shared with every officer once you save. One line per row; each row is one chat message.</small></div>
         </div>
         <div class="qc-edit-meta">
-          <label class="qc-field"><span>Category name</span><input data-qe="name" value="${esc(d.name)}" maxlength="60" placeholder="e.g. Felony Stop"></label>
+          <label class="qc-field"><span>Scenario name</span><input data-qe="name" value="${esc(d.name)}" maxlength="60" placeholder="e.g. Felony Stop"></label>
           <div class="qc-field"><span>Icon</span><div class="qc-icon-pick">${QC_ICONS.map((ic) => `<button type="button" class="icon-btn${d.icon === ic ? " on" : ""}" data-qe-icon="${ic}" title="${ic}">${icon(ic)}</button>`).join("")}</div></div>
           <div class="qc-field"><span>Highlight in the subject bar</span><div class="qc-uses">${Object.entries(QC_FIELDS).map(([k, l]) => `<label class="qc-check"><input type="checkbox" data-qe-use="${k}" ${d.uses.includes(k) ? "checked" : ""}> ${l}</label>`).join("")}</div></div>
         </div>
@@ -654,18 +656,18 @@
           <div class="qc-edit-sec">
             <div class="qc-edit-sec-head">
               <span class="qc-step">${si + 1}</span>
-              <input data-qe-title="${si}" value="${esc(sec.title)}" maxlength="60" placeholder="Step name">
+              <input data-qe-title="${si}" value="${esc(sec.title)}" maxlength="60" placeholder="Section name, e.g. Wrap up">
               <button type="button" class="icon-btn" data-qe-move="${si}:-1" title="Move up" ${si === 0 ? "disabled" : ""}>${icon("up")}</button>
               <button type="button" class="icon-btn" data-qe-move="${si}:1" title="Move down" ${si === d.sections.length - 1 ? "disabled" : ""}>${icon("down")}</button>
-              <button type="button" class="icon-btn danger" data-qe-del="${si}" title="Delete this step">${icon("trash")}</button>
+              <button type="button" class="icon-btn danger" data-qe-del="${si}" title="Delete this section">${icon("trash")}</button>
             </div>
             <textarea data-qe-lines="${si}" rows="${Math.max(3, sec.lines.length + 1)}" spellcheck="true" placeholder="/me does something with {name}.">${esc(sec.lines.join("\n"))}</textarea>
           </div>`).join("")}
-          <button type="button" class="btn qc-add-sec" data-qe="add-sec">${icon("plus")}Add a step</button>
+          <button type="button" class="btn qc-add-sec" data-qe="add-sec">${icon("plus")}Add a section</button>
         </div>
         <div class="qc-edit-bar">
-          ${d._origId ? `<button type="button" class="btn danger-ghost" data-qe="delete-cat">${icon("trash")}Delete category</button>` : ""}
-          ${hasDefault ? `<button type="button" class="btn" data-qe="restore" title="Put back the built-in lines for this category">Restore default lines</button>` : ""}
+          ${d._origId ? `<button type="button" class="btn danger-ghost" data-qe="delete-cat">${icon("trash")}Delete scenario</button>` : ""}
+          ${hasDefault ? `<button type="button" class="btn" data-qe="restore" title="Put back the built-in lines for this scenario">Restore default lines</button>` : ""}
           <span class="spacer"></span>
           <button type="button" class="btn" data-qe="cancel">Cancel</button>
           <button type="button" class="btn primary" data-qe="save" ${qc.saving ? "disabled" : ""}>${qc.saving ? "Saving…" : "Save changes"}</button>
@@ -745,7 +747,7 @@
     }
     if (a === "reset-sent") { [...qc.sent].filter((k) => k.startsWith(cat.id + "|")).forEach((k) => qc.sent.delete(k)); renderQuickCopy(); return; }
     if (a === "edit" && qcIsAdmin()) { qc.draft = Object.assign(JSON.parse(JSON.stringify(cat)), { _origId: cat.id }); renderQuickCopy(); window.scrollTo(0, 0); return; }
-    if (a === "new-cat" && qcIsAdmin()) { qc.draft = { id: "", name: "", icon: "chat", uses: ["name"], sections: [{ title: "First step", lines: [] }], _origId: null }; renderQuickCopy(); return; }
+    if (a === "new-cat" && qcIsAdmin()) { qc.draft = { id: "", name: "", icon: "chat", uses: ["name"], sections: [{ title: "First section", lines: [] }], _origId: null }; renderQuickCopy(); return; }
 
     // ----- editor -----
     if (!qc.draft) return;
@@ -770,7 +772,7 @@
     if (t.dataset.qeDel) {
       qcReadDraft();
       const i = +t.dataset.qeDel;
-      if (d.sections[i].lines.length && !confirm(`Delete the step "${d.sections[i].title}" and its ${d.sections[i].lines.length} lines?`)) return;
+      if (d.sections[i].lines.length && !confirm(`Delete the section "${d.sections[i].title}" and its ${d.sections[i].lines.length} lines?`)) return;
       d.sections.splice(i, 1); renderQuickCopy(); return;
     }
     const q = t.dataset.qe;
@@ -778,25 +780,25 @@
     if (q === "cancel") { qc.draft = null; renderQuickCopy(); return; }
     if (q === "restore") {
       const def = qc.defaults.categories.find((c) => c.id === d._origId);
-      if (def && confirm(`Replace the ${d.name} lines with the built-in defaults? Your edits to this category will be lost once you save.`)) {
+      if (def && confirm(`Replace the ${d.name} lines with the built-in defaults? Your edits to this scenario will be lost once you save.`)) {
         qc.draft = Object.assign(JSON.parse(JSON.stringify(def)), { _origId: d._origId }); renderQuickCopy();
       }
       return;
     }
     if (q === "delete-cat") {
-      if (!confirm(`Delete the ${d.name} category and all its lines for everyone?`)) return;
+      if (!confirm(`Delete the ${d.name} scenario and all its lines for everyone?`)) return;
       await qcSave(qcCats().filter((c) => c.id !== d._origId), `${d.name} deleted`);
       return;
     }
     if (q === "save") {
       qcReadDraft();
-      if (!d.name.trim()) { showToast("Give the category a name first", true); return; }
+      if (!d.name.trim()) { showToast("Give the scenario a name first", true); return; }
       d.sections = d.sections.filter((x) => x.title.trim() || x.lines.length).map((x) => ({ title: x.title.trim() || "Untitled", lines: x.lines }));
       const slugged = d._origId || d.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
       const next = d._origId
         ? qcCats().map((c) => (c.id === d._origId ? Object.assign({}, d, { id: d._origId }) : c))
         : qcCats().concat([Object.assign({}, d, { id: slugged })]);
-      if (await qcSave(next)) { qc.cat = d._origId || slugged; }
+      if (await qcSave(next)) { qc.cat = d._origId || slugged; renderQuickCopy(); }
       return;
     }
   });
