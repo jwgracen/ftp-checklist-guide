@@ -278,6 +278,13 @@
     padding-right: 2rem;
   }
   .combobox-wrap { position: relative; }
+  /* Hub addition: searchable infraction pickers. The real <select> stays in the
+     form (records, events and validation use it) but sits invisibly behind the box. */
+  .select-search-wrap { flex: 1; min-width: 0; }
+  select.select-search-native {
+    position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important;
+    border: 0 !important; opacity: 0; pointer-events: none; clip-path: inset(50%);
+  }
   .combobox-panel {
     position: absolute;
     top: calc(100% + 6px);
@@ -5298,10 +5305,19 @@
       var v = el.value.trim();
       var bad = v === "";
       if ((el.id === "in-impound-days" || el.id === "in-suspension-days") && !bad) bad = !/^[1-9]\d*$/.test(v);
+      // Hub addition: a Tinted Windows charge needs the measured tint level, and a
+      // No Insurance charge needs Insurance changed from Insured.
+      var why = "";
+      if (!bad && el.id === "in-tint" && chargeKeys().indexOf("tinted-windows") !== -1 && v === "Uninspected") {
+        bad = true; why = " (required for Tinted Windows)";
+      }
+      if (!bad && el.id === "in-insurance" && chargeKeys().indexOf("no-insurance") !== -1 && v === "Insured") {
+        bad = true; why = " (required for No Insurance)";
+      }
       if (bad) {
         var panel = el.closest(".panel");
         var h = panel ? panel.querySelector("h2") : null;
-        missing.push({ el: el, label: fieldLabel(el), section: h ? h.textContent.trim() : "" });
+        missing.push({ el: el, label: fieldLabel(el) + why, section: h ? h.textContent.trim() : "" });
       }
     });
     return missing;
@@ -6520,6 +6536,129 @@
   initCombobox("in-street", "street-list");
   initCombobox("in-intersection-1", "street-list");
   initCombobox("in-intersection-2", "street-list");
+
+  // Hub addition: the infraction pickers are searchable like Street and District.
+  // Typing filters the list ("411", "yield", "fail stop"). The <select> stays the
+  // real value: picking sets it and fires "change", and the box follows every
+  // change to it, including ones made in code (loading a record, Clear Form,
+  // the extra slots being rebuilt).
+  function initSelectSearch(select) {
+    var wrap = document.createElement("div");
+    wrap.className = "combobox-wrap select-search-wrap";
+    var input = document.createElement("input");
+    input.type = "text";
+    input.className = "combobox-input select-search";
+    input.autocomplete = "off";
+    input.placeholder = "Type to search, e.g. 411 or speeding";
+    input.setAttribute("aria-label", fieldLabel(select));
+    var panel = document.createElement("div");
+    panel.className = "combobox-panel";
+    select.insertAdjacentElement("beforebegin", wrap);
+    wrap.appendChild(input);
+    wrap.appendChild(panel);
+    select.classList.add("select-search-native");
+    select.tabIndex = -1;
+    select.setAttribute("aria-hidden", "true");
+
+    function label() {
+      var o = select.options[select.selectedIndex];
+      return o && o.value ? o.textContent : "";
+    }
+    function show() { input.value = label(); }
+    var native = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+    Object.defineProperty(select, "value", {
+      configurable: true,
+      get: function () { return native.get.call(this); },
+      set: function (v) { native.set.call(this, v); show(); }
+    });
+    new MutationObserver(function () {
+      show();
+      input.classList.toggle("field-invalid", select.classList.contains("field-invalid"));
+    }).observe(select, { childList: true, attributes: true, attributeFilter: ["class"] });
+    select.addEventListener("change", show);
+    select.addEventListener("focus", function () { input.focus(); });
+
+    var activeIndex = -1;
+    function choices() {
+      return Array.prototype.filter.call(select.options, function (o) { return o.value && !o.disabled; });
+    }
+    function pick(value) {
+      closePanel();
+      var changed = select.value !== value;
+      select.value = value;
+      clearInvalid(select);
+      if (changed) select.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    function render(all) {
+      var words = all ? [] : input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var list = choices().filter(function (o) {
+        var t = o.textContent.toLowerCase();
+        return words.every(function (w) { return t.indexOf(w) !== -1; });
+      });
+      panel.innerHTML = "";
+      if (!list.length) {
+        var empty = document.createElement("div");
+        empty.className = "combobox-empty";
+        empty.textContent = "No matching infraction.";
+        panel.appendChild(empty);
+      }
+      list.forEach(function (o) {
+        var item = document.createElement("div");
+        item.className = "combobox-option";
+        item.textContent = o.textContent;
+        item.setAttribute("data-value", o.value);
+        if (o.value === select.value) item.classList.add("selected");
+        item.addEventListener("mousedown", function (e) { e.preventDefault(); pick(o.value); });
+        panel.appendChild(item);
+      });
+      activeIndex = -1;
+      panel.classList.add("open");
+    }
+    function closePanel() {
+      panel.classList.remove("open");
+      panel.innerHTML = "";
+    }
+    function highlight() {
+      var items = Array.from(panel.querySelectorAll(".combobox-option"));
+      items.forEach(function (it, i) { it.classList.toggle("active", i === activeIndex); });
+      if (items[activeIndex]) items[activeIndex].scrollIntoView({ block: "nearest" });
+    }
+    // Leaving the box: an exact name picks it, an empty box clears the charge,
+    // anything else goes back to the current charge.
+    function settle() {
+      closePanel();
+      var q = input.value.trim().toLowerCase();
+      if (!q) { if (select.value) pick(""); return; }
+      var exact = choices().filter(function (o) { return o.textContent.toLowerCase() === q; })[0];
+      if (exact) pick(exact.value); else show();
+    }
+
+    input.addEventListener("focus", function () { input.select(); render(true); });
+    input.addEventListener("input", function () { render(false); });
+    input.addEventListener("blur", function () { setTimeout(function () { if (document.activeElement !== input) settle(); }, 120); });
+    input.addEventListener("keydown", function (e) {
+      var items = Array.from(panel.querySelectorAll(".combobox-option"));
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (!panel.classList.contains("open")) { render(true); return; }
+        activeIndex = Math.min(activeIndex + 1, items.length - 1);
+        highlight();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeIndex = Math.max(activeIndex - 1, 0);
+        highlight();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        var it = items[activeIndex] || (items.length === 1 ? items[0] : null);
+        if (it) pick(it.getAttribute("data-value")); else settle();
+      } else if (e.key === "Escape") {
+        show();
+        closePanel();
+      }
+    });
+    show();
+  }
+  ALL_SLOTS.forEach(function (prefix) { initSelectSearch(document.getElementById("in-" + prefix + "-infraction")); });
 
   // Typing directly in the narrative box locks it from auto-updates;
   // "Re-fill Narrative" unlocks it again.
