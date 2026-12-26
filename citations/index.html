@@ -2342,6 +2342,14 @@
     .cite-side { width: auto; max-width: var(--page-width); margin: 1.25rem 1rem -0.75rem; position: relative; }
   }
   @media print { .cite-side { display: none !important; } }
+  /* Hub addition: added infractions (Secondary, Third ... Sixth) with a remove button, and the + Add infraction button */
+  .xinf-pick { display: flex; gap: .5rem; align-items: stretch; }
+  .xinf-pick select { flex: 1; min-width: 0; }
+  .xinf-remove { flex: none; width: 2.6rem; padding: 0 !important; font-size: 1.25rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .xinf-remove:hover { color: #ff8a8f; border-color: rgba(255,90,95,.45) !important; }
+  .xinf-add-wrap { margin-top: .9rem; }
+  .xinf-add { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .95rem !important; font-size: .9rem; }
+  .xinf-add span { font-size: 1.15rem; line-height: 1; font-weight: 600; }
 </style>
 </head>
 <body class="page-home">
@@ -2881,9 +2889,10 @@
         <div id="primary-fine-fixed" class="hint" style="display:none;margin-top:.35rem">Fixed fine: $5,000</div>
       </div>
     </div>
-    <div class="grid" style="margin-top:.9rem">
+    <div class="grid xinf-row" id="secondary-row" style="margin-top:.9rem;display:none">
       <div class="field">
-        <label for="in-secondary-infraction">Secondary Infraction <span style="font-weight:400">(optional)</span></label>
+        <label for="in-secondary-infraction">Secondary Infraction</label>
+        <div class="xinf-pick">
         <select id="in-secondary-infraction">
           <option value="">None</option>
           <option value="excessive-speeding">IC 411. Excessive Speeding</option>
@@ -2895,12 +2904,113 @@
           <option value="lane-entry">IC 417. Improper Lane Entry while Turning</option>
           <option value="headlights">IC 421. Drive Without Headlights</option>
         </select>
+        <button type="button" class="secondary xinf-remove" data-xinf-remove="secondary" title="Remove this infraction" aria-label="Remove the secondary infraction">&times;</button>
+        </div>
       </div>
       <div class="field" id="secondary-fine-wrap" style="display:none">
         <label for="in-secondary-fine">Secondary Fine</label>
         <select id="in-secondary-fine" class="fine-select"></select>
         <div id="secondary-fine-fixed" class="hint" style="display:none;margin-top:.35rem">Fixed fine: $5,000</div>
       </div>
+    </div>
+    <div class="grid xinf-row" id="third-row" style="margin-top:.9rem;display:none">
+      <div class="field">
+        <label for="in-third-infraction">Third Infraction</label>
+        <div class="xinf-pick">
+        <select id="in-third-infraction">
+          <option value="">None</option>
+          <option value="excessive-speeding">IC 411. Excessive Speeding</option>
+          <option value="no-insurance">IC 407. No Insurance</option>
+          <option value="failure-to-yield">IC 413. Failure to Yield at Intersection</option>
+          <option value="failure-to-stop">IC 412. Failure to Yield/Stop to a Traffic Control Device</option>
+          <option value="tinted-windows">IC 429. Tinted Windows</option>
+          <option value="one-way">IC 424. Driving Against One-Way Traffic</option>
+          <option value="lane-entry">IC 417. Improper Lane Entry while Turning</option>
+          <option value="headlights">IC 421. Drive Without Headlights</option>
+        </select>
+        <button type="button" class="secondary xinf-remove" data-xinf-remove="third" title="Remove this infraction" aria-label="Remove the third infraction">&times;</button>
+        </div>
+      </div>
+      <div class="field" id="third-fine-wrap" style="display:none">
+        <label for="in-third-fine">Third Fine</label>
+        <select id="in-third-fine" class="fine-select"></select>
+        <div id="third-fine-fixed" class="hint" style="display:none;margin-top:.35rem">Fixed fine: $5,000</div>
+      </div>
+    </div>
+    <div class="grid xinf-row" id="fourth-row" style="margin-top:.9rem;display:none">
+      <div class="field">
+        <label for="in-fourth-infraction">Fourth Infraction</label>
+        <div class="xinf-pick">
+        <select id="in-fourth-infraction">
+          <option value="">None</option>
+          <option value="excessive-speeding">IC 411. Excessive Speeding</option>
+          <option value="no-insurance">IC 407. No Insurance</option>
+          <option value="failure-to-yield">IC 413. Failure to Yield at Intersection</option>
+          <option value="failure-to-stop">IC 412. Failure to Yield/Stop to a Traffic Control Device</option>
+          <option value="tinted-windows">IC 429. Tinted Windows</option>
+          <option value="one-way">IC 424. Driving Against One-Way Traffic</option>
+          <option value="lane-entry">IC 417. Improper Lane Entry while Turning</option>
+          <option value="headlights">IC 421. Drive Without Headlights</option>
+        </select>
+        <button type="button" class="secondary xinf-remove" data-xinf-remove="fourth" title="Remove this infraction" aria-label="Remove the fourth infraction">&times;</button>
+        </div>
+      </div>
+      <div class="field" id="fourth-fine-wrap" style="display:none">
+        <label for="in-fourth-fine">Fourth Fine</label>
+        <select id="in-fourth-fine" class="fine-select"></select>
+        <div id="fourth-fine-fixed" class="hint" style="display:none;margin-top:.35rem">Fixed fine: $5,000</div>
+      </div>
+    </div>
+    <div class="grid xinf-row" id="fifth-row" style="margin-top:.9rem;display:none">
+      <div class="field">
+        <label for="in-fifth-infraction">Fifth Infraction</label>
+        <div class="xinf-pick">
+        <select id="in-fifth-infraction">
+          <option value="">None</option>
+          <option value="excessive-speeding">IC 411. Excessive Speeding</option>
+          <option value="no-insurance">IC 407. No Insurance</option>
+          <option value="failure-to-yield">IC 413. Failure to Yield at Intersection</option>
+          <option value="failure-to-stop">IC 412. Failure to Yield/Stop to a Traffic Control Device</option>
+          <option value="tinted-windows">IC 429. Tinted Windows</option>
+          <option value="one-way">IC 424. Driving Against One-Way Traffic</option>
+          <option value="lane-entry">IC 417. Improper Lane Entry while Turning</option>
+          <option value="headlights">IC 421. Drive Without Headlights</option>
+        </select>
+        <button type="button" class="secondary xinf-remove" data-xinf-remove="fifth" title="Remove this infraction" aria-label="Remove the fifth infraction">&times;</button>
+        </div>
+      </div>
+      <div class="field" id="fifth-fine-wrap" style="display:none">
+        <label for="in-fifth-fine">Fifth Fine</label>
+        <select id="in-fifth-fine" class="fine-select"></select>
+        <div id="fifth-fine-fixed" class="hint" style="display:none;margin-top:.35rem">Fixed fine: $5,000</div>
+      </div>
+    </div>
+    <div class="grid xinf-row" id="sixth-row" style="margin-top:.9rem;display:none">
+      <div class="field">
+        <label for="in-sixth-infraction">Sixth Infraction</label>
+        <div class="xinf-pick">
+        <select id="in-sixth-infraction">
+          <option value="">None</option>
+          <option value="excessive-speeding">IC 411. Excessive Speeding</option>
+          <option value="no-insurance">IC 407. No Insurance</option>
+          <option value="failure-to-yield">IC 413. Failure to Yield at Intersection</option>
+          <option value="failure-to-stop">IC 412. Failure to Yield/Stop to a Traffic Control Device</option>
+          <option value="tinted-windows">IC 429. Tinted Windows</option>
+          <option value="one-way">IC 424. Driving Against One-Way Traffic</option>
+          <option value="lane-entry">IC 417. Improper Lane Entry while Turning</option>
+          <option value="headlights">IC 421. Drive Without Headlights</option>
+        </select>
+        <button type="button" class="secondary xinf-remove" data-xinf-remove="sixth" title="Remove this infraction" aria-label="Remove the sixth infraction">&times;</button>
+        </div>
+      </div>
+      <div class="field" id="sixth-fine-wrap" style="display:none">
+        <label for="in-sixth-fine">Sixth Fine</label>
+        <select id="in-sixth-fine" class="fine-select"></select>
+        <div id="sixth-fine-fixed" class="hint" style="display:none;margin-top:.35rem">Fixed fine: $5,000</div>
+      </div>
+    </div>
+    <div class="xinf-add-wrap" id="xinf-add-wrap" style="display:none">
+      <button type="button" class="secondary xinf-add" id="btn-add-infraction" title="Add another infraction to this citation"><span aria-hidden="true">+</span> Add infraction</button>
     </div>
 
     <div class="charges-list" style="margin-top:.9rem">
@@ -2951,7 +3061,7 @@
       <label for="in-mph">Speed Detected (MPH) <span style="font-weight:400">(required for Excessive Speeding)</span></label>
       <input type="text" id="in-mph" placeholder="e.g. 95">
     </div>
-    <p class="hint">Pick a Primary Infraction and, if this stop resulted in a second citation, a Secondary Infraction. The narrative is built around the Primary; the Secondary adds one line before the closing sentence.</p>
+    <p class="hint">Pick a Primary Infraction, then use <strong>+ Add infraction</strong> for each extra charge from this stop (up to six in total). The narrative is built around the Primary; every added infraction adds a line before the closing sentence.</p>
   </div>
 
 
@@ -4566,21 +4676,109 @@
     return /s$/i.test(name) ? name + "'" : name + "'s";
   }
 
+  // ---------- Narrative templates (hub addition) ----------
+  // The wording of every narrative line is a template with {tokens}. The built-in wording below
+  // is a copy of lib/narrative-defaults.js; admins can change any template on #/admin/narratives,
+  // and the edited set is loaded from /api/narratives when the page opens (and again when the hub
+  // says an admin saved one). Never edit the block between the markers by hand.
+  /* NARRATIVE_DEFAULTS_START (generated by tools/sync_narratives.mjs, do not edit) */
+  var NARRATIVE_DEFAULTS = {
+    "excessive-speeding.primary": "At approximately {time} hours on {date}, I clocked a {vehicle}, indexed \"{plate}\", operated by \"{name}\" at {mph} MPH on {street}. A traffic stop was conducted on the vehicle where the driver was identified. Subsequently, I issued {last} a citation for IC 411. Excessive Speeding.",
+    "excessive-speeding.primaryLeniency": "At approximately {time} hours on {date}, I clocked a {vehicle}, indexed \"{plate}\", operated by \"{name}\" at {mph} MPH on {street}. A traffic stop was conducted on the vehicle where the driver was identified. Using my discretion, I opted to cite {last} for 410. Speeding as opposed to 411. Excessive Speeding due to their cooperation on-scene.",
+    "excessive-speeding.closing": "After explaining the options and timeframe to resolve the ticket, {last} was released from the stop.",
+    "excessive-speeding.secondary": "Additionally, I clocked {last} travelling at {mph} via my unit's speed radar, which resulted in me issuing a separate citation for 411. Excessive Speeding.",
+    "excessive-speeding.additional": "{connector} my unit's speed radar clocked {last} travelling at {mph} MPH, so I issued a further citation for 411. Excessive Speeding.",
+    "no-insurance.primary": "At approximately {time} hours on {date}, I was driving on {street}, behind a {vehicle}, indexed \"{plate}\". While behind the vehicle, my unit's ALPR system alerted to it being uninsured. Due to this, a traffic stop was conducted where the driver was identified as \"{name}\". Subsequently, I issued {last} a citation for 407. No Insurance.",
+    "no-insurance.impounded": "{last's} vehicle was also impounded for one day due to the violation.",
+    "no-insurance.notImpounded": "Using my discretion, I opted not to impound the vehicle for no insurance.",
+    "no-insurance.closing": "After explaining the options and time frame to handle the ticket, {last} was released from the stop.",
+    "no-insurance.secondary": "Additionally, I found {last's} vehicle to be uninsured at the time of the stop, which resulted in a separate citation for 407. No Insurance.",
+    "no-insurance.additional": "{connector} a records check showed the vehicle was uninsured at the time of the stop, so {last} received another citation for 407. No Insurance.",
+    "failure-to-yield.primary": "At approximately {time} hours on {date}, I observed a {vehicle}, indexed \"{plate}\", operated by \"{name}\", fail to yield at the intersection of {street1} and {street2}. Due to this, a traffic stop was conducted where the driver was identified as the defendant named in this report. Subsequently, I issued {last} a citation for 413. Failure to Yield at Intersection.",
+    "failure-to-yield.closing": "After explaining the options and time frame to handle the ticket, {last} was released from the stop.",
+    "failure-to-yield.secondary": "Additionally, I observed {last} fail to yield at the intersection of {street1} and {street2}, resulting in a separate citation for 413. Failure to Yield at Intersection.",
+    "failure-to-yield.additional": "{connector} I watched {last} fail to yield at the intersection of {street1} and {street2}, and an additional citation was issued for 413. Failure to Yield at Intersection.",
+    "failure-to-stop.primary": "At approximately {time} hours on {date}, I observed a {vehicle}, indexed \"{plate}\", operated by \"{name}\", fail to stop at a stop sign on {street}. Due to this, a traffic stop was conducted where the driver was identified as the defendant named in this report. Subsequently, I issued {last} a citation for 412. Failure to Yield/Stop to a Traffic Control Device.",
+    "failure-to-stop.closing": "After explaining the options and time frame to handle the citation, {last} was released from the stop.",
+    "failure-to-stop.secondary": "Additionally, I observed {last} fail to stop at a stop sign on {street}, which resulted in a separate citation for 412. Failure to Yield/Stop to a Traffic Control Device.",
+    "failure-to-stop.additional": "{connector} {last} failed to come to a stop at a stop sign on {street}, so a further citation was issued for 412. Failure to Yield/Stop to a Traffic Control Device.",
+    "tinted-windows.primary": "At approximately {time} hours on {date}, I conducted a traffic stop on a {vehicle}, indexed \"{plate}\", operated by \"{name}\", after observing that the vehicle had noticeably dark window tints. I made contact with the driver and identified them as the defendant named in this report. After measuring the vehicle's tints via my department-issued tint reader, I issued {last} a citation for 429. Tinted Windows.",
+    "tinted-windows.closing": "After explaining the options and time frame to resolve the citation, {last} was released from the stop.",
+    "tinted-windows.secondary": "Additionally, I observed that the vehicle had noticeably dark tints. I measured the vehicle's tints via my department-issued tint reader and issued {last} a separate citation for 429. Tinted Windows.",
+    "tinted-windows.additional": "{connector} the vehicle's windows were noticeably dark. Once I had measured them with my department-issued tint reader, I issued {last} another citation for 429. Tinted Windows.",
+    "one-way.primary": "At approximately {time} hours on {date}, I observed a {vehicle}, indexed \"{plate}\", operated by \"{name}\", travelling against the flow of one-way traffic on {street}. Due to this, a traffic stop was conducted where the driver was identified as the defendant named in this report. Subsequently, I issued {last} a citation for 424. Driving Against One-Way Traffic.",
+    "one-way.closing": "After explaining the options and time frame to handle the citation, {last} was released from the stop.",
+    "one-way.secondary": "Additionally, I observed {last} travelling against the flow of one-way traffic on {street}, which resulted in a separate citation for 424. Driving Against One-Way Traffic.",
+    "one-way.additional": "{connector} {last} had been travelling against the flow of one-way traffic on {street}, which led to an additional citation for 424. Driving Against One-Way Traffic.",
+    "lane-entry.primary": "At approximately {time} hours on {date}, I observed a {vehicle}, indexed \"{plate}\", operated by \"{name}\", make a turn into the incorrect lane on {street}. Due to this, a traffic stop was conducted where the driver was identified as the defendant named in this report. Subsequently, I issued {last} a citation for 417. Improper Lane Entry while Turning.",
+    "lane-entry.closing": "After explaining the options and time frame to handle the citation, {last} was released from the stop.",
+    "lane-entry.secondary": "Additionally, I observed {last} make a turn into the incorrect lane on {street}, which resulted in a separate citation for 417. Improper Lane Entry while Turning.",
+    "lane-entry.additional": "{connector} I saw {last} turn into the incorrect lane on {street}, so I issued a further citation for 417. Improper Lane Entry while Turning.",
+    "headlights.primary": "At approximately {time} hours on {date}, I observed {name} operating a {vehicle} on {street} without its headlights illuminated. I initiated a traffic stop on the vehicle and made contact with the driver. I advised the defendant of the reason for the stop and informed them that operating a motor vehicle without the required headlights illuminated is a violation of traffic regulations. The defendant was subsequently issued a citation for IC 421. Drive Without Headlights.",
+    "headlights.closing": "",
+    "headlights.secondary": "Additionally, {name} was also seen operating the vehicle without its headlights illuminated during nighttime hours and was also cited for IC 421. Drive Without Headlights.",
+    "headlights.additional": "{connector} the vehicle was being driven without its headlights illuminated during nighttime hours, which resulted in another citation for IC 421. Drive Without Headlights.",
+    "general.suspension": "{last's} license was also suspended for {days}.",
+    "general.impound": "{last's} vehicle was impounded for {days} as well."
+  };
+  /* NARRATIVE_DEFAULTS_END */
+  var narrativeTemplates = Object.assign({}, NARRATIVE_DEFAULTS);
+  function tpl(key) {
+    return Object.prototype.hasOwnProperty.call(narrativeTemplates, key) ? String(narrativeTemplates[key] || "") : "";
+  }
+  function hasTpl(key) { return Object.prototype.hasOwnProperty.call(NARRATIVE_DEFAULTS, key); }
+  function loadNarrativeTemplates() {
+    if (!window.fetch) return;
+    fetch("/api/narratives", { cache: "no-store", credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.templates) return;
+        narrativeTemplates = Object.assign({}, NARRATIVE_DEFAULTS, d.templates);
+        if (typeof syncNarrative === "function") syncNarrative();
+      })
+      .catch(function () { /* keep the built-in wording */ });
+  }
+  window.addEventListener("message", function (e) {
+    if (e.origin === location.origin && e.data && e.data.type === "lspdhub:narratives") loadNarrativeTemplates();
+  });
+
+  function daysText(days) {
+    var d = /^[1-9]\d*$/.test(String(days).trim()) ? parseInt(days, 10) : 0;
+    return d ? d + (d === 1 ? " day" : " days") : "";
+  }
+
+  // Fills a template. Unknown tokens are left as typed so a mistake is easy to spot.
+  function fillTemplate(text, extra) {
+    var name = val("in-defendant-name");
+    var ln = name ? lastName(name) : "";
+    var vars = {
+      time: val("in-time"), date: val("in-date"), vehicle: val("in-vehicle"), plate: val("in-plate"),
+      name: name, last: ln, "last's": possessive(ln), street: val("in-street"),
+      street1: val("in-intersection-1"), street2: val("in-intersection-2"), mph: val("in-mph"),
+      days: "", connector: "Additionally,"
+    };
+    if (extra) Object.keys(extra).forEach(function (k) { vars[k] = extra[k]; });
+    return String(text || "").replace(/\{([^{}]+)\}/g, function (m, k) {
+      return Object.prototype.hasOwnProperty.call(vars, k) ? vars[k] : m;
+    }).replace(/\s{2,}/g, " ").trim();
+  }
+
   // "[LAST NAME]'s license was also suspended for [DAYS] days." Empty until a
   // name and a valid number of days are present.
   function suspensionSentence(fullName, days) {
-    var d = /^[1-9]\d*$/.test(String(days).trim()) ? parseInt(days, 10) : 0;
-    if (!fullName || !fullName.trim() || !d) return "";
-    return possessive(lastName(fullName)) + " license was also suspended for " + d + (d === 1 ? " day" : " days") + ".";
+    var dt = daysText(days);
+    if (!fullName || !fullName.trim() || !dt) return "";
+    var ln = lastName(fullName);
+    return fillTemplate(tpl("general.suspension"), { name: fullName.trim(), last: ln, "last's": possessive(ln), days: dt });
   }
 
   // "[LAST NAME]'s vehicle was impounded for [DAYS] day(s) as well." Used by
   // the Impounded checkbox for charges other than No Insurance (which has its
   // own fixed one day sentence). Empty until a name and valid days are present.
   function impoundNarrativeSentence(fullName, days) {
-    var d = /^[1-9]\d*$/.test(String(days).trim()) ? parseInt(days, 10) : 0;
-    if (!fullName || !fullName.trim() || !d) return "";
-    return possessive(lastName(fullName)) + " vehicle was impounded for " + d + (d === 1 ? " day" : " days") + " as well.";
+    var dt = daysText(days);
+    if (!fullName || !fullName.trim() || !dt) return "";
+    return fillTemplate(tpl("general.impound"), { days: dt });
   }
 
   var INFRACTION_META = {
@@ -4639,206 +4837,76 @@
       document.getElementById("in-leniency").checked;
   }
 
-  // Hub addition: the selected charges (primary, then secondary) for the /fine box,
+  // Infraction slots: the Primary, then up to five added infractions behind the
+  // "+ Add infraction" button. "secondary" keeps its original ids so saved records still load.
+  var EXTRA_SLOTS = ["secondary", "third", "fourth", "fifth", "sixth"];
+  var ALL_SLOTS = ["primary"].concat(EXTRA_SLOTS);
+  var SLOT_LABELS = { primary: "Primary", secondary: "Secondary", third: "Third", fourth: "Fourth", fifth: "Fifth", sixth: "Sixth" };
+  function slotKey(prefix) {
+    var el = document.getElementById("in-" + prefix + "-infraction");
+    return el ? el.value : "";
+  }
+  // Every chosen infraction key, Primary first.
+  function chargeKeys() { return ALL_SLOTS.map(slotKey).filter(Boolean); }
+  function slotMeta(prefix) {
+    var key = slotKey(prefix);
+    if (!key || !INFRACTION_META[key]) return null;
+    return (prefix === "primary" && leniencyActive()) ? LENIENCY_META : INFRACTION_META[key];
+  }
+  function slotFineText(prefix) {
+    var meta = slotMeta(prefix);
+    if (!meta) return "";
+    return meta.fineType === "fixed" ? meta.fixedFine : val("in-" + prefix + "-fine");
+  }
+
+  // Hub addition: the selected charges (primary, then each added one) for the /fine box,
   // using the same code and fine as the report's charges table.
   window.lspdHubCharges = function () {
-    return ["primary", "secondary"].map(function (prefix) {
-      var key = document.getElementById("in-" + prefix + "-infraction").value;
-      if (!key || !INFRACTION_META[key]) return null;
-      var meta = (prefix === "primary" && leniencyActive()) ? LENIENCY_META : INFRACTION_META[key];
-      var fine = meta.fineType === "fixed" ? meta.fixedFine : document.getElementById("in-" + prefix + "-fine").value;
-      return { code: meta.code, fine: fine };
+    return ALL_SLOTS.map(function (prefix) {
+      var meta = slotMeta(prefix);
+      return meta ? { code: meta.code, fine: slotFineText(prefix) } : null;
     }).filter(Boolean);
   };
 
-  // Builds the primary infraction's narrative, split into "body" (everything
-  // up through its own internal sentences) and "closing" (its final release
-  // sentence), so a secondary infraction's line can be inserted between them.
-  function buildBodyAndClosing(key) {
-    var time = val("in-time");
-    var date = val("in-date");
-    var vehicle = val("in-vehicle");
-    var plate = val("in-plate");
-    var defendantName = val("in-defendant-name");
-    var mph = val("in-mph");
-    var street = val("in-street");
-    var ln = defendantName ? lastName(defendantName) : "";
-    var timeText = time ? time + " hours" : time;
-
-    if (key === "excessive-speeding") {
-      var streetText = street ? " on " + street : "";
-      return {
-        body: "At approximately " + timeText + " on " + date + ", I clocked a " + vehicle +
-          ", indexed \"" + plate + "\", operated by \"" + defendantName + "\" at " + mph +
-          " MPH" + streetText + ". A traffic stop was conducted on the vehicle where the driver was identified. " +
-          (leniencyActive()
-            ? "Using my discretion, I opted to cite " + ln + " for 410. Speeding as opposed to 411. Excessive Speeding due to their cooperation on-scene."
-            : "Subsequently, I issued " + ln + " a citation for " + INFRACTION_META[key].code + "."),
-        closing: "After explaining the options and timeframe to resolve the ticket, " + ln + " was released from the stop."
-      };
-    }
-
-    if (key === "no-insurance") {
-      var impounded = document.getElementById("in-impound").checked;
-      var impoundSentence = impounded
-        ? possessive(ln) + " vehicle was also impounded for one day due to the violation."
-        : "Using my discretion, I opted not to impound the vehicle for no insurance.";
-      var drivingText = street ? " on " + street : "";
-      return {
-        body: "At approximately " + timeText + " on " + date + ", I was driving" + drivingText +
-          ", behind a " + vehicle + ", indexed \"" + plate + "\". " +
-          "While behind the vehicle, my unit's ALPR system alerted to it being uninsured. " +
-          "Due to this, a traffic stop was conducted where the driver was identified as \"" + defendantName + "\". " +
-          "Subsequently, I issued " + ln + " a citation for 407. No Insurance. " +
-          impoundSentence,
-        closing: "After explaining the options and time frame to handle the ticket, " + ln + " was released from the stop."
-      };
-    }
-
-    if (key === "failure-to-yield") {
-      var street1 = val("in-intersection-1");
-      var street2 = val("in-intersection-2");
-      return {
-        body: "At approximately " + timeText + " on " + date + ", I observed a " + vehicle +
-          ", indexed \"" + plate + "\", operated by \"" + defendantName + "\", fail to yield at the intersection of " +
-          street1 + " and " + street2 + ". " +
-          "Due to this, a traffic stop was conducted where the driver was identified as the defendant named in this report. " +
-          "Subsequently, I issued " + ln + " a citation for 413. Failure to Yield at Intersection.",
-        closing: "After explaining the options and time frame to handle the ticket, " + ln + " was released from the stop."
-      };
-    }
-
-    if (key === "failure-to-stop") {
-      var stopStreetText = street ? " on " + street : "";
-      return {
-        body: "At approximately " + timeText + " on " + date + ", I observed a " + vehicle +
-          ", indexed \"" + plate + "\", operated by \"" + defendantName + "\", fail to stop at a stop sign" +
-          stopStreetText + ". " +
-          "Due to this, a traffic stop was conducted where the driver was identified as the defendant named in this report. " +
-          "Subsequently, I issued " + ln + " a citation for 412. Failure to Yield/Stop to a Traffic Control Device.",
-        closing: "After explaining the options and time frame to handle the citation, " + ln + " was released from the stop."
-      };
-    }
-
-    if (key === "tinted-windows") {
-      return {
-        body: "At approximately " + timeText + " on " + date + ", I conducted a traffic stop on a " + vehicle +
-          ", indexed \"" + plate + "\", operated by \"" + defendantName + "\", after observing that the vehicle had noticeably dark window tints. " +
-          "I made contact with the driver and identified them as the defendant named in this report. " +
-          "After measuring the vehicle's tints via my department-issued tint reader, I issued " + ln + " a citation for 429. Tinted Windows.",
-        closing: "After explaining the options and time frame to resolve the citation, " + ln + " was released from the stop."
-      };
-    }
-
-    if (key === "one-way") {
-      var oneWayStreetText = street ? " on " + street : "";
-      return {
-        body: "At approximately " + timeText + " on " + date + ", I observed a " + vehicle +
-          ", indexed \"" + plate + "\", operated by \"" + defendantName + "\", travelling against the flow of one-way traffic" +
-          oneWayStreetText + ". " +
-          "Due to this, a traffic stop was conducted where the driver was identified as the defendant named in this report. " +
-          "Subsequently, I issued " + ln + " a citation for 424. Driving Against One-Way Traffic.",
-        closing: "After explaining the options and time frame to handle the citation, " + ln + " was released from the stop."
-      };
-    }
-
-    if (key === "lane-entry") {
-      var laneStreetText = street ? " on " + street : "";
-      return {
-        body: "At approximately " + timeText + " on " + date + ", I observed a " + vehicle +
-          ", indexed \"" + plate + "\", operated by \"" + defendantName + "\", make a turn into the incorrect lane" +
-          laneStreetText + ". " +
-          "Due to this, a traffic stop was conducted where the driver was identified as the defendant named in this report. " +
-          "Subsequently, I issued " + ln + " a citation for 417. Improper Lane Entry while Turning.",
-        closing: "After explaining the options and time frame to handle the citation, " + ln + " was released from the stop."
-      };
-    }
-
-    // The owner's wording for IC 421 ends with the citation, so it has no closing line.
-    if (key === "headlights") {
-      return {
-        body: "At approximately " + timeText + " on " + date + ", I observed " + defendantName + " operating a " + vehicle +
-          " on " + street + " without its headlights illuminated. " +
-          "I initiated a traffic stop on the vehicle and made contact with the driver. " +
-          "I advised the defendant of the reason for the stop and informed them that operating a motor vehicle without the required headlights illuminated is a violation of traffic regulations. " +
-          "The defendant was subsequently issued a citation for IC 421. Drive Without Headlights.",
-        closing: ""
-      };
-    }
-
-    return null;
+  // No Insurance's own impound line follows its citation line wherever it appears.
+  function noInsuranceImpoundLine() {
+    return fillTemplate(tpl(document.getElementById("in-impound").checked ? "no-insurance.impounded" : "no-insurance.notImpounded"));
   }
 
-  // Builds the one-line addition for a secondary infraction, inserted before
-  // the primary's closing sentence.
-  function secondaryAddendum(key) {
-    var defendantName = val("in-defendant-name");
-    var ln = defendantName ? lastName(defendantName) : "";
-    var mph = val("in-mph");
-    var street = val("in-street");
-    var street1 = val("in-intersection-1");
-    var street2 = val("in-intersection-2");
-
-    if (key === "excessive-speeding") {
-      return "Additionally, I clocked " + ln + " travelling at " + mph +
-        " via my unit's speed radar, which resulted in me issuing a separate citation for 411. Excessive Speeding.";
-    }
-    if (key === "no-insurance") {
-      var impounded = document.getElementById("in-impound").checked;
-      var impoundSentence = impounded
-        ? possessive(ln) + " vehicle was also impounded for one day due to the violation."
-        : "Using my discretion, I opted not to impound the vehicle for no insurance.";
-      return "Additionally, I found " + possessive(ln) +
-        " vehicle to be uninsured at the time of the stop, which resulted in a separate citation for 407. No Insurance. " +
-        impoundSentence;
-    }
-    if (key === "failure-to-yield") {
-      return "Additionally, I observed " + ln + " fail to yield at the intersection of " +
-        street1 + " and " + street2 + ", resulting in a separate citation for 413. Failure to Yield at Intersection.";
-    }
-    if (key === "failure-to-stop") {
-      return "Additionally, I observed " + ln + " fail to stop at a stop sign on " + street +
-        ", which resulted in a separate citation for 412. Failure to Yield/Stop to a Traffic Control Device.";
-    }
-    if (key === "tinted-windows") {
-      return "Additionally, I observed that the vehicle had noticeably dark tints. I measured the vehicle's tints via my department-issued tint reader and issued " +
-        ln + " a separate citation for 429. Tinted Windows.";
-    }
-    if (key === "one-way") {
-      return "Additionally, I observed " + ln + " travelling against the flow of one-way traffic" +
-        (street ? " on " + street : "") + ", which resulted in a separate citation for 424. Driving Against One-Way Traffic.";
-    }
-    if (key === "lane-entry") {
-      return "Additionally, I observed " + ln + " make a turn into the incorrect lane" +
-        (street ? " on " + street : "") + ", which resulted in a separate citation for 417. Improper Lane Entry while Turning.";
-    }
-    if (key === "headlights") {
-      return "Additionally, " + defendantName + " was also seen operating the vehicle without its headlights illuminated during nighttime hours and was also cited for IC 421. Drive Without Headlights.";
-    }
-    return "";
+  // 3rd infraction: "Furthermore,", 4th: "On top of that,", 5th: "Beyond that,"; once there are
+  // two or more of these lines, the last one opens with "Lastly,".
+  var CONNECTORS = ["Furthermore,", "On top of that,", "Beyond that,", "In addition,"];
+  function connectorFor(i, count) {
+    if (count >= 2 && i === count - 1) return "Lastly,";
+    return CONNECTORS[Math.min(i, CONNECTORS.length - 1)];
   }
 
+  // Builds the narrative: the Primary's opening, the Secondary's line, a line for each
+  // 3rd+ infraction, the suspension and impound lines, then the Primary's closing.
   function buildNarrative() {
-    var primaryKey = document.getElementById("in-primary-infraction").value;
-    if (!primaryKey) return "";
-    var bc = buildBodyAndClosing(primaryKey);
-    if (!bc) return "";
+    var primaryKey = slotKey("primary");
+    if (!primaryKey || !hasTpl(primaryKey + ".primary")) return "";
+    var parts = [];
+    function add(text) { if (text) parts.push(text); }
 
-    var secondaryKey = document.getElementById("in-secondary-infraction").value;
-    var parts = [bc.body];
-    if (secondaryKey) {
-      var addendum = secondaryAddendum(secondaryKey);
-      if (addendum) parts.push(addendum);
-    }
+    add(fillTemplate(tpl(primaryKey + (primaryKey === "excessive-speeding" && leniencyActive() ? ".primaryLeniency" : ".primary"))));
+    if (primaryKey === "no-insurance") add(noInsuranceImpoundLine());
+
+    var extras = EXTRA_SLOTS.map(slotKey).filter(function (k) { return k && k !== primaryKey; });
+    var later = extras.length - 1;
+    extras.forEach(function (key, i) {
+      if (i === 0) add(fillTemplate(tpl(key + ".secondary")));
+      else add(fillTemplate(tpl(key + ".additional"), { connector: connectorFor(i - 1, later) }));
+      if (key === "no-insurance") add(noInsuranceImpoundLine());
+    });
+
     if (document.getElementById("in-suspension").checked) {
-      var suspension = suspensionSentence(val("in-defendant-name"), val("in-suspension-days"));
-      if (suspension) parts.push(suspension);
+      add(suspensionSentence(val("in-defendant-name"), val("in-suspension-days")));
     }
     if (document.getElementById("in-impound-other").checked) {
-      var impoundLine = impoundNarrativeSentence(val("in-defendant-name"), val("in-impound-other-days"));
-      if (impoundLine) parts.push(impoundLine);
+      add(impoundNarrativeSentence(val("in-defendant-name"), val("in-impound-other-days")));
     }
-    if (bc.closing) parts.push(bc.closing);
+    add(fillTemplate(tpl(primaryKey + ".closing")));
     return parts.join(" ");
   }
 
@@ -4913,16 +4981,13 @@
 
     // Citations table
     function citationRowFor(prefix) {
-      var key = document.getElementById("in-" + prefix + "-infraction").value;
-      if (!key) return null;
-      var meta = (prefix === "primary" && leniencyActive()) ? LENIENCY_META : INFRACTION_META[key];
-      var fine = meta.fineType === "fixed" ? meta.fixedFine : val("in-" + prefix + "-fine");
-      return { code: meta.code, fine: fine };
+      var meta = slotMeta(prefix);
+      return meta ? { code: meta.code, fine: slotFineText(prefix) } : null;
     }
 
     var body = document.getElementById("out-citations-body");
     body.innerHTML = "";
-    var rows = [citationRowFor("primary"), citationRowFor("secondary")].filter(Boolean);
+    var rows = ALL_SLOTS.map(citationRowFor).filter(Boolean);
     if (rows.length === 0) {
       var row = document.createElement("tr");
       row.innerHTML = '<td style="border:1px solid black;padding:.5rem" colspan="2">No citations selected</td>';
@@ -4969,8 +5034,8 @@
     return link ? (text ? text + " " : "") + "(( " + link + " ))" : text;
   }
 
-  // Additional Evidence auto line: No Insurance or Tinted Windows as the primary
-  // or secondary charge fills in the matching photograph line. The box is only
+  // Additional Evidence auto line: No Insurance or Tinted Windows as any of the
+  // charges fills in the matching photograph line. The box is only
   // rewritten while it is empty or still holds one of these automatic texts, so
   // anything the officer typed is kept.
   (function setupEvidencePhotoLine() {
@@ -4984,16 +5049,16 @@
     var known = ["", autoText(["no-insurance"]), autoText(["tinted-windows"]), autoText(ORDER)];
     function refresh() {
       if (known.indexOf(box.value.trim()) === -1) return;
-      box.value = autoText([val("in-primary-infraction"), val("in-secondary-infraction")]);
+      box.value = autoText(chargeKeys());
     }
-    ["in-primary-infraction", "in-secondary-infraction"].forEach(function (id) {
-      document.getElementById(id).addEventListener("change", refresh);
+    ALL_SLOTS.forEach(function (prefix) {
+      document.getElementById("in-" + prefix + "-infraction").addEventListener("change", refresh);
     });
   })();
 
   // ---------- Fail-safe: required-field validation ----------
   // Every visible field in the form is required, except the ones listed here.
-  var OPTIONAL_FIELDS = ["in-secondary-infraction", "in-evidence-additional", "in-evidence-picture-link"];
+  var OPTIONAL_FIELDS = ["in-evidence-additional", "in-evidence-picture-link"].concat(EXTRA_SLOTS.map(function (p) { return "in-" + p + "-infraction"; }));
 
   function isVisible(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
 
@@ -5030,9 +5095,7 @@
       if (!isVisible(el)) return;
       // Speed is only needed when Excessive Speeding is one of the charges.
       if (el.id === "in-mph") {
-        var pk = document.getElementById("in-primary-infraction").value;
-        var sk = document.getElementById("in-secondary-infraction").value;
-        if (pk !== "excessive-speeding" && sk !== "excessive-speeding") return;
+        if (chargeKeys().indexOf("excessive-speeding") === -1) return;
       }
       var v = el.value.trim();
       var bad = v === "";
@@ -5247,16 +5310,15 @@
   var IMPOUND_REASON_KEYS = ["no-insurance", "excessive-speeding", "failure-to-yield", "failure-to-stop", "one-way", "lane-entry"];
   function autoImpoundReason() {
     if (impoundReasonTouched) return;
-    var p = document.getElementById("in-primary-infraction").value;
-    var s2 = document.getElementById("in-secondary-infraction").value;
-    var pick = IMPOUND_REASON_KEYS.indexOf(p) !== -1 ? p : (IMPOUND_REASON_KEYS.indexOf(s2) !== -1 ? s2 : "");
+    var pick = chargeKeys().filter(function (k) { return IMPOUND_REASON_KEYS.indexOf(k) !== -1; })[0] || "";
     var sel = document.getElementById("in-impound-reason");
     sel.value = pick;
     if (pick) clearInvalid(sel);
   }
   document.getElementById("in-impound-reason").addEventListener("change", function () { impoundReasonTouched = true; });
-  document.getElementById("in-primary-infraction").addEventListener("change", autoImpoundReason);
-  document.getElementById("in-secondary-infraction").addEventListener("change", autoImpoundReason);
+  ALL_SLOTS.forEach(function (prefix) {
+    document.getElementById("in-" + prefix + "-infraction").addEventListener("change", autoImpoundReason);
+  });
 
   function copyReportHtml() {
     var shell = document.getElementById("report-shell");
@@ -5312,6 +5374,7 @@
       d.el.checked = d.checked;
     });
     narrativeEdited = false;
+    xinfOpen = false;
     updateConditionalFields();
     cheatAutoOpen();
     document.getElementById("out-citations-body").innerHTML = "";
@@ -5343,13 +5406,16 @@
       syncNarrative();
     }
   });
-  function populateFineControl(prefix) {
-    var infractionSel = document.getElementById("in-" + prefix + "-infraction");
-    var key = infractionSel.value;
+  // Rebuilds a slot's fine control. The chosen fine is kept while the slot's charge (and
+  // leniency) stays the same; `want` asks for a specific fine (used when slots shift up).
+  var fineMetaShown = {};
+  function populateFineControl(prefix, want) {
     var wrap = document.getElementById(prefix + "-fine-wrap");
     var select = document.getElementById("in-" + prefix + "-fine");
     var fixedDiv = document.getElementById(prefix + "-fine-fixed");
-    var meta = (prefix === "primary" && leniencyActive()) ? LENIENCY_META : INFRACTION_META[key];
+    var meta = slotMeta(prefix);
+    var keep = want !== undefined ? want : (fineMetaShown[prefix] === meta ? select.value : "");
+    fineMetaShown[prefix] = meta;
 
     if (!meta) {
       wrap.style.display = "none";
@@ -5371,28 +5437,47 @@
       select.innerHTML = meta.fineOptions.map(function (v) {
         return '<option value="' + v + '">' + v + '</option>';
       }).join("");
+      if (keep && meta.fineOptions.indexOf(keep) !== -1) select.value = keep;
     }
   }
 
-  // Keeps the Secondary Infraction dropdown from offering whatever is
-  // currently chosen as Primary, so the same infraction can't be picked twice.
-  function rebuildSecondaryOptions() {
-    var primaryKey = document.getElementById("in-primary-infraction").value;
-    var secondarySel = document.getElementById("in-secondary-infraction");
-    var currentVal = secondarySel.value;
-    var html = '<option value="">None</option>';
-    Object.keys(INFRACTION_META).forEach(function (key) {
-      if (key === primaryKey) return;
-      html += '<option value="' + key + '">' + INFRACTION_META[key].code + '</option>';
+  // Added infractions. Filled slots always sit at the top (removing one shifts the rest up),
+  // and each dropdown only offers charges that aren't already picked in another slot.
+  // xinfOpen: the "+ Add infraction" button has revealed one empty slot.
+  var xinfOpen = false;
+  function syncExtraSlots() {
+    var primaryKey = slotKey("primary");
+    var filled = [];
+    EXTRA_SLOTS.forEach(function (prefix) {
+      var key = slotKey(prefix);
+      if (!key || key === primaryKey || filled.some(function (f) { return f.key === key; })) return;
+      filled.push({ key: key, fine: document.getElementById("in-" + prefix + "-fine").value, moved: false });
     });
-    secondarySel.innerHTML = html;
-    secondarySel.value = (currentVal && currentVal !== primaryKey) ? currentVal : "";
+    EXTRA_SLOTS.forEach(function (prefix, i) {
+      var f = filled[i];
+      var sel = document.getElementById("in-" + prefix + "-infraction");
+      var taken = [primaryKey].concat(filled.filter(function (o, j) { return j !== i; }).map(function (o) { return o.key; }));
+      var html = '<option value="">None</option>';
+      Object.keys(INFRACTION_META).forEach(function (key) {
+        if (taken.indexOf(key) !== -1) return;
+        html += '<option value="' + key + '">' + INFRACTION_META[key].code + '</option>';
+      });
+      var before = sel.value;
+      sel.innerHTML = html;
+      sel.value = f ? f.key : "";
+      if (f && before !== f.key) { f.moved = true; fineMetaShown[prefix] = null; }
+      document.getElementById(prefix + "-row").style.display = (i < filled.length || (i === filled.length && xinfOpen)) ? "grid" : "none";
+    });
+    if (filled.length >= EXTRA_SLOTS.length) xinfOpen = false;
+    var room = filled.length < EXTRA_SLOTS.length && filled.length + 1 < Object.keys(INFRACTION_META).length;
+    document.getElementById("xinf-add-wrap").style.display = (primaryKey && !xinfOpen && room) ? "block" : "none";
+    return filled;
   }
 
   function updateConditionalFields() {
-    rebuildSecondaryOptions();
-    var primaryKey = document.getElementById("in-primary-infraction").value;
-    var secondaryKey = document.getElementById("in-secondary-infraction").value;
+    var filled = syncExtraSlots();
+    var primaryKey = slotKey("primary");
+    var keys = chargeKeys();
 
     var leniencyBox = document.getElementById("in-leniency");
     if (primaryKey !== "excessive-speeding") leniencyBox.checked = false;
@@ -5400,21 +5485,26 @@
       (primaryKey === "excessive-speeding") ? "flex" : "none";
 
     document.getElementById("impound-row").style.display =
-      (primaryKey === "no-insurance" || secondaryKey === "no-insurance") ? "flex" : "none";
+      keys.indexOf("no-insurance") !== -1 ? "flex" : "none";
     // Impounded checkbox for every other charge the cheat sheet lists an impound for.
-    var impCharges = [primaryKey, secondaryKey].filter(function (k) { return k && k !== "no-insurance" && chargeCanImpound(k); });
+    var impCharges = keys.filter(function (k) { return k !== "no-insurance" && chargeCanImpound(k); });
     if (!impCharges.length) document.getElementById("in-impound-other").checked = false;
     document.getElementById("impound-other-row").style.display = impCharges.length ? "flex" : "none";
     if (impCharges.length) {
+      var names = impCharges.map(function (k) { return INFRACTION_META[k].code.replace(/^IC /, ""); });
+      var joined = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
       document.getElementById("impound-other-label").textContent = "Impounded (adds a line to the narrative, applies to the " +
-        impCharges.map(function (k) { return INFRACTION_META[k].code.replace(/^IC /, ""); }).join(" and ") + (impCharges.length > 1 ? " citations)" : " citation)");
+        joined + (impCharges.length > 1 ? " citations)" : " citation)");
     }
     syncImpoundOtherRow();
     document.getElementById("intersection-row").style.display =
-      (primaryKey === "failure-to-yield" || secondaryKey === "failure-to-yield") ? "grid" : "none";
+      keys.indexOf("failure-to-yield") !== -1 ? "grid" : "none";
 
     populateFineControl("primary");
-    populateFineControl("secondary");
+    EXTRA_SLOTS.forEach(function (prefix, i) {
+      var f = filled[i];
+      populateFineControl(prefix, f && f.moved ? f.fine : undefined);
+    });
 
     var insEl = document.getElementById("in-insurance");
     document.getElementById("insurance-expired-row").style.display = (insEl.value === "Uninsured") ? "flex" : "none";
@@ -5517,7 +5607,7 @@
   }
 
   function cheatRender() {
-    var html = cheatCard("primary", "Primary") + cheatCard("secondary", "Secondary");
+    var html = ALL_SLOTS.map(function (prefix) { return cheatCard(prefix, SLOT_LABELS[prefix]); }).join("");
     document.getElementById("cheat-content").innerHTML =
       html || '<div class="cheat-empty">Pick an infraction to see its fine, impound and suspension guidance.</div>';
   }
@@ -5528,7 +5618,7 @@
   }
   // Opens whenever an infraction is picked; closes once none are.
   function cheatAutoOpen() {
-    cheatSetOpen(!!(document.getElementById("in-primary-infraction").value || document.getElementById("in-secondary-infraction").value));
+    cheatSetOpen(chargeKeys().length > 0);
   }
   // Dock the card in a reserved right column only when the form still gets its full width.
   function cheatDock() {
@@ -5542,18 +5632,30 @@
   document.getElementById("cheat-tab").addEventListener("click", function () { cheatSetOpen(true); });
   document.getElementById("cheat-close").addEventListener("click", function () { cheatSetOpen(false); });
 
-  document.getElementById("in-primary-infraction").addEventListener("change", function () {
-    updateConditionalFields();
-    syncNarrative();
-    cheatAutoOpen();
+  ALL_SLOTS.forEach(function (prefix) {
+    document.getElementById("in-" + prefix + "-infraction").addEventListener("change", function () {
+      if (prefix !== "primary") xinfOpen = false;
+      updateConditionalFields();
+      syncNarrative();
+      cheatAutoOpen();
+    });
+    document.getElementById("in-" + prefix + "-fine").addEventListener("change", cheatRender);
   });
-  document.getElementById("in-secondary-infraction").addEventListener("change", function () {
+  // "+ Add infraction" reveals the next empty slot; the x on a slot removes that charge.
+  document.getElementById("btn-add-infraction").addEventListener("click", function () {
+    xinfOpen = true;
     updateConditionalFields();
-    syncNarrative();
-    cheatAutoOpen();
+    var next = EXTRA_SLOTS.filter(function (p) { return !slotKey(p); })[0];
+    if (next) document.getElementById("in-" + next + "-infraction").focus();
   });
-  ["in-primary-fine", "in-secondary-fine"].forEach(function (id) {
-    document.getElementById(id).addEventListener("change", cheatRender);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-xinf-remove]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var sel = document.getElementById("in-" + btn.getAttribute("data-xinf-remove") + "-infraction");
+      var wasEmpty = !sel.value;
+      sel.value = "";
+      if (wasEmpty) { xinfOpen = false; updateConditionalFields(); return; }
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+    });
   });
   document.getElementById("in-impound").addEventListener("change", syncNarrative);
   document.getElementById("in-suspension").addEventListener("change", function () {
@@ -5581,9 +5683,10 @@
     syncNarrative();
   });
 
-  // Set the initial state (hidden fine controls, full secondary options list)
-  // on page load.
+  // Set the initial state (hidden fine controls, added infraction slots) on page
+  // load, then fetch any narrative wording admins have changed.
   updateConditionalFields();
+  loadNarrativeTemplates();
 
   // "Same as RO": copies the defendant's name into Registered Owner, and keeps
   // it in step while the box stays checked.
@@ -6472,9 +6575,9 @@
 
   function chargesNow() {
     var out = [];
-    ["primary", "secondary"].forEach(function (prefix) {
-      var key = document.getElementById("in-" + prefix + "-infraction").value;
-      if (!key) return;
+    ALL_SLOTS.forEach(function (prefix) {
+      var key = slotKey(prefix);
+      if (!key || !INFRACTION_META[key]) return;
       var len = prefix === "primary" && leniencyActive();
       var meta = len ? LENIENCY_META : INFRACTION_META[key];
       var fineText = meta.fineType === "fixed" ? meta.fixedFine : val("in-" + prefix + "-fine");
@@ -6599,6 +6702,9 @@
     document.getElementById("in-suspension-days").value = "";
     document.getElementById("in-impound-other").checked = false;
     document.getElementById("in-impound-other-days").value = "";
+    // Reports saved before added infractions existed only have a Secondary.
+    EXTRA_SLOTS.forEach(function (p) { document.getElementById("in-" + p + "-infraction").value = ""; });
+    xinfOpen = false;
     apply(false);
     updateConditionalFields();
     apply(true);

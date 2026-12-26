@@ -115,6 +115,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Dec 2026", text: "Citation Generator: add up to six infractions on one citation with the + button, each written into the narrative. Admins can edit every narrative line under Management, Citation narratives." },
     { date: "Dec 2026", text: "New Case Board: open a case for a complex scene, log people, vehicles, evidence and a timeline, see how they connect and build the report from it." },
     { date: "Nov 2026", text: "The All time Leaderboard can start from an officer's full total set by an admin, with new reports adding on top. Daily, weekly and monthly boards only count reports." },
     { date: "Nov 2026", text: "Citation Generator: a Fine command box under Citation options. Type the Character ID and copy the ready /fine line for each charge." },
@@ -305,6 +306,7 @@
     const plain = TOOLS.find((t) => !t.frame && t.route && h === t.route);
     if (plain) return plain.id;
     if (h === "#/admin") return "admin";
+    if (h === "#/admin/narratives") return "narratives";
     if (h === "#/account") return "account";
     return "home";
   }
@@ -335,6 +337,7 @@
     if (me && me.role === "admin") {
       html += `<div class="nav-group"><div class="nav-label">Management</div>
         ${navLink("#/admin", "users", "Accounts", key === "admin", pendingCount ? `<b class="nav-badge">${pendingCount}</b>` : "")}
+        ${navLink("#/admin/narratives", "doc", "Citation narratives", key === "narratives")}
       </div>`;
     }
     sideNav.innerHTML = html;
@@ -1096,6 +1099,21 @@
     document.body.classList.remove("frame-mode");
   }
 
+  // Send a message to every open tool (e.g. the generator reloading edited narratives).
+  function broadcast(msg) {
+    Object.values(frames).forEach((f) => {
+      try { f.contentWindow.postMessage(msg, location.origin); } catch (e) { /* not loaded yet */ }
+    });
+  }
+
+  // Tabs across the top of the admin pages.
+  function adminTabs(active) {
+    return `<nav class="qc-tabs admin-tabs">
+      <a class="chip${active === "accounts" ? " active" : ""}" href="#/admin">${icon("users")}Accounts</a>
+      <a class="chip${active === "narratives" ? " active" : ""}" href="#/admin/narratives">${icon("doc")}Citation narratives</a>
+    </nav>`;
+  }
+
   // Tell any open tool about a new officer profile.
   function broadcastProfile() {
     Object.values(frames).forEach((f) => {
@@ -1496,7 +1514,7 @@
       </tr>`;
     }).join("");
 
-    app.innerHTML = pageHead("users", "Account management", "Approve new FTOs, manage admins, reset passwords and remove accounts.") + notice + `
+    app.innerHTML = adminTabs("accounts") + pageHead("users", "Account management", "Approve new FTOs, manage admins, reset passwords and remove accounts.") + notice + `
       <section class="panel">
         <div class="panel-title"><span class="panel-ico">${icon("user")}</span>Pending requests <em class="count-pill">${pending.length}</em></div>
         ${pendingHtml}
@@ -1641,8 +1659,10 @@
     leaveFrameMode();
     const onCases = h.startsWith("#/cases");
     if (!onCases && window.LSPDCases) window.LSPDCases.leave();
+    if (h !== "#/admin/narratives" && window.LSPDNarratives) window.LSPDNarratives.leave();
     if (onCases) { if (window.LSPDCases) window.LSPDCases.render(h, scrollTop); }
     else if (h === "#/admin") renderAdmin();
+    else if (h === "#/admin/narratives" && window.LSPDNarratives) window.LSPDNarratives.render();
     else if (h === "#/account" && me) renderAccount();
     else if (id) renderDetail(id);
     else if (h === "#/ftp") renderGrid();
@@ -1778,7 +1798,7 @@
 
   // ---------- bridge for tools in their own files (cases.js) ----------
   window.LSPDHub = {
-    app, searchInput, icon, esc, hl, setCrumbs, api, postJSON, showToast, copy, fmtDate, tcStyle, toolById, profileComplete,
+    app, searchInput, icon, esc, hl, setCrumbs, api, postJSON, showToast, copy, fmtDate, tcStyle, toolById, profileComplete, broadcast, adminTabs,
     getMe: () => me,
   };
 
