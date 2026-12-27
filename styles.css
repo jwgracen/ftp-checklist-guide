@@ -1275,6 +1275,7 @@ mark { background: rgba(251, 191, 36, 0.28); }
 .qc-plate input { text-transform: uppercase; }
 .qc-plate input::placeholder { text-transform: none; }
 .qc-pron .seg-btn { padding: 0 12px; }
+.qc-fields.outfit { grid-template-columns: minmax(0, 1.4fr) auto auto auto; justify-content: start; }
 
 .qc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
 .qc-tabs .chip svg { width: 16px; height: 16px; }
@@ -1349,6 +1350,10 @@ mark { background: rgba(251, 191, 36, 0.28); }
 .qc-edit-sec { padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.025); }
 .qc-edit-sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .qc-edit-sec-head input { height: 36px; font-weight: 600; }
+.qc-edit-sec-head select {
+  flex: none; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line-2);
+  background: #17171f; color: var(--text); font: inherit; font-size: 13.5px;
+}
 .qc-edit-sec-head .icon-btn { width: 34px; height: 34px; }
 .icon-btn.danger:hover:not(:disabled) { color: #fca5a5; border-color: rgba(248, 113, 113, 0.5); }
 .qc-edit-sec textarea {
@@ -1363,14 +1368,14 @@ mark { background: rgba(251, 191, 36, 0.28); }
 .qc-edit-bar .spacer { flex: 1; }
 
 @media (max-width: 900px) {
-  .qc-fields { grid-template-columns: 1fr 1fr; }
+  .qc-fields, .qc-fields.outfit { grid-template-columns: 1fr 1fr; }
   .qc-subject { top: 60px; }
   .qc-edit-meta { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   .qc-subject { position: static; }
   .qc-subject-head small { display: none; }
-  .qc-fields { grid-template-columns: 1fr; }
+  .qc-fields, .qc-fields.outfit { grid-template-columns: 1fr; }
   .qc-line { grid-template-columns: 42px minmax(0, 1fr); font-size: 14px; }
   .qc-copy { display: none; }
   .qc-progress .bar { width: 70px; }

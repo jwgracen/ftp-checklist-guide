@@ -16,6 +16,8 @@ import { QC_DEFAULTS } from "../lib/quickcopy-defaults.js";
 
 const ICONS = ["car", "search", "hand", "fingerprint", "radio", "siren", "doc", "scroll", "belt", "gavel", "scale", "users", "chat"];
 const USES = ["name", "vehicle", "plate"];
+// A section shown only for one Upper Body / Lower Body pick (see lib/quickcopy-defaults.js).
+const OUTFIT_WHEN = ["shirt", "hoodie", "pants", "shorts"];
 const LIMITS = { categories: 24, sections: 40, lines: 80, line: 300, title: 60 };
 
 const clean = (v, max) => String(v == null ? "" : v).replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ").trim().slice(0, max);
@@ -36,6 +38,7 @@ function cleanLibrary(lib) {
     const sections = (Array.isArray(c.sections) ? c.sections : []).slice(0, LIMITS.sections).map((s) => ({
       title: clean(s && s.title, LIMITS.title) || "Untitled",
       lines: (Array.isArray(s && s.lines) ? s.lines : []).map((l) => clean(l, LIMITS.line)).filter(Boolean).slice(0, LIMITS.lines),
+      ...(s && OUTFIT_WHEN.includes(s.when) ? { when: s.when } : {}),
     }));
     categories.push({
       id,

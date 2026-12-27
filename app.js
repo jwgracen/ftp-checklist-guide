@@ -470,6 +470,12 @@
   const QC_CAT_KEY = "lspdhub:qc-cat";
   const QC_ICONS = ["car", "search", "hand", "fingerprint", "radio", "siren", "doc", "scroll", "belt", "gavel", "scale", "users", "chat"];
   const QC_FIELDS = { name: "Subject name", vehicle: "Vehicle", plate: "Plate" };
+  // Upper Body / Lower Body picks. A section with "when" set to one of these only shows
+  // while it is picked; a scenario with any such section shows the two pickers.
+  const QC_OUTFIT = { upper: [["shirt", "Shirt"], ["hoodie", "Hoodie"]], lower: [["pants", "Pants"], ["shorts", "Shorts"]] };
+  const QC_WHEN = { shirt: "upper", hoodie: "upper", pants: "lower", shorts: "lower" };
+  // The sections of a scenario that show for the current Upper Body / Lower Body picks.
+  const qcShown = (c) => c.sections.map((sec, si) => ({ sec, si })).filter(({ sec }) => !QC_WHEN[sec.when] || qc.subject[QC_WHEN[sec.when]] === sec.when);
   const QC_TOKENS = [
     ["{name}", "Full name"], ["{first}", "First name"], ["{last}", "Last name"], ["{vehicle}", "Vehicle"], ["{plate}", "Plate"],
     ["{him}", "him / her / them"], ["{his}", "his / her / their"],
@@ -479,7 +485,7 @@
     lib: null, defaults: null, meta: {}, loading: false, error: null,
     cat: (() => { try { return localStorage.getItem(QC_CAT_KEY) || ""; } catch (e) { return ""; } })(),
     subject: (() => {
-      const d = { name: "", pron: "he", vehicle: "", plate: "" };
+      const d = { name: "", pron: "he", vehicle: "", plate: "", upper: "shirt", lower: "pants" };
       try { return Object.assign(d, JSON.parse(localStorage.getItem(QC_SUBJECT_KEY) || "{}")); } catch (e) { return d; }
     })(),
     sent: new Set(),
@@ -575,20 +581,26 @@
     // A scenario that only needs the subject's name (no pronoun, vehicle or plate
     // tokens, and nothing but the name highlighted) shows just the name box.
     const nameOnly = !!cat && !uses.some((u) => u !== "name") && !/\{(him|his|vehicle|plate)\}/i.test(JSON.stringify(cat.sections));
+    // A scenario with Upper Body / Lower Body sections (Subject Search) shows the name,
+    // He / She and the two outfit pickers instead of vehicle and plate.
+    const outfit = !!cat && cat.sections.some((x) => QC_WHEN[x.when]);
+    if (outfit && s.pron === "they") { s.pron = "he"; qcSaveSubject(); }
+    const pronChoices = outfit ? [["he", "He"], ["she", "She"]] : [["he", "He"], ["she", "She"], ["they", "They"]];
+    const segField = (label, attr, choices, cur) => `<div class="qc-field qc-pron"><span>${label}</span><div class="seg">${choices.map(([k, l]) => `<button type="button" class="seg-btn${cur === k ? " on" : ""}" data-${attr}="${k}">${l}</button>`).join("")}</div></div>`;
     const subjectBar = `
       <section class="qc-subject panel">
         <div class="qc-subject-head"><span class="panel-ico">${icon("user")}</span><div><strong>Who are you roleplaying with?</strong><small>The lines below fill in with these details as you type.</small></div>
           <button type="button" class="btn sm" data-qc="new-subject" title="Clear the subject and the copied marks">${icon("refresh")}New subject</button></div>
-        <div class="qc-fields">
+        <div class="qc-fields${outfit ? " outfit" : ""}">
           <label class="qc-field${uses.includes("name") ? " used" : ""}"><span>Subject name</span><input id="qcName" value="${esc(s.name)}" placeholder="e.g. John Doe" autocomplete="off" maxlength="40"></label>
-          ${nameOnly ? "" : `<div class="qc-field qc-pron"><span>Pronouns</span><div class="seg">${[["he", "He"], ["she", "She"], ["they", "They"]].map(([k, l]) => `<button type="button" class="seg-btn${s.pron === k ? " on" : ""}" data-qc-pron="${k}">${l}</button>`).join("")}</div></div>
-          <label class="qc-field${uses.includes("vehicle") ? " used" : ""}"><span>Vehicle</span><input id="qcVehicle" value="${esc(s.vehicle)}" placeholder="e.g. Bravado Buffalo S" autocomplete="off" maxlength="40"></label>
-          <label class="qc-field qc-plate${uses.includes("plate") ? " used" : ""}"><span>Plate</span><input id="qcPlate" value="${esc(s.plate)}" placeholder="e.g. 12ABC345" autocomplete="off" maxlength="12"></label>`}
+          ${nameOnly ? "" : `<div class="qc-field qc-pron"><span>Pronouns</span><div class="seg">${pronChoices.map(([k, l]) => `<button type="button" class="seg-btn${s.pron === k ? " on" : ""}" data-qc-pron="${k}">${l}</button>`).join("")}</div></div>
+${outfit ? segField("Upper Body", "qc-upper", QC_OUTFIT.upper, s.upper) + segField("Lower Body", "qc-lower", QC_OUTFIT.lower, s.lower) : `          <label class="qc-field${uses.includes("vehicle") ? " used" : ""}"><span>Vehicle</span><input id="qcVehicle" value="${esc(s.vehicle)}" placeholder="e.g. Bravado Buffalo S" autocomplete="off" maxlength="40"></label>
+          <label class="qc-field qc-plate${uses.includes("plate") ? " used" : ""}"><span>Plate</span><input id="qcPlate" value="${esc(s.plate)}" placeholder="e.g. 12ABC345" autocomplete="off" maxlength="12">`}</label>`}
         </div>
       </section>`;
 
     const tabs = `<div class="qc-tabs">${qcCats().map((c) => {
-      const n = c.sections.reduce((t, x) => t + x.lines.length, 0);
+      const n = qcShown(c).reduce((t, x) => t + x.sec.lines.length, 0);
       const on = cat && (qc.draft ? qc.draft._origId === c.id : c.id === cat.id);
       return `<button type="button" class="chip${on ? " active" : ""}" data-qc-cat="${esc(c.id)}" ${qc.draft ? "disabled" : ""}>${icon(c.icon || "chat")}${esc(c.name)}<span>${n}</span></button>`;
     }).join("")}${qcIsAdmin() && !qc.draft ? `<button type="button" class="chip qc-add" data-qc="new-cat">${icon("plus")}New scenario</button>` : ""}${qc.draft && !qc.draft._origId ? `<button type="button" class="chip active">${icon(qc.draft.icon || "chat")}${esc(qc.draft.name || "New scenario")}</button>` : ""}</div>`;
@@ -599,14 +611,16 @@
     } else if (qc.draft) {
       body = qcEditor(qc.draft);
     } else {
-      const total = cat.sections.reduce((t, x) => t + x.lines.length, 0);
-      const done = cat.sections.reduce((t, x, si) => t + x.lines.filter((_, li) => qc.sent.has(`${cat.id}|${si}|${li}`)).length, 0);
+      // Sections for the other outfit pick are left out; si stays the section's real index.
+      const shown = qcShown(cat);
+      const total = shown.reduce((t, x) => t + x.sec.lines.length, 0);
+      const done = shown.reduce((t, x) => t + x.sec.lines.filter((_, li) => qc.sent.has(`${cat.id}|${x.si}|${li}`)).length, 0);
       const missingFields = uses.filter((u) => !s[u].trim()).map((u) => QC_FIELDS[u].toLowerCase());
       body = `
         <section class="panel qc-cat">
           <div class="qc-cat-head">
             <span class="detail-icon">${icon(cat.icon || "chat")}</span>
-            <div class="qc-cat-title"><h2>${esc(cat.name)}</h2><small>${plural(total, "line")} in ${plural(cat.sections.length, "section")}. Click a line to copy it.</small></div>
+            <div class="qc-cat-title"><h2>${esc(cat.name)}</h2><small>${plural(total, "line")} in ${plural(shown.length, "section")}. Click a line to copy it.</small></div>
             <div class="qc-cat-actions">
               <div class="qc-progress" title="Lines copied for this subject"><div class="bar"><i style="width:${total ? (done / total) * 100 : 0}%"></i></div><span>${done} of ${total} copied</span></div>
               ${done ? `<button type="button" class="btn sm" data-qc="reset-sent">Reset</button>` : ""}
@@ -614,9 +628,9 @@
             </div>
           </div>
           ${missingFields.length ? `<div class="qc-hint">${icon("user")}<span>No ${esc(missingFields.join(" or "))} set yet, so those spots say <b>the subject</b> or <b>the vehicle</b>. Fill in the bar above to use the real details.</span></div>` : ""}
-          ${cat.sections.map((sec, si) => `
+          ${shown.map(({ sec, si }, n) => `
             <div class="qc-sec">
-              <div class="qc-sec-head"><span class="qc-step">${si + 1}</span><h3>${esc(sec.title)}</h3><em>${sec.lines.length}</em></div>
+              <div class="qc-sec-head"><span class="qc-step">${n + 1}</span><h3>${esc(sec.title)}</h3><em>${sec.lines.length}</em></div>
               <ol class="qc-lines">${sec.lines.map((line, li) => {
                 const k = qcKind(line);
                 const f = qcFill(k.body, vals);
@@ -664,6 +678,7 @@
             <div class="qc-edit-sec-head">
               <span class="qc-step">${si + 1}</span>
               <input data-qe-title="${si}" value="${esc(sec.title)}" maxlength="60" placeholder="Section name, e.g. Wrap up">
+              <select data-qe-when="${si}" title="Show this section always, or only for one Upper Body / Lower Body pick">${[["", "Always"], ["shirt", "Shirt only"], ["hoodie", "Hoodie only"], ["pants", "Pants only"], ["shorts", "Shorts only"]].map(([k, l]) => `<option value="${k}"${(sec.when || "") === k ? " selected" : ""}>${l}</option>`).join("")}</select>
               <button type="button" class="icon-btn" data-qe-move="${si}:-1" title="Move up" ${si === 0 ? "disabled" : ""}>${icon("up")}</button>
               <button type="button" class="icon-btn" data-qe-move="${si}:1" title="Move down" ${si === d.sections.length - 1 ? "disabled" : ""}>${icon("down")}</button>
               <button type="button" class="icon-btn danger" data-qe-del="${si}" title="Delete this section">${icon("trash")}</button>
@@ -690,6 +705,10 @@
     app.querySelectorAll("[data-qe-title]").forEach((el) => { d.sections[+el.dataset.qeTitle].title = el.value; });
     app.querySelectorAll("[data-qe-lines]").forEach((el) => {
       d.sections[+el.dataset.qeLines].lines = el.value.split("\n").map((l) => l.trim()).filter(Boolean);
+    });
+    app.querySelectorAll("[data-qe-when]").forEach((el) => {
+      const sec = d.sections[+el.dataset.qeWhen];
+      if (el.value) sec.when = el.value; else delete sec.when;
     });
     d.uses = [...app.querySelectorAll("[data-qe-use]")].filter((el) => el.checked).map((el) => el.dataset.qeUse);
   }
@@ -727,7 +746,7 @@
 
   app.addEventListener("click", async (e) => {
     if (location.hash !== "#/quickcopy") return;
-    const t = e.target.closest("[data-qc],[data-qc-cat],[data-qc-pron],[data-qc-copy],[data-qe],[data-qe-icon],[data-qe-token],[data-qe-move],[data-qe-del]");
+    const t = e.target.closest("[data-qc],[data-qc-cat],[data-qc-pron],[data-qc-upper],[data-qc-lower],[data-qc-copy],[data-qe],[data-qe-icon],[data-qe-token],[data-qe-move],[data-qe-del]");
     if (!t) return;
     const cat = qcCurrent();
 
@@ -745,10 +764,12 @@
     }
     if (t.dataset.qcCat) { qc.cat = t.dataset.qcCat; try { localStorage.setItem(QC_CAT_KEY, qc.cat); } catch (err) { /* ignore */ } renderQuickCopy(); return; }
     if (t.dataset.qcPron) { qc.subject.pron = t.dataset.qcPron; qcSaveSubject(); renderQuickCopy(); return; }
+    if (t.dataset.qcUpper) { qc.subject.upper = t.dataset.qcUpper; qcSaveSubject(); renderQuickCopy(); return; }
+    if (t.dataset.qcLower) { qc.subject.lower = t.dataset.qcLower; qcSaveSubject(); renderQuickCopy(); return; }
     const a = t.dataset.qc;
     if (a === "retry") { qc.error = null; renderQuickCopy(); return; }
     if (a === "new-subject") {
-      qc.subject = { name: "", pron: qc.subject.pron, vehicle: "", plate: "" }; qc.sent.clear(); qcSaveSubject(); renderQuickCopy();
+      qc.subject = { name: "", pron: qc.subject.pron, vehicle: "", plate: "", upper: "shirt", lower: "pants" }; qc.sent.clear(); qcSaveSubject(); renderQuickCopy();
       const n = document.getElementById("qcName"); if (n) n.focus();
       return;
     }
@@ -800,7 +821,7 @@
     if (q === "save") {
       qcReadDraft();
       if (!d.name.trim()) { showToast("Give the scenario a name first", true); return; }
-      d.sections = d.sections.filter((x) => x.title.trim() || x.lines.length).map((x) => ({ title: x.title.trim() || "Untitled", lines: x.lines }));
+      d.sections = d.sections.filter((x) => x.title.trim() || x.lines.length).map((x) => Object.assign({ title: x.title.trim() || "Untitled", lines: x.lines }, x.when ? { when: x.when } : {}));
       const slugged = d._origId || d.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
       const next = d._origId
         ? qcCats().map((c) => (c.id === d._origId ? Object.assign({}, d, { id: d._origId }) : c))
