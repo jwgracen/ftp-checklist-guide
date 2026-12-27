@@ -572,15 +572,18 @@
     const uses = (cat && cat.uses) || [];
     const vals = qcValues();
 
+    // A scenario that only needs the subject's name (no pronoun, vehicle or plate
+    // tokens, and nothing but the name highlighted) shows just the name box.
+    const nameOnly = !!cat && !uses.some((u) => u !== "name") && !/\{(him|his|vehicle|plate)\}/i.test(JSON.stringify(cat.sections));
     const subjectBar = `
       <section class="qc-subject panel">
         <div class="qc-subject-head"><span class="panel-ico">${icon("user")}</span><div><strong>Who are you roleplaying with?</strong><small>The lines below fill in with these details as you type.</small></div>
           <button type="button" class="btn sm" data-qc="new-subject" title="Clear the subject and the copied marks">${icon("refresh")}New subject</button></div>
         <div class="qc-fields">
           <label class="qc-field${uses.includes("name") ? " used" : ""}"><span>Subject name</span><input id="qcName" value="${esc(s.name)}" placeholder="e.g. John Doe" autocomplete="off" maxlength="40"></label>
-          <div class="qc-field qc-pron"><span>Pronouns</span><div class="seg">${[["he", "He"], ["she", "She"], ["they", "They"]].map(([k, l]) => `<button type="button" class="seg-btn${s.pron === k ? " on" : ""}" data-qc-pron="${k}">${l}</button>`).join("")}</div></div>
+          ${nameOnly ? "" : `<div class="qc-field qc-pron"><span>Pronouns</span><div class="seg">${[["he", "He"], ["she", "She"], ["they", "They"]].map(([k, l]) => `<button type="button" class="seg-btn${s.pron === k ? " on" : ""}" data-qc-pron="${k}">${l}</button>`).join("")}</div></div>
           <label class="qc-field${uses.includes("vehicle") ? " used" : ""}"><span>Vehicle</span><input id="qcVehicle" value="${esc(s.vehicle)}" placeholder="e.g. Bravado Buffalo S" autocomplete="off" maxlength="40"></label>
-          <label class="qc-field qc-plate${uses.includes("plate") ? " used" : ""}"><span>Plate</span><input id="qcPlate" value="${esc(s.plate)}" placeholder="e.g. 12ABC345" autocomplete="off" maxlength="12"></label>
+          <label class="qc-field qc-plate${uses.includes("plate") ? " used" : ""}"><span>Plate</span><input id="qcPlate" value="${esc(s.plate)}" placeholder="e.g. 12ABC345" autocomplete="off" maxlength="12"></label>`}
         </div>
       </section>`;
 
