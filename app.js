@@ -636,7 +636,7 @@
           <p>Ready made /me lines and talking points for stops, searches and booking. Set who you're roleplaying with, then click any line to copy it.</p>
         </div>
       </header>
-      ${qc.draft ? "" : subjectBar}
+      ${qc.draft || !uses.length ? "" : subjectBar}
       ${tabs}
       ${body}`;
   }

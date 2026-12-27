@@ -77,6 +77,7 @@ The repo is still named `ftp-checklist-guide`.
 - The UI calls categories "scenarios" and sections "sections" (the owner's words); the data keys stay `categories`/`sections`.
 - Editor (pencil, admins only): category name, icon, which subject fields to highlight, a token bar that inserts at the cursor, steps with a title and one line per row, move up/down, delete, add step, restore the built-in lines for that category, delete category, and "New category".
 - Writing default lines: one chat message per line, keep it under about 140 characters, no dashes as pauses.
+- A category with no `uses` (Vehicle Search) hides the subject bar. Vehicle Search's default lines are one long /me per section, in the collaborator's own wording; keep them as written.
 - The "/" shortcut jumps to search only when you're not typing in a field (so "/me" can be typed in editors).
 
 ## Case Board (`cases.js`, `api/cases.js`)
