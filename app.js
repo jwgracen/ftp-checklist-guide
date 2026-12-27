@@ -115,10 +115,10 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Dec 2026", text: "Citation Generator: narratives are back to the shorter, simpler wording for every infraction." },
     { date: "Dec 2026", text: "Citation Generator: new Freestyle switch above the form. Turn it on for unusual stops and only the opening (time and date) is filled in, so you can write the narrative yourself." },
     { date: "Dec 2026", text: "Leaderboard: the daily, weekly and monthly boards now reset at 4 AM Eastern instead of midnight." },
     { date: "Dec 2026", text: "Citation Generator: 12 new infractions (403, 406, 410, 415, 416, 422, 423, 425, 426, 427, 436 and 442) with full narratives, and the infraction list is now in penal code order. Parking tickets can charge IC 406. Unregistered Vehicle." },
-    { date: "Dec 2026", text: "Citation Generator: fuller, more court-ready narratives for every infraction, whether it's the primary, secondary or a later charge." },
     { date: "Dec 2026", text: "Quick Copy: new {officerfirstname} placeholder for your first name. Admins add scenarios with New scenario and sections with Add a section in the editor." },
     { date: "Dec 2026", text: "Citation Generator: add up to six infractions on one citation with the + button, each written into the narrative. Admins can edit every narrative line under Management, Citation narratives." },
     { date: "Dec 2026", text: "New Case Board: open a case for a complex scene, log people, vehicles, evidence and a timeline, see how they connect and build the report from it." },
