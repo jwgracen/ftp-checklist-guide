@@ -126,6 +126,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Dec 2026", text: "Blue Line Grill: every paid order now has a Receipt button that downloads a realistic receipt as a PNG." },
     { date: "Dec 2026", text: "New Blue Line Grill tab for the food truck: tickets for every order with a checklist of who got what, Quick Sale for walk-ups, sales per item, expenses, profit and an editable menu." },
     { date: "Dec 2026", text: "Citation Generator: narratives are back to the shorter, simpler wording for every infraction." },
     { date: "Dec 2026", text: "Citation Generator: new Freestyle switch above the form. Turn it on for unusual stops and only the opening (time and date) is filled in, so you can write the narrative yourself." },

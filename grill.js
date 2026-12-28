@@ -54,6 +54,7 @@
   ];
   // Icons only this tab uses (24x24 strokes like the hub's).
   const GICONS = {
+    receipt: '<path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6"/><path d="M9 11.5h6"/><path d="M9 15h3.5"/>',
     cup: '<path d="M7 8h10l-1.2 12.5a1.5 1.5 0 0 1-1.5 1.5H9.7a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M6 8h12"/><path d="M12 8l1.5-5H17"/><path d="M8 13h8"/>',
     plate: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>',
     chart: '<path d="M4 20h16"/><rect x="6" y="11" width="3" height="7" rx="1"/><rect x="11" y="6" width="3" height="12" rx="1"/><rect x="16" y="13" width="3" height="5" rx="1"/>',
@@ -142,12 +143,13 @@
 
   let fontsLoaded = false;
   function loadFonts() {
-    // Anton (wordmark) and Montserrat (menu board) are the fonts of the owner's menu image. Only this tab loads them.
+    // Anton (wordmark) and Montserrat (menu board) are the fonts of the owner's menu image; Courier Prime
+    // is the receipt printer font. Only this tab loads them.
     if (fontsLoaded) return;
     fontsLoaded = true;
     const l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,400;0,600;1,400&display=swap";
+    l.href = "https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Montserrat:ital,wght@0,400;0,600;1,400&display=swap";
     document.head.appendChild(l);
   }
 
@@ -361,6 +363,7 @@
         ${st.prev ? `<button type="button" class="cb-icon-btn" data-bl="status" data-s="${st.prev}" title="Back to ${STATUS[st.prev].label}" ${busy ? "disabled" : ""}>${icon("chevL")}</button>` : ""}
         <button type="button" class="btn sm primary bl-advance" data-bl="status" data-s="${st.next}" ${busy ? "disabled" : ""}>${st.next === "completed" ? icon("check") : icon("arrow")}${esc(st.nextLabel)}</button>
         <button type="button" class="btn sm${t.paid ? "" : " bl-pay"}" data-bl="paid" data-v="${t.paid ? 0 : 1}" ${busy ? "disabled" : ""}>${t.paid ? "Mark unpaid" : "Mark paid"}</button>
+        ${t.paid ? `<button type="button" class="cb-icon-btn bl-rcpt" data-bl="receipt" title="Download the receipt (PNG)">${gi("receipt")}</button>` : ""}
         <a class="cb-icon-btn" href="#/grill/tickets/${t.id}/edit" title="Edit ticket">${icon("pencil")}</a>
         <button type="button" class="cb-icon-btn bl-x" data-bl="cancel" title="Cancel ticket" ${busy ? "disabled" : ""}>${icon("x")}</button>
       </footer>
@@ -445,7 +448,7 @@
         </div>
         <button type="button" class="bl-go" data-bl="sale-go" ${cartLines(s.cart).length && !s.busy ? "" : "disabled"}>${icon("check")}Complete sale</button>
         ${cartLines(s.cart).length ? `<button type="button" class="bl-clear" data-bl="sale-clear">Clear</button>` : ""}
-        ${last ? `<div class="bl-last"><span>Saved ${esc(ticketNo(last.number))} · ${esc(itemsText(last))} · <b>${money(last.total)}</b></span><button type="button" class="btn sm" data-bl="sale-undo">${gi("undo")}Undo</button></div>` : ""}
+        ${last ? `<div class="bl-last"><span>Saved ${esc(ticketNo(last.number))} · ${esc(itemsText(last))} · <b>${money(last.total)}</b></span>${last.paid ? `<button type="button" class="btn sm" data-bl="receipt" data-last="1">${gi("receipt")}Receipt</button>` : ""}<button type="button" class="btn sm" data-bl="sale-undo">${gi("undo")}Undo</button></div>` : ""}
       </aside>
     </div>`;
   }
@@ -663,6 +666,7 @@
         <td class="nowrap">${esc(sDate(t.completedAt || t.updatedAt))}<small class="bl-sub">${esc(sTime(t.completedAt || t.updatedAt))}</small></td>
         <td class="bl-row-actions" data-ticket="${t.id}">
           ${t.status === "completed" && !t.paid ? `<button type="button" class="btn sm bl-pay" data-bl="paid" data-v="1">Mark paid</button>` : ""}
+          ${t.paid && t.status !== "cancelled" ? `<button type="button" class="btn sm" data-bl="receipt" title="Download the receipt (PNG)">${gi("receipt")}Receipt</button>` : ""}
           <details class="cb-menu right"><summary class="cb-icon-btn" title="More">${icon("more")}</summary><div class="cb-menu-list">
             ${t.status === "completed" ? `<button type="button" data-bl="hist-edit">${icon("pencil")}Edit</button><button type="button" data-bl="paid" data-v="${t.paid ? 0 : 1}">${icon("check")}Mark ${t.paid ? "unpaid" : "paid"}</button>` : ""}
             <button type="button" data-bl="status" data-s="open">${icon("refresh")}Reopen on the board</button>
@@ -745,6 +749,176 @@
       ${drinks.length ? `<div class="bl-mb-sec"><span>DRINKS</span><i></i></div><div class="bl-mb-drinks">${drinks.map(row).join("")}</div>` : ""}
       <div class="bl-mb-foot"><b>HOT FOOD · FAST RESPONSE</b><span>Ask about our daily specials</span></div>
     </div>`;
+  }
+
+  // ---------- receipts ----------
+  // A paid ticket's receipt, drawn on a canvas like an 80mm thermal printer slip and saved as a PNG.
+  // Everything on it comes from the ticket: the lines and prices charged, the total, who served,
+  // the customer, and the payment time in server time.
+  const findTicket = (id) => (S.board && (S.board.active.find((t) => t.id === id) || S.board.recent.tickets.find((t) => t.id === id)))
+    || (S.hist.data && S.hist.data.tickets.find((t) => t.id === id)) || (S.sale.last && S.sale.last.id === id ? S.sale.last : null);
+
+  async function receiptFonts() {
+    loadFonts();
+    if (!document.fonts || !document.fonts.load) return;
+    await Promise.race([
+      Promise.all(['400 40px "Anton"', '400 15px "Courier Prime"', '700 15px "Courier Prime"'].map((f) => document.fonts.load(f))),
+      new Promise((r) => setTimeout(r, 2500)), // never wait forever; the fallbacks still look like a receipt
+    ]).catch(() => {});
+  }
+
+  function drawReceipt(t, ctx, W) {
+    const M = 30; // paper margin
+    const R = W - M; // right edge of the text
+    const INK = "#1f1f22", FADED = "#55555c";
+    const mono = (size, bold) => `${bold ? 700 : 400} ${size}px "Courier Prime", "Courier New", Courier, monospace`;
+    let y = 34;
+    const text = (str, x, align = "left", font = mono(15), color = INK) => { ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.fillText(str, x, y); };
+    const center = (str, font, color) => text(str, W / 2, "center", font, color);
+    const fit = (str, max, font) => { ctx.font = font; if (ctx.measureText(str).width <= max) return str; while (str.length && ctx.measureText(str + "…").width > max) str = str.slice(0, -1); return str + "…"; };
+    const wrap = (str, max, font) => {
+      ctx.font = font;
+      const out = []; let line = "";
+      String(str).split(/\s+/).forEach((w) => { const tryL = line ? line + " " + w : w; if (ctx.measureText(tryL).width > max && line) { out.push(line); line = w; } else line = tryL; });
+      if (line) out.push(line);
+      return out;
+    };
+    const dash = (gap = 14) => { y += gap; ctx.strokeStyle = "#8a8a90"; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(M, y); ctx.lineTo(R, y); ctx.stroke(); ctx.setLineDash([]); y += gap + 8; };
+    const row = (l, r, font = mono(15), color = INK) => { text(l, M, "left", font, color); text(r, R, "right", font, color); };
+
+    // Header
+    y += 26;
+    center("BLUE LINE", '400 46px "Anton", Impact, "Arial Narrow", sans-serif');
+    y += 30;
+    ctx.font = '400 22px "Anton", Impact, sans-serif';
+    const g = "G  R  I  L  L", gw = ctx.measureText(g).width;
+    center(g, '400 22px "Anton", Impact, sans-serif');
+    ctx.fillStyle = INK;
+    ctx.fillRect(M + 18, y - 8, W / 2 - gw / 2 - M - 30, 2.5);
+    ctx.fillRect(W / 2 + gw / 2 + 12, y - 8, W / 2 - gw / 2 - M - 30, 2.5);
+    y += 22; center("PROUDLY SERVING THOSE WHO SERVE", mono(12.5), FADED);
+    y += 26; center("Mobile Food Service", mono(14));
+    y += 19; center("Los Santos, San Andreas", mono(14));
+    y += 19; center("Taco Van · Plate HED660", mono(14));
+    dash();
+
+    // Order details
+    center(t.walkup ? "WALK-UP SALE" : "ORDER RECEIPT", mono(17, true));
+    y += 28;
+    const paidAt = t.paidAt || t.completedAt || t.updatedAt;
+    row(`Order: ${ticketNo(t.number)}`, `Date: ${sDate(paidAt)}`);
+    y += 21; row(`Server: ${fit(t.createdBy || "Staff", 150, mono(15))}`, `Time: ${sTime(paidAt)}`);
+    if (!t.walkup || t.customer !== "Walk-up") { y += 21; text(`Customer: ${fit(t.customer, W - 2 * M - 100, mono(15))}`, M); }
+    dash();
+
+    // Lines
+    row("QTY  ITEM", "AMOUNT", mono(13, true), FADED);
+    y += 24;
+    t.items.forEach((i) => {
+      text(String(i.qty).padEnd(3), M, "left", mono(15, true));
+      text(fit(i.name.toUpperCase(), R - M - 140, mono(15)), M + 40, "left", mono(15));
+      text(money(i.price * i.qty), R, "right", mono(15));
+      if (i.qty > 1) { y += 18; text(`@ ${money(i.price)} each`, M + 40, "left", mono(13), FADED); }
+      y += 24;
+    });
+    y -= 10;
+    dash();
+    const units = t.items.reduce((a, i) => a + i.qty, 0);
+    row(`ITEMS: ${units}`, "");
+    y += 22; row("SUBTOTAL", money(t.total));
+    y += 34; row("TOTAL", money(t.total), mono(24, true));
+    y += 28;
+
+    // Paid stamp
+    ctx.save();
+    ctx.translate(W / 2, y + 22);
+    ctx.rotate(-0.06);
+    ctx.strokeStyle = "rgba(31,31,34,0.85)"; ctx.lineWidth = 3;
+    ctx.strokeRect(-92, -24, 184, 46);
+    ctx.lineWidth = 1.2; ctx.strokeRect(-86, -18, 172, 34);
+    ctx.font = mono(24, true); ctx.fillStyle = "rgba(31,31,34,0.88)"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("PAID IN FULL", 0, 1);
+    ctx.restore();
+    ctx.textBaseline = "alphabetic";
+    y += 70;
+    center(`Paid ${sDate(paidAt)} ${sTime(paidAt)}`, mono(13), FADED);
+
+    if (t.notes) {
+      dash();
+      text("NOTES", M, "left", mono(13, true), FADED);
+      wrap(t.notes.replace(/\n+/g, " "), R - M, mono(14)).slice(0, 6).forEach((l) => { y += 20; text(l, M, "left", mono(14)); });
+    }
+    dash();
+
+    // Footer
+    center("THANK YOU!", mono(18, true));
+    y += 22; center("Hot food · Fast response", mono(14));
+    y += 19; center("Ask about our daily specials", mono(14));
+    y += 26;
+
+    // Barcode from the ticket number and payment time (decoration, but always the same for a ticket)
+    const code = `${String(t.number).padStart(4, "0")}${sDate(paidAt).replace(/\//g, "")}${sTime(paidAt).replace(":", "")}`;
+    let seed = 2166136261; for (const c of code) seed = Math.imul(seed ^ c.charCodeAt(0), 16777619) >>> 0;
+    const rnd = () => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0; return seed; };
+    const bx0 = M + 20, bx1 = W - M - 20;
+    let bx = bx0;
+    ctx.fillStyle = INK;
+    const bar = (w, h = 54) => { ctx.fillRect(bx, y, w, h); bx += w; };
+    bar(2, 60); bx += 2; bar(2, 60); bx += 3; // start guard
+    while (bx < bx1 - 12) {
+      bar(1 + (rnd() % 3) * 0.9); // bar 1 to 2.8px
+      bx += 1 + (rnd() % 3) * 0.9; // space 1 to 2.8px
+    }
+    bx = bx1 - 7; bar(2, 60); bx += 3; bar(2, 60); // end guard
+    y += 74;
+    center(code, mono(13), FADED);
+    y += 22;
+    center("(( Keep this receipt ))", mono(12), FADED);
+    return y + 26;
+  }
+
+  async function downloadReceipt(t) {
+    await receiptFonts();
+    const W = 440, SCALE = 2, PAD = 24; // transparent space round the paper for the shadow
+    const probe = document.createElement("canvas").getContext("2d");
+    const H = Math.ceil(drawReceipt(t, probe, W)); // dry run to measure the height
+    const canvas = document.createElement("canvas");
+    canvas.width = (W + PAD * 2) * SCALE;
+    canvas.height = (H + PAD * 2) * SCALE;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(SCALE, SCALE);
+    ctx.translate(PAD, PAD);
+
+    // Paper with torn (zigzag) top and bottom edges, a soft shadow and a faint thermal sheen.
+    const tooth = 7;
+    const paper = new Path2D();
+    paper.moveTo(0, tooth);
+    for (let x = 0; x < W; x += tooth * 2) { paper.lineTo(x + tooth, 0); paper.lineTo(Math.min(W, x + tooth * 2), tooth); }
+    paper.lineTo(W, H - tooth);
+    for (let x = W; x > 0; x -= tooth * 2) { paper.lineTo(x - tooth, H); paper.lineTo(Math.max(0, x - tooth * 2), H - tooth); }
+    paper.closePath();
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    ctx.fillStyle = "#fbfaf6";
+    ctx.fill(paper);
+    ctx.restore();
+    ctx.save();
+    ctx.clip(paper);
+    const sheen = ctx.createLinearGradient(0, 0, W, H);
+    sheen.addColorStop(0, "rgba(255,255,255,0.6)"); sheen.addColorStop(0.5, "rgba(236,233,224,0.35)"); sheen.addColorStop(1, "rgba(255,255,255,0.5)");
+    ctx.fillStyle = sheen; ctx.fillRect(0, 0, W, H);
+    drawReceipt(t, ctx, W);
+    ctx.restore();
+
+    const blob = await new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("toBlob failed"))), "image/png"));
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `BlueLineGrill-Receipt-${String(t.number).padStart(4, "0")}-${sDate(t.paidAt || t.updatedAt).replace(/\//g, "")}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
   // ---------- actions ----------
@@ -909,7 +1083,16 @@
       ticketAction(tid, "ticket-status", { status: s }, s === "completed" ? "Completed. Counted in sales." : s === "open" && parse(location.hash).view === "history" ? "Back on the board" : null);
       return;
     }
-    if (a === "paid" && tid) { ticketAction(tid, "ticket-paid", { paid: el.dataset.v === "1" }, el.dataset.v === "1" ? "Marked paid" : "Marked unpaid"); return; }
+    if (a === "paid" && tid) { ticketAction(tid, "ticket-paid", { paid: el.dataset.v === "1" }, el.dataset.v === "1" ? "Marked paid. Its receipt is ready to download." : "Marked unpaid"); return; }
+    if (a === "receipt") {
+      const t = el.dataset.last ? S.sale.last : findTicket(tid);
+      if (!t) { toast("Couldn't find that ticket. Refresh the page.", true); return; }
+      el.disabled = true;
+      try { await downloadReceipt(t); toast(`Receipt ${ticketNo(t.number)} downloaded`); }
+      catch (err) { console.error(err); toast("Couldn't make the receipt.", true); }
+      el.disabled = false;
+      return;
+    }
     if (a === "cancel" && tid) {
       const t = S.board.active.find((x) => x.id === tid);
       if (!window.confirm(`Cancel ticket ${t ? ticketNo(t.number) + " for " + t.customer : ""}? Cancelled tickets never count as sales. You can reopen it from History.`)) return;

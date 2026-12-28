@@ -151,6 +151,8 @@ const ticketOut = (t, items) => ({
   id: t.id, number: t.ticket_number, customer: t.customer_name, status: t.status, paid: t.paid, notes: t.notes,
   total: t.total, walkup: t.walkup, createdBy: t.created_by, createdAt: iso(t.created_at), updatedAt: iso(t.updated_at),
   completedAt: iso(t.completed_at), version: t.version,
+  // Tickets paid before paid_at existed fall back to when they were completed or last changed.
+  paidAt: t.paid ? iso(t.paid_at || t.completed_at || t.updated_at) : null,
   items: (items || []).map((i) => ({ id: i.id, menuItemId: i.menu_item_id, name: i.item_name_snapshot, price: i.unit_price_snapshot, qty: i.quantity, fulfilled: i.fulfilled })),
 });
 
@@ -314,10 +316,10 @@ export async function POST(request) {
       const total = p.lines.reduce((s, l) => s + l.price * l.qty, 0);
       const paid = quick ? b.paid !== false : !!b.paid;
       const [t] = quick
-        ? await sql`INSERT INTO grill_tickets (customer_name, status, paid, notes, total, walkup, created_by, completed_at)
-            VALUES (${customer}, 'completed', ${paid}, ${text(b.notes, 500)}, ${total}, TRUE, ${who(me)}, NOW()) RETURNING id`
-        : await sql`INSERT INTO grill_tickets (customer_name, status, paid, notes, total, created_by)
-            VALUES (${customer}, 'open', ${paid}, ${text(b.notes, 500)}, ${total}, ${who(me)}) RETURNING id`;
+        ? await sql`INSERT INTO grill_tickets (customer_name, status, paid, paid_at, notes, total, walkup, created_by, completed_at)
+            VALUES (${customer}, 'completed', ${paid}, ${paid ? new Date() : null}, ${text(b.notes, 500)}, ${total}, TRUE, ${who(me)}, NOW()) RETURNING id`
+        : await sql`INSERT INTO grill_tickets (customer_name, status, paid, paid_at, notes, total, created_by)
+            VALUES (${customer}, 'open', ${paid}, ${paid ? new Date() : null}, ${text(b.notes, 500)}, ${total}, ${who(me)}) RETURNING id`;
       await insertLines(sql, t.id, p.lines, quick);
       return json({ ok: true, ticket: await getTicket(sql, t.id) });
     }
@@ -338,7 +340,9 @@ export async function POST(request) {
       });
       const total = lines.reduce((s, l) => s + l.price * l.qty, 0);
       const done = cur.status === "completed";
+      // A ticket that was already paid keeps its payment time.
       const rows = await sql`UPDATE grill_tickets SET customer_name = ${customer}, notes = ${text(b.notes, 500)}, paid = ${!!b.paid},
+          paid_at = CASE WHEN ${!!b.paid} THEN COALESCE(CASE WHEN paid THEN paid_at END, NOW()) ELSE NULL END,
           total = ${total}, updated_at = NOW(), version = version + 1
         WHERE id = ${id} AND version = ${cur.version} RETURNING id`;
       if (!rows.length) return json({ error: "This ticket was changed by someone else while you were editing. Your changes weren't saved.", conflict: true }, 409);
@@ -362,7 +366,9 @@ export async function POST(request) {
     }
 
     if (action === "ticket-paid") {
-      const rows = await sql`UPDATE grill_tickets SET paid = ${!!b.paid}, updated_at = NOW(), version = version + 1 WHERE id = ${id} RETURNING id`;
+      const rows = await sql`UPDATE grill_tickets SET paid = ${!!b.paid},
+          paid_at = CASE WHEN ${!!b.paid} THEN COALESCE(CASE WHEN paid THEN paid_at END, NOW()) ELSE NULL END,
+          updated_at = NOW(), version = version + 1 WHERE id = ${id} RETURNING id`;
       if (!rows.length) return json({ error: "That ticket doesn't exist anymore." }, 404);
       return json({ ok: true, ticket: await getTicket(sql, id) });
     }
