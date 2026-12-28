@@ -55,6 +55,7 @@
   ];
   // Icons only this tab uses (24x24 strokes like the hub's).
   const GICONS = {
+    download: '<path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/>',
     receipt: '<path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6"/><path d="M9 11.5h6"/><path d="M9 15h3.5"/>',
     cup: '<path d="M7 8h10l-1.2 12.5a1.5 1.5 0 0 1-1.5 1.5H9.7a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M6 8h12"/><path d="M12 8l1.5-5H17"/><path d="M8 13h8"/>',
     plate: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>',
@@ -104,6 +105,7 @@
     exp: { period: "month", offset: 0, from: "", to: "", category: "", data: null, err: null, key: "", form: null, catEdit: false },
     hist: { status: "all", from: "", to: "", page: 0, data: null, err: null, key: "" },
     menuEdit: null, // id of the item open in the editor, or "new"
+    boardEdit: null, // draft of the menu board's text while "Edit board" is open
     busy: new Set(), // ticket ids with a request in flight
   };
 
@@ -736,8 +738,13 @@
       </section>
       <section class="panel bl-panel bl-board-wrap">
         <div class="bl-panel-head"><div class="panel-title"><span class="panel-ico">${icon("image")}</span>Menu board</div><a class="panel-link" href="/grill/img/menu-board.webp" target="_blank" rel="noopener">Original image</a></div>
-        <p class="bl-hint">Built live from the items switched on, so it's always up to date.</p>
-        ${menuBoard()}
+        <p class="bl-hint">Built live from the items switched on, so it's always up to date. Change items and prices in the list; change the board's own text with Edit board.</p>
+        <div class="bl-mb-actions">
+          <button type="button" class="btn primary sm cb-btn" data-bl="board-download">${gi("download")}Download PNG</button>
+          ${S.boardEdit ? "" : `<button type="button" class="btn sm cb-btn" data-bl="board-edit">${icon("pencil")}Edit board</button>`}
+        </div>
+        ${S.boardEdit ? boardForm() : ""}
+        <div id="blMB">${menuBoard()}</div>
       </section></div>`;
   }
 
@@ -762,25 +769,53 @@
     </form>`;
   }
 
+  // The board's own text: the draft while editing, else what's saved; an empty field means the default.
+  function boardText() {
+    const d = (S.board && S.board.boardDefaults) || {};
+    const v = S.boardEdit || (S.board && S.board.boardText) || {};
+    const pick = (k) => (String(v[k] || "").trim() || d[k] || "");
+    return { top: pick("top"), tagline: pick("tagline"), footBold: pick("footBold"), footLine: pick("footLine"), pictures: v.pictures !== false, descriptions: v.descriptions !== false };
+  }
+
+  function boardForm() {
+    const v = S.boardEdit, d = S.board.boardDefaults || {};
+    const field = (k, label, max) => `<label class="bl-field"><span>${label}</span><input data-bl-in="board.${k}" value="${esc(v[k] || "")}" placeholder="${esc(d[k] || "")}" maxlength="${max}" autocomplete="off"></label>`;
+    return `<div class="bl-board-form">
+      <div class="bl-field-row">${field("top", "Top line", 40)}${field("tagline", "Tagline", 70)}</div>
+      <div class="bl-field-row">${field("footBold", "Footer", 40)}${field("footLine", "Footer small line", 60)}</div>
+      <div class="bl-board-toggles">
+        <label class="bl-toggle"><input type="checkbox" data-bl-in="board.pictures"${v.pictures !== false ? " checked" : ""}><span></span>Pictures</label>
+        <label class="bl-toggle"><input type="checkbox" data-bl-in="board.descriptions"${v.descriptions !== false ? " checked" : ""}><span></span>Descriptions</label>
+      </div>
+      <p class="bl-hint">Empty fields use the default text shown in grey. The preview below updates as you type, and the download uses what you see. Saved changes are shared with everyone.</p>
+      <div class="bl-form-actions"><button type="button" class="btn primary sm cb-btn" data-bl="board-save">${icon("check")}Save board</button>
+        <button type="button" class="btn sm" data-bl="board-cancel">Cancel</button>
+        <button type="button" class="btn sm" data-bl="board-defaults">${icon("refresh")}Default text</button></div>
+    </div>`;
+  }
+
   function menuBoard() {
+    const bt = boardText();
     const on = activeMenu();
     const specials = on.filter((m) => m.featured);
     const food = on.filter((m) => m.category === "food" && !m.featured), drinks = on.filter((m) => m.category === "drink" && !m.featured);
     const spec = (m) => `<div class="bl-mb-special">
         <div class="bl-mb-sp-head"><i></i>${STAR}<span>CHEF'S SPECIAL</span>${STAR}<i></i></div>
-        <div class="bl-mb-sp-body">${thumb(m, "xl")}<div><b>${esc(m.name)}</b>${m.description ? `<small>${esc(m.description)}</small>` : ""}</div>
+        <div class="bl-mb-sp-body">${pic(m, "xl")}<div><b>${esc(m.name)}</b>${desc(m)}</div>
           <span class="bl-mb-sp-price"><i>$</i>${m.price}</span></div>
       </div>`;
-    const row = (m) => `<div class="bl-mb-item">${thumb(m)}<div><b>${esc(m.name)}</b>${m.description ? `<small>${esc(m.description)}</small>` : ""}</div><span class="bl-mb-price"><i>$</i>${m.price}</span></div>`;
+    const pic = (m, cls) => (bt.pictures ? thumb(m, cls) : "");
+    const desc = (m) => (bt.descriptions && m.description ? `<small>${esc(m.description)}</small>` : "");
+    const row = (m) => `<div class="bl-mb-item">${pic(m)}<div><b>${esc(m.name)}</b>${desc(m)}</div><span class="bl-mb-price"><i>$</i>${m.price}</span></div>`;
     return `<div class="bl-mb">
-      <div class="bl-mb-top">LOS SANTOS · EST. 2026</div>
+      <div class="bl-mb-top">${esc(bt.top)}</div>
       <div class="bl-mb-title">BLUE LINE</div>
       <div class="bl-mb-grill"><i></i><span>GRILL</span><i></i></div>
-      <div class="bl-mb-tag">Proudly serving those who serve.</div>
+      <div class="bl-mb-tag">${esc(bt.tagline)}</div>
       ${specials.map(spec).join("")}
       ${food.map(row).join("")}
       ${drinks.length ? `<div class="bl-mb-sec"><span>DRINKS</span><i></i></div><div class="bl-mb-drinks">${drinks.map(row).join("")}</div>` : ""}
-      <div class="bl-mb-foot"><b>HOT FOOD · FAST RESPONSE</b><span>Ask about our daily specials</span></div>
+      <div class="bl-mb-foot"><b>${esc(bt.footBold)}</b><span>${esc(bt.footLine)}</span></div>
     </div>`;
   }
 
@@ -950,6 +985,222 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
+  // ---------- menu board PNG ----------
+  // Drawn on a canvas from the same data as the board on the page (items switched on, the Chef's
+  // Special first, the board text), 720px wide at 2x. Pictures from other sites that refuse to be
+  // drawn fall back to the same icon tile as items without a picture.
+  function loadImage(src) {
+    return new Promise((res) => {
+      if (!src) return res(null);
+      const img = new Image();
+      if (/^https:/i.test(src)) img.crossOrigin = "anonymous";
+      const done = (ok) => { clearTimeout(t); res(ok ? img : null); };
+      const t = setTimeout(() => done(false), 6000);
+      img.onload = () => done(true);
+      img.onerror = () => done(false);
+      img.src = src;
+    });
+  }
+
+  async function downloadBoard() {
+    loadFonts();
+    if (document.fonts && document.fonts.load) {
+      await Promise.race([
+        Promise.all(['400 40px "Anton"', '400 16px "Montserrat"', '600 16px "Montserrat"', 'italic 400 16px "Montserrat"'].map((f) => document.fonts.load(f))),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]).catch(() => {});
+    }
+    const bt = boardText();
+    const on = activeMenu();
+    const specials = on.filter((m) => m.featured);
+    const food = on.filter((m) => m.category === "food" && !m.featured), drinks = on.filter((m) => m.category === "drink" && !m.featured);
+    const imgs = new Map();
+    if (bt.pictures) await Promise.all(on.map(async (m) => imgs.set(m.id, await loadImage(m.image))));
+
+    const W = 720, SCALE = 2, PAD = 36;
+    const draft = document.createElement("canvas");
+    draft.width = W * SCALE; draft.height = 6000 * SCALE;
+    const h = drawBoard(draft.getContext("2d"), { W, SCALE, PAD, bt, specials, food, drinks, imgs });
+    const canvas = document.createElement("canvas");
+    canvas.width = W * SCALE; canvas.height = Math.ceil(h * SCALE);
+    canvas.getContext("2d").drawImage(draft, 0, 0);
+    try {
+      const blob = await new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("toBlob failed"))), "image/png"));
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `BlueLineGrill-MenuBoard-${sDate(new Date().toISOString()).replace(/\//g, "")}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      toast("Menu board downloaded");
+    } catch (e) {
+      toast("The menu board couldn't be saved as an image. A picture link on the menu may be blocking it.", true);
+    }
+  }
+
+  function drawBoard(ctx, o) {
+    const { W, SCALE, PAD, bt, specials, food, drinks, imgs } = o;
+    const BLUE = "#2f6fe4", SOFT = "#9fb3d9", GOLD = "#f5c451", INK = "#ffffff";
+    const anton = (px) => `400 ${px}px "Anton", Impact, sans-serif`;
+    const mont = (px, w = 400, it = false) => `${it ? "italic " : ""}${w} ${px}px "Montserrat", "Inter", sans-serif`;
+    ctx.scale(SCALE, SCALE);
+    const spaced = (px) => { try { ctx.letterSpacing = `${px}px`; } catch (e) { /* older browsers */ } };
+    const text = (str, x, y, font, color, align = "left", spacing = 0) => {
+      ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "alphabetic"; spaced(spacing);
+      // Letter spacing adds space after the last letter too; nudge centred text back.
+      ctx.fillText(str, align === "center" ? x + spacing / 2 : x, y); spaced(0);
+    };
+    const width = (str, font, spacing = 0) => { ctx.font = font; spaced(spacing); const w = ctx.measureText(str).width; spaced(0); return w; };
+    const wrap = (str, max, font, lines) => {
+      ctx.font = font;
+      const out = []; let line = "";
+      String(str).split(/\s+/).forEach((w) => { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > max && line) { out.push(line); line = w; } else line = t; });
+      if (line) out.push(line);
+      if (out.length > lines) { out.length = lines; let l = out[lines - 1]; while (l && ctx.measureText(l + "…").width > max) l = l.slice(0, -1); out[lines - 1] = l + "…"; }
+      return out;
+    };
+    const fit = (str, max, font) => { ctx.font = font; if (ctx.measureText(str).width <= max) return str; while (str && ctx.measureText(str + "…").width > max) str = str.slice(0, -1); return str + "…"; };
+    const rrect = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+    const star = (cx, cy, r, color) => {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+      ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+    };
+    const picture = (m, x, y, size) => {
+      const img = imgs.get(m.id);
+      if (img) {
+        const k = Math.min(size / img.naturalWidth, size / img.naturalHeight);
+        const w = img.naturalWidth * k, h = img.naturalHeight * k;
+        ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+        ctx.drawImage(img, x + (size - w) / 2, y + (size - h) / 2, w, h); ctx.restore();
+        return;
+      }
+      // Icon tile: a cup for drinks, a plate for food.
+      rrect(x, y, size, size, size * 0.3); ctx.fillStyle = "rgba(47,111,228,0.14)"; ctx.fill();
+      ctx.save(); ctx.strokeStyle = "#5b8ff0"; ctx.lineWidth = Math.max(2, size / 22); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      const c = x + size / 2, u = size / 24;
+      ctx.beginPath();
+      if (m.category === "drink") { ctx.moveTo(c - 5 * u, y + 8 * u); ctx.lineTo(c - 4 * u, y + 18 * u); ctx.lineTo(c + 4 * u, y + 18 * u); ctx.lineTo(c + 5 * u, y + 8 * u); ctx.closePath(); ctx.moveTo(c - 6 * u, y + 8 * u); ctx.lineTo(c + 6 * u, y + 8 * u); ctx.moveTo(c + 1 * u, y + 8 * u); ctx.lineTo(c + 3 * u, y + 4 * u); }
+      else { ctx.arc(c, y + 12 * u, 7 * u, 0, Math.PI * 2); ctx.moveTo(c + 3.5 * u, y + 12 * u); ctx.arc(c, y + 12 * u, 3.5 * u, 0, Math.PI * 2); }
+      ctx.stroke(); ctx.restore();
+    };
+    const price = (m, xr, yb, px, dollarColor) => {
+      const n = String(m.price), wn = width(n, anton(px));
+      text(n, xr, yb, anton(px), INK, "right");
+      text("$", xr - wn - 2, yb - px * 0.42, anton(px * 0.45), dollarColor, "right");
+    };
+
+    // Background
+    ctx.fillStyle = "#0b111c"; ctx.fillRect(0, 0, W, 6000);
+    const glow = ctx.createRadialGradient(W / 2, 0, 10, W / 2, 0, W * 0.75);
+    glow.addColorStop(0, "rgba(47,111,228,0.28)"); glow.addColorStop(1, "rgba(47,111,228,0)");
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, W);
+
+    let y = PAD + 22;
+    text(bt.top.toUpperCase(), W / 2, y, mont(14, 600), SOFT, "center", 6);
+    y += 98;
+    ctx.font = anton(100);
+    const tg = ctx.createLinearGradient(0, y - 90, 0, y);
+    tg.addColorStop(0, "#ffffff"); tg.addColorStop(1, "#c6d3ee");
+    text("BLUE LINE", W / 2, y, anton(100), tg, "center");
+    y += 52;
+    const gw = width("GRILL", anton(42), 19);
+    text("GRILL", W / 2, y, anton(42), BLUE, "center", 19);
+    ctx.save(); ctx.shadowColor = "rgba(47,111,228,0.7)"; ctx.shadowBlur = 12; ctx.fillStyle = BLUE;
+    ctx.fillRect(PAD + 20, y - 18, (W - gw) / 2 - PAD - 40, 4);
+    ctx.fillRect(W / 2 + gw / 2 + 20, y - 18, (W - gw) / 2 - PAD - 40, 4); ctx.restore();
+    y += 40;
+    text(bt.tagline, W / 2, y, mont(19, 400, true), SOFT, "center");
+    y += 30;
+
+    const X = PAD, IW = W - PAD * 2;
+    // Chef's Special
+    specials.forEach((m) => {
+      const pic = bt.pictures ? 168 : 0;
+      const tx = X + 24 + (pic ? pic + 22 : 0), tw = X + IW - 24 - tx;
+      const nameLines = wrap(m.name.toUpperCase(), tw, anton(44), 2);
+      const descLines = bt.descriptions && m.description ? wrap(m.description, tw, mont(17), 4) : [];
+      const textH = nameLines.length * 48 + (descLines.length ? 8 + descLines.length * 25 : 0);
+      const bodyH = Math.max(pic, textH);
+      const h = 62 + bodyH + 26;
+      y += 14;
+      ctx.save(); ctx.shadowColor = "rgba(245,196,81,0.35)"; ctx.shadowBlur = 26;
+      rrect(X, y, IW, h, 16); ctx.fillStyle = "#141a26"; ctx.fill(); ctx.restore();
+      const sg = ctx.createRadialGradient(X, y, 10, X, y, IW * 0.8);
+      sg.addColorStop(0, "rgba(245,196,81,0.22)"); sg.addColorStop(1, "rgba(245,196,81,0)");
+      rrect(X, y, IW, h, 16); ctx.fillStyle = sg; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = "rgba(245,196,81,0.75)"; ctx.stroke();
+      // header
+      const hy = y + 40, hw = width("CHEF'S SPECIAL", anton(24), 9);
+      text("CHEF'S SPECIAL", W / 2, hy, anton(24), GOLD, "center", 9);
+      star(W / 2 - hw / 2 - 20, hy - 9, 9, GOLD); star(W / 2 + hw / 2 + 20, hy - 9, 9, GOLD);
+      ctx.fillStyle = "rgba(245,196,81,0.55)";
+      ctx.fillRect(X + 28, hy - 9, W / 2 - hw / 2 - 42 - X - 28, 1.5);
+      ctx.fillRect(W / 2 + hw / 2 + 42, hy - 9, X + IW - 28 - (W / 2 + hw / 2 + 42), 1.5);
+      const by = y + 62;
+      if (pic) picture(m, X + 22, by + (bodyH - pic) / 2, pic);
+      let ty = by + (bodyH - textH) / 2 + 40;
+      nameLines.forEach((l) => { text(l, tx, ty, anton(44), INK); ty += 48; });
+      ty += 8 - 48 + 25;
+      descLines.forEach((l) => { text(l, tx, ty, mont(17), "#c9d3e8"); ty += 25; });
+      // price sticker
+      const cx = X + IW - 30, cy = y + 4, r = 50;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.14);
+      ctx.shadowColor = "rgba(245,196,81,0.45)"; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6;
+      const pg = ctx.createRadialGradient(-r * 0.3, -r * 0.4, 4, 0, 0, r);
+      pg.addColorStop(0, "#ffe9a6"); pg.addColorStop(0.6, GOLD); pg.addColorStop(1, "#d49a22");
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fillStyle = pg; ctx.fill(); ctx.shadowColor = "transparent";
+      const n = String(m.price), fs = n.length > 4 ? 26 : 34, wn = width(n, anton(fs)), wd = width("$", anton(fs * 0.5));
+      text("$", -(wn + wd) / 2 + wd, -fs * 0.05, anton(fs * 0.5), "#1d1606", "right");
+      text(n, -(wn + wd) / 2 + wd + 1, fs * 0.36, anton(fs), "#1d1606", "left");
+      ctx.restore();
+      y += h + 10;
+    });
+
+    // Food rows
+    const itemRow = (m, x, w, small) => {
+      const pic = bt.pictures ? (small ? 56 : 76) : 0;
+      const priceW = width(String(m.price), anton(small ? 34 : 40)) + 22;
+      const tx = x + 22 + (pic ? pic + 16 : 0), tw = x + w - 20 - priceW - tx;
+      const descLines = !small && bt.descriptions && m.description ? wrap(m.description, tw, mont(16), 2) : [];
+      const textH = 34 + (descLines.length ? 4 + descLines.length * 22 : 0);
+      const h = Math.max(pic + 24, textH + 28, small ? 76 : 90);
+      rrect(x, y, w, h, 12); ctx.fillStyle = "#111a2b"; ctx.fill();
+      ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255,0.07)"; ctx.stroke();
+      ctx.save(); rrect(x, y, w, h, 12); ctx.clip(); ctx.fillStyle = BLUE; ctx.fillRect(x, y, 5, h); ctx.restore();
+      if (pic) picture(m, x + 18, y + (h - pic) / 2, pic);
+      let ty = y + (h - textH) / 2 + 30;
+      text(fit(m.name.toUpperCase(), tw, anton(small ? 26 : 29)), tx, ty, anton(small ? 26 : 29), INK);
+      ty += 4;
+      descLines.forEach((l) => { ty += 22; text(l, tx, ty, mont(16), SOFT); });
+      price(m, x + w - 20, y + h / 2 + (small ? 13 : 15), small ? 34 : 40, BLUE);
+      return h;
+    };
+    food.forEach((m) => { y += itemRow(m, X, IW, false) + 12; });
+
+    if (drinks.length) {
+      y += 22;
+      const dw = width("DRINKS", anton(28), 11);
+      text("DRINKS", X, y, anton(28), BLUE, "left", 11);
+      ctx.fillStyle = "rgba(255,255,255,0.14)"; ctx.fillRect(X + dw + 18, y - 11, IW - dw - 18, 1);
+      y += 20;
+      const colW = (IW - 12) / 2;
+      for (let i = 0; i < drinks.length; i += 2) {
+        const top = y;
+        const h1 = itemRow(drinks[i], X, drinks[i + 1] ? colW : IW, true);
+        let h2 = 0;
+        if (drinks[i + 1]) { y = top; h2 = itemRow(drinks[i + 1], X + colW + 12, colW, true); }
+        y = top + Math.max(h1, h2) + 12;
+      }
+    }
+
+    y += 30;
+    text(bt.footBold.toUpperCase(), W / 2, y, mont(16, 600), BLUE, "center", 6);
+    y += 28;
+    text(bt.footLine, W / 2, y, mont(15), SOFT, "center", 2);
+    return y + PAD;
   }
 
   // ---------- actions ----------
@@ -1191,6 +1442,16 @@
     if (a === "exp-cat") { S.exp.category = S.exp.category === el.dataset.c ? "" : el.dataset.c; draw(); return; }
 
     // menu
+    if (a === "board-download") { el.disabled = true; try { await downloadBoard(); } finally { el.disabled = false; } return; }
+    if (a === "board-edit") { S.boardEdit = Object.assign({}, S.board.boardText || {}); draw(); return; }
+    if (a === "board-cancel") { S.boardEdit = null; draw(); return; }
+    if (a === "board-defaults") { S.boardEdit = { pictures: S.boardEdit.pictures, descriptions: S.boardEdit.descriptions }; draw(); return; }
+    if (a === "board-save") {
+      const r = await post("board-save", S.boardEdit);
+      if (!r.ok) { toast(r.body.error || "The board wasn't saved.", true); return; }
+      S.board.boardText = r.body.boardText; S.boardEdit = null;
+      toast("Menu board saved"); draw(); return;
+    }
     if (a === "menu-new") { S.menuEdit = "new"; draw(); const f = $(".bl-menu-form input[name=name]"); if (f) f.focus(); return; }
     if (a === "menu-edit") { S.menuEdit = +el.dataset.id; draw(); return; }
     if (a === "menu-close") { S.menuEdit = null; draw(); return; }
@@ -1213,9 +1474,10 @@
     const k = e.target.dataset && e.target.dataset.blIn;
     if (!k) return;
     const [scope, field] = k.split(".");
-    const target = scope === "sale" ? S.sale : scope === "comp" ? S.comp : scope === "exp" ? S.exp.form : null;
+    const target = scope === "sale" ? S.sale : scope === "comp" ? S.comp : scope === "exp" ? S.exp.form : scope === "board" ? S.boardEdit : null;
     if (!target) return;
     target[field] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+    if (scope === "board") { const mb = $("#blMB"); if (mb) mb.innerHTML = menuBoard(); return; }
     if (field === "tip" && (scope === "sale" || scope === "comp")) refreshCart(scope);
   });
 

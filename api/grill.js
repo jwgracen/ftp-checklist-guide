@@ -17,6 +17,7 @@
 // POST menu-order { ids }
 // POST expense-save { id?, spentAt: "YYYY-MM-DDTHH:MM" (server time), amount, category, description, vendor }
 // POST expense-delete { id }     categories-save { categories }
+// POST board-save { top, tagline, footBold, footLine, pictures, descriptions }   (menu board text; empty = default)
 //
 // Money is whole in-game dollars. Server time is UTC. Sales and expenses roll over at 4 AM US
 // Eastern like the Leaderboard (owner's choice): days 4 AM to 4 AM, weeks from Monday, months
@@ -179,6 +180,20 @@ async function getTicket(sql, id) {
 
 const menuOut = (m) => ({ id: m.id, name: m.name, category: m.category, price: m.price, description: m.description, image: m.image, active: m.active, featured: !!m.featured, sortOrder: m.sort_order });
 
+// The menu board's own text and options. Items and prices always come from the menu.
+const BOARD_DEFAULTS = { top: "LOS SANTOS · EST. 2026", tagline: "Proudly serving those who serve.", footBold: "HOT FOOD · FAST RESPONSE", footLine: "Ask about our daily specials", pictures: true, descriptions: true };
+function cleanBoard(v) {
+  const o = v && typeof v === "object" ? v : {};
+  return {
+    top: str(o.top, 40), tagline: str(o.tagline, 70), footBold: str(o.footBold, 40), footLine: str(o.footLine, 60),
+    pictures: o.pictures !== false, descriptions: o.descriptions !== false,
+  };
+}
+async function boardSettings(sql) {
+  const r = await sql`SELECT value FROM grill_settings WHERE key = 'menu_board'`;
+  return cleanBoard(r.length ? r[0].value : {});
+}
+
 async function categories(sql) {
   const r = await sql`SELECT value FROM grill_settings WHERE key = 'expense_categories'`;
   return r.length && Array.isArray(r[0].value) ? r[0].value : [];
@@ -234,6 +249,7 @@ export async function GET(request) {
       return json({
         menu: menu.map(menuOut),
         categories: await categories(sql),
+        boardText: await boardSettings(sql), boardDefaults: BOARD_DEFAULTS,
         active: await withItems(sql, activeRows),
         recent: { tickets: await withItems(sql, recentT), expenses: recentE.map(expenseOut) },
         summary, top: { month: monthTop, all: allTop }, owed,
@@ -469,6 +485,13 @@ export async function POST(request) {
       const rows = await sql`DELETE FROM grill_expenses WHERE id = ${id} RETURNING id`;
       if (!rows.length) return json({ error: "That expense doesn't exist anymore." }, 404);
       return json({ ok: true });
+    }
+
+    if (action === "board-save") {
+      const board = cleanBoard(b);
+      await sql`INSERT INTO grill_settings (key, value, updated_at) VALUES ('menu_board', ${JSON.stringify(board)}::jsonb, NOW())
+        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
+      return json({ ok: true, boardText: board });
     }
 
     if (action === "categories-save") {
