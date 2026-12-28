@@ -47,6 +47,7 @@
   const BUILT_IN_IMAGES = [
     ["", "No picture"],
     ["/grill/img/cheeseburger.webp", "Cheeseburger"],
+    ["/grill/img/chefs-special.webp", "Double cheeseburger (Chef's Special)"],
     ["/grill/img/french-fries.webp", "French Fries"],
     ["/grill/img/baked-potato.webp", "Baked Potato"],
     ["/grill/img/rice-bowl.webp", "Rice Bowl"],
@@ -116,6 +117,9 @@
   const post = (action, payload) => hub().postJSON(`${API}?action=${action}`, payload);
   const menuById = (id) => (S.board ? S.board.menu.find((m) => m.id === id) : null);
   const activeMenu = () => (S.board ? S.board.menu.filter((m) => m.active) : []);
+  // Featured items (the Chef's Special) always first, like the server sends them.
+  const sortMenu = () => { if (S.board) S.board.menu.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.sortOrder - b.sortOrder || a.id - b.id); };
+  const STAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>`;
 
   // Swap one ticket in the cached board after an action, without a full reload.
   function putTicket(t) {
@@ -379,15 +383,24 @@
   function tilesHtml(kind) {
     const items = activeMenu();
     if (!items.length) return `<div class="notice warn"><span>No items are switched on. Add or switch on items on the <a href="#/grill/menu">Menu</a> page.</span></div>`;
+    const specials = items.filter((m) => m.featured);
+    const special = specials.length ? `<div class="bl-tiles-special">${specials.map((m) => `
+        <button type="button" class="bl-tile bl-special-tile" data-bl="add" data-kind="${kind}" data-id="${m.id}">
+          <span class="bl-sp-ribbon">${STAR}Chef's Special</span>
+          ${thumb(m)}
+          <span class="bl-sp-body"><span class="bl-tile-name">${esc(m.name)}</span>${m.description ? `<small>${esc(m.description)}</small>` : ""}</span>
+          <span class="bl-tile-price">${money(m.price)}</span>
+          <span class="bl-tile-qty" data-qty-for="${m.id}"></span>
+        </button>`).join("")}</div>` : "";
     const group = (cat, title) => {
-      const list = items.filter((m) => m.category === cat);
+      const list = items.filter((m) => m.category === cat && !m.featured);
       return list.length ? `<div class="bl-tiles-label">${title}</div><div class="bl-tiles">${list.map((m) => `
         <button type="button" class="bl-tile" data-bl="add" data-kind="${kind}" data-id="${m.id}">
           ${thumb(m)}<span class="bl-tile-name">${esc(m.name)}</span><span class="bl-tile-price">${money(m.price)}</span>
           <span class="bl-tile-qty" data-qty-for="${m.id}"></span>
         </button>`).join("")}</div>` : "";
     };
-    return group("food", "Food") + group("drink", "Drinks");
+    return special + group("food", "Food") + group("drink", "Drinks");
   }
 
   function cartLines(cart, priceOf) {
@@ -702,9 +715,9 @@
     const editing = S.menuEdit;
     const row = (m) => {
       if (editing === m.id) return menuForm(m);
-      return `<div class="bl-menu-row${m.active ? "" : " off"}">
+      return `<div class="bl-menu-row${m.active ? "" : " off"}${m.featured ? " featured" : ""}">
         ${thumb(m)}
-        <div class="bl-mr-main"><b>${esc(m.name)}</b><small>${m.category === "drink" ? "Drink" : "Food"}${m.description ? ` · ${esc(m.description)}` : ""}</small></div>
+        <div class="bl-mr-main"><b>${esc(m.name)}${m.featured ? `<span class="bl-sp-badge">${STAR}Chef's Special</span>` : ""}</b><small>${m.category === "drink" ? "Drink" : "Food"}${m.description ? ` · ${esc(m.description)}` : ""}</small></div>
         <span class="bl-mr-price">${money(m.price)}</span>
         <button type="button" class="bl-switch${m.active ? " on" : ""}" data-bl="menu-toggle" data-id="${m.id}" title="${m.active ? "On the menu. Click to switch off." : "Switched off. Click to put it back on the menu."}"><i></i>${m.active ? "On" : "Off"}</button>
         <span class="bl-mr-actions">
@@ -742,6 +755,7 @@
         <label class="bl-field"><span>Image link <i>https://, only for "Link to an image"</i></span><input name="imageUrl" value="${esc(custom ? m.image : "")}" placeholder="https://i.imgur.com/....png" autocomplete="off"></label>
       </div>
       <label class="bl-toggle"><input type="checkbox" name="active"${m.active ? " checked" : ""}><span></span>On the menu</label>
+      <label class="bl-toggle"><input type="checkbox" name="featured"${m.featured ? " checked" : ""}><span></span>Chef's Special <i class="bl-toggle-hint">listed first and highlighted</i></label>
       <div class="bl-form-actions"><button class="btn primary sm cb-btn" type="submit">${icon("check")}${m.id ? "Save" : "Add item"}</button>
         <button type="button" class="btn sm" data-bl="menu-close">Cancel</button>
         ${m.id ? `<button type="button" class="btn sm danger-ghost" data-bl="menu-del" data-id="${m.id}">${icon("trash")}Delete</button>` : ""}</div>
@@ -750,13 +764,20 @@
 
   function menuBoard() {
     const on = activeMenu();
-    const food = on.filter((m) => m.category === "food"), drinks = on.filter((m) => m.category === "drink");
+    const specials = on.filter((m) => m.featured);
+    const food = on.filter((m) => m.category === "food" && !m.featured), drinks = on.filter((m) => m.category === "drink" && !m.featured);
+    const spec = (m) => `<div class="bl-mb-special">
+        <div class="bl-mb-sp-head"><i></i>${STAR}<span>CHEF'S SPECIAL</span>${STAR}<i></i></div>
+        <div class="bl-mb-sp-body">${thumb(m, "xl")}<div><b>${esc(m.name)}</b>${m.description ? `<small>${esc(m.description)}</small>` : ""}</div>
+          <span class="bl-mb-sp-price"><i>$</i>${m.price}</span></div>
+      </div>`;
     const row = (m) => `<div class="bl-mb-item">${thumb(m)}<div><b>${esc(m.name)}</b>${m.description ? `<small>${esc(m.description)}</small>` : ""}</div><span class="bl-mb-price"><i>$</i>${m.price}</span></div>`;
     return `<div class="bl-mb">
       <div class="bl-mb-top">LOS SANTOS · EST. 2026</div>
       <div class="bl-mb-title">BLUE LINE</div>
       <div class="bl-mb-grill"><i></i><span>GRILL</span><i></i></div>
       <div class="bl-mb-tag">Proudly serving those who serve.</div>
+      ${specials.map(spec).join("")}
       ${food.map(row).join("")}
       ${drinks.length ? `<div class="bl-mb-sec"><span>DRINKS</span><i></i></div><div class="bl-mb-drinks">${drinks.map(row).join("")}</div>` : ""}
       <div class="bl-mb-foot"><b>HOT FOOD · FAST RESPONSE</b><span>Ask about our daily specials</span></div>
@@ -1017,11 +1038,12 @@
     const pick = fd.get("imagePick");
     const image = pick === "custom" ? String(fd.get("imageUrl") || "").trim() : pick;
     const id = form.dataset.id ? +form.dataset.id : null;
-    const r = await post("menu-save", { id, name: fd.get("name"), price: fd.get("price"), category: fd.get("category"), description: fd.get("description"), image, active: fd.get("active") === "on" });
+    const r = await post("menu-save", { id, name: fd.get("name"), price: fd.get("price"), category: fd.get("category"), description: fd.get("description"), image, active: fd.get("active") === "on", featured: fd.get("featured") === "on" });
     if (!r.ok) { toast(r.body.error || "The item wasn't saved.", true); return; }
     const it = r.body.item;
     const i = S.board.menu.findIndex((m) => m.id === it.id);
     if (i >= 0) S.board.menu[i] = it; else S.board.menu.push(it);
+    sortMenu();
     S.menuEdit = null;
     toast(id ? `${it.name} saved` : `${it.name} added to the menu`);
     draw();
@@ -1040,6 +1062,7 @@
     const list = S.board.menu;
     const i = list.findIndex((m) => m.id === id), j = i + dir;
     if (i < 0 || j < 0 || j >= list.length) return;
+    if (!!list[i].featured !== !!list[j].featured) return; // the special always stays on top
     [list[i], list[j]] = [list[j], list[i]];
     draw();
     const r = await post("menu-order", { ids: list.map((m) => m.id) });

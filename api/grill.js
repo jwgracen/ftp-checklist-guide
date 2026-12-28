@@ -13,7 +13,7 @@
 // POST ticket-tip    { id, tip }      create, quick-sale and edit also take `tip`
 // POST ticket-fulfill { itemId, fulfilled }   how many of that line have been handed over
 // POST ticket-delete { id }
-// POST menu-save { id?, name, category, price, description, image, active }   menu-delete { id }
+// POST menu-save { id?, name, category, price, description, image, active, featured }   menu-delete { id }
 // POST menu-order { ids }
 // POST expense-save { id?, spentAt: "YYYY-MM-DDTHH:MM" (server time), amount, category, description, vendor }
 // POST expense-delete { id }     categories-save { categories }
@@ -177,7 +177,7 @@ async function getTicket(sql, id) {
   return rows.length ? (await withItems(sql, rows))[0] : null;
 }
 
-const menuOut = (m) => ({ id: m.id, name: m.name, category: m.category, price: m.price, description: m.description, image: m.image, active: m.active, sortOrder: m.sort_order });
+const menuOut = (m) => ({ id: m.id, name: m.name, category: m.category, price: m.price, description: m.description, image: m.image, active: m.active, featured: !!m.featured, sortOrder: m.sort_order });
 
 async function categories(sql) {
   const r = await sql`SELECT value FROM grill_settings WHERE key = 'expense_categories'`;
@@ -220,7 +220,8 @@ export async function GET(request) {
     const action = q.get("action");
 
     if (action === "board") {
-      const menu = await sql`SELECT * FROM grill_menu_items ORDER BY sort_order, id`;
+      // Featured items (the Chef's Special) always come first.
+      const menu = await sql`SELECT * FROM grill_menu_items ORDER BY featured DESC, sort_order, id`;
       const activeRows = await sql`SELECT * FROM grill_tickets WHERE status = ANY(${ACTIVE}) ORDER BY created_at`;
       const recentT = await sql`SELECT * FROM grill_tickets ORDER BY updated_at DESC LIMIT 8`;
       const recentE = await sql`SELECT * FROM grill_expenses ORDER BY created_at DESC LIMIT 6`;
@@ -422,11 +423,12 @@ export async function POST(request) {
       const dupe = await sql`SELECT 1 FROM grill_menu_items WHERE LOWER(name) = ${name.toLowerCase()} AND id <> ${id || 0}`;
       if (dupe.length) return json({ error: `There's already an item called ${name}.` }, 400);
       const active = b.active !== false;
+      const featured = !!b.featured;
       const rows = id
         ? await sql`UPDATE grill_menu_items SET name = ${name}, category = ${category}, price = ${price}, description = ${str(b.description, 120)},
-            image = ${image}, active = ${active} WHERE id = ${id} RETURNING *`
-        : await sql`INSERT INTO grill_menu_items (name, category, price, description, image, active, sort_order)
-            VALUES (${name}, ${category}, ${price}, ${str(b.description, 120)}, ${image}, ${active},
+            image = ${image}, active = ${active}, featured = ${featured} WHERE id = ${id} RETURNING *`
+        : await sql`INSERT INTO grill_menu_items (name, category, price, description, image, active, featured, sort_order)
+            VALUES (${name}, ${category}, ${price}, ${str(b.description, 120)}, ${image}, ${active}, ${featured},
               (SELECT COALESCE(MAX(sort_order), -1) + 1 FROM grill_menu_items)) RETURNING *`;
       if (!rows.length) return json({ error: "That item doesn't exist anymore." }, 404);
       return json({ ok: true, item: menuOut(rows[0]) });

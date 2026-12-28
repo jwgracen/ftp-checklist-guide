@@ -126,6 +126,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Dec 2026", text: "Blue Line Grill: new Chef's Special, the Watch Commander double cheeseburger ($500), featured at the top of the menu." },
     { date: "Dec 2026", text: "Blue Line Grill: add a tip to a ticket, a Quick Sale or any completed order in History. It's added to the total, the receipt and revenue." },
     { date: "Dec 2026", text: "Blue Line Grill: every paid order now has a Receipt button that downloads a realistic receipt as a PNG." },
     { date: "Dec 2026", text: "New Blue Line Grill tab for the food truck: tickets for every order with a checklist of who got what, Quick Sale for walk-ups, sales per item, expenses, profit and an editable menu." },
