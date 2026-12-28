@@ -87,12 +87,16 @@
   }
   const ageMin = (iso) => (Date.now() - new Date(iso).getTime()) / 60000;
   const itemsText = (t) => t.items.map((i) => `${i.qty}× ${i.name}`).join(", ");
+  // What the customer paid: the items (`total`) plus any tip.
+  const paidTotal = (t) => (t.total || 0) + (t.tip || 0);
+  const tipNum = (v) => { const n = parseInt(String(v || "").replace(/[^\d]/g, ""), 10); return Number.isFinite(n) ? n : 0; };
+  const tipField = (scope, v, id) => `<label class="bl-field"><span>Tip <i>optional</i></span><span class="bl-money-in"><b>$</b><input${id ? ` id="${id}"` : ""} data-bl-in="${scope}.tip" value="${esc(v || "")}" inputmode="numeric" placeholder="0" maxlength="7" autocomplete="off"></span></label>`;
   const serverNowStamp = () => { const d = new Date(); return { date: `${d.getUTCFullYear()}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())}`, time: `${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}` }; };
 
   // ---------- state ----------
   const S = {
     board: null, boardErr: null, loading: false,
-    sale: { cart: {}, customer: "", paid: true, notes: "", last: null, busy: false },
+    sale: { cart: {}, customer: "", paid: true, notes: "", tip: "", last: null, busy: false },
     comp: null, // ticket being created or edited: { id, base, customer, notes, paid, cart, busy }
     period: "day", // dashboard money tiles
     sales: { period: "day", offset: 0, from: "", to: "", data: null, err: null, key: "" },
@@ -283,7 +287,7 @@
       ...b.recent.tickets.map((t) => ({ at: t.updatedAt, html: `<a class="bl-act" href="${COLUMNS.includes(t.status) ? "#/grill/tickets" : "#/grill/history"}">
           <span class="bl-act-ico ${t.walkup ? "sale" : "tk"}">${gi(t.walkup ? "bolt" : "ticket")}</span>
           <span class="bl-act-main"><b>${t.walkup ? "Quick sale" : `${esc(ticketNo(t.number))} ${esc(t.customer)}`}</b><small>${esc(itemsText(t))}</small></span>
-          <span class="bl-act-side"><b>${money(t.total)}</b>${statusPill(t.status)}</span>
+          <span class="bl-act-side"><b>${money(paidTotal(t))}</b>${statusPill(t.status)}</span>
           <span class="bl-act-when">${esc(sTime(t.updatedAt))}</span></a>` })),
       ...b.recent.expenses.map((e) => ({ at: e.createdAt, html: `<a class="bl-act" href="#/grill/expenses">
           <span class="bl-act-ico exp">${gi("wallet")}</span>
@@ -297,7 +301,7 @@
         <div class="bl-panel-head"><div class="panel-title"><span class="panel-ico">${gi("cash")}</span>Money · ${esc(label)}</div>
           ${seg(SHORT_PERIODS, S.period, "data-bl-period")}</div>
         <div class="bl-kpis">
-          ${kpi("Revenue", money(sum.revenue), `${plural(sum.orders, "order")} · ${plural(sum.units, "item")} sold`)}
+          ${kpi("Revenue", money(sum.revenue), `${plural(sum.orders, "order")} · ${plural(sum.units, "item")} sold${sum.tips ? ` · ${money(sum.tips)} in tips` : ""}`)}
           ${kpi("Expenses", money(sum.expenses), "")}
           ${kpi("Profit", money(sum.profit), sum.revenue ? `${Math.round((sum.profit / sum.revenue) * 100)}% of revenue` : "", sum.profit < 0 ? "bad" : sum.profit > 0 ? "good" : "")}
         </div>
@@ -358,7 +362,7 @@
           <span class="bl-tk-price">${money(i.price * i.qty)}</span></li>`;
       }).join("")}</ul>
       ${t.notes ? `<div class="bl-tk-notes">${esc(t.notes)}</div>` : ""}
-      <div class="bl-tk-total"><span>${done}/${all} handed over</span>${paidPill(t)}<b>${money(t.total)}</b></div>
+      <div class="bl-tk-total"><span>${done}/${all} handed over</span>${paidPill(t)}<b>${money(paidTotal(t))}${t.tip ? `<small>incl. ${money(t.tip)} tip</small>` : ""}</b></div>
       <footer class="bl-tk-actions">
         ${st.prev ? `<button type="button" class="cb-icon-btn" data-bl="status" data-s="${st.prev}" title="Back to ${STATUS[st.prev].label}" ${busy ? "disabled" : ""}>${icon("chevL")}</button>` : ""}
         <button type="button" class="btn sm primary bl-advance" data-bl="status" data-s="${st.next}" ${busy ? "disabled" : ""}>${st.next === "completed" ? icon("check") : icon("arrow")}${esc(st.nextLabel)}</button>
@@ -394,9 +398,10 @@
     });
   }
 
-  function cartHtml(kind, cart, priceOf) {
+  function cartHtml(kind, cart, priceOf, tipRaw) {
     const lines = cartLines(cart, priceOf);
     const total = lines.reduce((s, l) => s + l.price * l.qty, 0);
+    const tip = tipNum(tipRaw);
     const units = lines.reduce((s, l) => s + l.qty, 0);
     return `<div class="bl-cart-lines">${lines.length ? lines.map((l) => `
         <div class="bl-cart-line">
@@ -408,7 +413,8 @@
           </span>
           <span class="bl-cl-sum">${money(l.price * l.qty)}</span>
         </div>`).join("") : `<div class="bl-cart-empty">Tap items on the left to add them.</div>`}</div>
-      <div class="bl-cart-total"><span>${plural(units, "item")}</span><b>${money(total)}</b></div>`;
+      ${tip ? `<div class="bl-cart-sub"><span>Items</span><b>${money(total)}</b></div><div class="bl-cart-sub"><span>Tip</span><b>${money(tip)}</b></div>` : ""}
+      <div class="bl-cart-total"><span>${plural(units, "item")}${tip ? " + tip" : ""}</span><b>${money(total + tip)}</b></div>`;
   }
 
   function syncTileBadges(cart) {
@@ -423,7 +429,7 @@
     const st = kind === "sale" ? S.sale : S.comp;
     if (!st) return;
     const box = $("#blCart");
-    if (box) box.innerHTML = cartHtml(kind, st.cart, kind === "comp" ? compPriceOf : null);
+    if (box) box.innerHTML = cartHtml(kind, st.cart, kind === "comp" ? compPriceOf : null, st.tip);
     syncTileBadges(st.cart);
     const go = $(`[data-bl="${kind === "sale" ? "sale-go" : "comp-go"}"]`);
     if (go) go.disabled = !cartLines(st.cart).length || st.busy;
@@ -441,14 +447,15 @@
       </section>
       <aside class="panel bl-panel bl-cart">
         <div class="panel-title"><span class="panel-ico">${gi("cash")}</span>Sale</div>
-        <div id="blCart">${cartHtml("sale", s.cart)}</div>
+        <div id="blCart">${cartHtml("sale", s.cart, null, s.tip)}</div>
         <div class="bl-form">
           <label class="bl-field"><span>Customer <i>optional</i></span><input id="blSaleCustomer" data-bl-in="sale.customer" value="${esc(s.customer)}" placeholder="Walk-up" maxlength="60" autocomplete="off"></label>
+          ${tipField("sale", s.tip, "blSaleTip")}
           <label class="bl-toggle"><input type="checkbox" data-bl-in="sale.paid" ${s.paid ? "checked" : ""}><span></span>Paid</label>
         </div>
         <button type="button" class="bl-go" data-bl="sale-go" ${cartLines(s.cart).length && !s.busy ? "" : "disabled"}>${icon("check")}Complete sale</button>
         ${cartLines(s.cart).length ? `<button type="button" class="bl-clear" data-bl="sale-clear">Clear</button>` : ""}
-        ${last ? `<div class="bl-last"><span>Saved ${esc(ticketNo(last.number))} · ${esc(itemsText(last))} · <b>${money(last.total)}</b></span>${last.paid ? `<button type="button" class="btn sm" data-bl="receipt" data-last="1">${gi("receipt")}Receipt</button>` : ""}<button type="button" class="btn sm" data-bl="sale-undo">${gi("undo")}Undo</button></div>` : ""}
+        ${last ? `<div class="bl-last"><span>Saved ${esc(ticketNo(last.number))} · ${esc(itemsText(last))} · <b>${money(paidTotal(last))}</b>${last.tip ? ` (incl. ${money(last.tip)} tip)` : ""}</span>${last.paid ? `<button type="button" class="btn sm" data-bl="receipt" data-last="1">${gi("receipt")}Receipt</button>` : ""}<button type="button" class="btn sm" data-bl="sale-undo">${gi("undo")}Undo</button></div>` : ""}
       </aside>
     </div>`;
   }
@@ -468,7 +475,7 @@
         S.comp = compFrom(t);
       }
     } else if (!S.comp || S.comp.id) {
-      S.comp = { id: null, base: null, customer: "", notes: "", paid: false, cart: {}, busy: false, ticket: null };
+      S.comp = { id: null, base: null, customer: "", notes: "", tip: "", paid: false, cart: {}, busy: false, ticket: null };
     }
     const c = S.comp;
     const editing = !!c.id;
@@ -484,9 +491,10 @@
         <div class="bl-form">
           <label class="bl-field"><span>Customer name</span><input id="blCustomer" data-bl-in="comp.customer" value="${esc(c.customer)}" placeholder="John Doe" maxlength="60" autocomplete="off"></label>
         </div>
-        <div id="blCart">${cartHtml("comp", c.cart, compPriceOf)}</div>
+        <div id="blCart">${cartHtml("comp", c.cart, compPriceOf, c.tip)}</div>
         <div class="bl-form">
           <label class="bl-field"><span>Notes <i>optional</i></span><textarea data-bl-in="comp.notes" rows="2" maxlength="500" placeholder="No onions, deliver to Pillbox, pickup at 18:00">${esc(c.notes)}</textarea></label>
+          ${tipField("comp", c.tip, "blCompTip")}
           <label class="bl-toggle"><input type="checkbox" data-bl-in="comp.paid" ${c.paid ? "checked" : ""}><span></span>Paid already</label>
         </div>
         <button type="button" class="bl-go" data-bl="comp-go" ${cartLines(c.cart).length && !c.busy ? "" : "disabled"}>${icon("check")}${editing ? "Save changes" : "Create ticket"}</button>
@@ -499,7 +507,7 @@
   function compFrom(t) {
     const cart = {};
     t.items.forEach((i) => { if (i.menuItemId) cart[i.menuItemId] = (cart[i.menuItemId] || 0) + i.qty; });
-    return { id: t.id, base: t.version, customer: t.customer, notes: t.notes, paid: t.paid, cart, busy: false, ticket: t };
+    return { id: t.id, base: t.version, customer: t.customer, notes: t.notes, tip: t.tip ? String(t.tip) : "", paid: t.paid, cart, busy: false, ticket: t };
   }
 
   // ---------- sales ----------
@@ -524,9 +532,10 @@
     if (!d) return head + `<p class="loading">Adding it up…</p></section>`;
     const t = d.totals;
     const maxU = Math.max(1, ...d.items.map((i) => i.units));
+    const itemRev = d.items.reduce((a, i) => a + i.revenue, 0); // tips aren't part of any item
     return head + `
       <div class="bl-kpis four">
-        ${kpi("Revenue", money(t.revenue), "")}
+        ${kpi("Revenue", money(t.revenue), t.tips ? `incl. ${money(t.tips)} in tips` : "")}
         ${kpi("Items sold", String(t.units), "")}
         ${kpi("Orders", String(t.orders), "")}
         ${kpi("Average order", money(t.orders ? t.revenue / t.orders : 0), "")}
@@ -537,8 +546,10 @@
           ${d.items.length ? `<table class="bl-table bl-items-table"><thead><tr><th>Item</th><th class="bar-col">Units sold</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Share</th></tr></thead><tbody>
             ${d.items.map((i) => `<tr><td><span class="bl-item-cell">${thumb(menuById(i.id) || { category: i.category }, "sm")}${esc(i.name)}</span></td>
               <td class="bar-col"><span class="bl-hbar" title="${esc(i.name)}: ${i.units} sold, ${money(i.revenue)}"><i style="width:${Math.max(2, (i.units / maxU) * 100)}%"></i></span></td>
-              <td class="num">${i.units}</td><td class="num">${money(i.revenue)}</td><td class="num muted">${t.revenue ? Math.round((i.revenue / t.revenue) * 100) : 0}%</td></tr>`).join("")}
-            </tbody><tfoot><tr><td>Total</td><td class="bar-col"></td><td class="num">${t.units}</td><td class="num">${money(t.revenue)}</td><td class="num"></td></tr></tfoot></table>`
+              <td class="num">${i.units}</td><td class="num">${money(i.revenue)}</td><td class="num muted">${itemRev ? Math.round((i.revenue / itemRev) * 100) : 0}%</td></tr>`).join("")}
+            </tbody><tfoot>${t.tips ? `<tr class="sub"><td>Items</td><td class="bar-col"></td><td class="num">${t.units}</td><td class="num">${money(itemRev)}</td><td class="num"></td></tr>
+              <tr class="sub"><td>Tips</td><td class="bar-col"></td><td class="num"></td><td class="num">${money(t.tips)}</td><td class="num"></td></tr>` : ""}
+              <tr><td>Total</td><td class="bar-col"></td><td class="num">${t.units}</td><td class="num">${money(t.revenue)}</td><td class="num"></td></tr></tfoot></table>`
             : `<p class="cb-empty-line">No sales in this period.</p>`}
         </section>
         <section class="panel bl-panel">
@@ -661,7 +672,8 @@
         <td class="nowrap">${esc(ticketNo(t.number))}</td>
         <td><b>${esc(t.customer)}</b>${t.walkup ? `<small class="bl-sub">Quick sale</small>` : ""}</td>
         <td>${esc(itemsText(t))}${t.notes ? `<small class="bl-sub">${esc(t.notes)}</small>` : ""}</td>
-        <td class="num">${money(t.total)}</td>
+        <td class="num">${S.hist.tipEdit === t.id ? `<form class="bl-tip-form" data-bl-form="tip" data-id="${t.id}"><span class="bl-money-in"><b>$</b><input name="tip" value="${t.tip || ""}" inputmode="numeric" placeholder="0" maxlength="7" autocomplete="off" aria-label="Tip"></span><button class="btn sm primary" type="submit">Save</button><button class="cb-icon-btn" type="button" data-bl="tip-cancel" title="Cancel">${icon("x")}</button></form>`
+          : `${money(paidTotal(t))}${t.tip ? `<small class="bl-sub">incl. ${money(t.tip)} tip</small>` : ""}${t.status === "completed" ? `<button type="button" class="bl-tip-link" data-bl="tip-edit" data-ticket="${t.id}">${t.tip ? "Change tip" : "+ Add tip"}</button>` : ""}`}</td>
         <td><span class="bl-stack">${statusPill(t.status)}${t.status === "completed" ? paidPill(t) : ""}</span></td>
         <td class="nowrap">${esc(sDate(t.completedAt || t.updatedAt))}<small class="bl-sub">${esc(sTime(t.completedAt || t.updatedAt))}</small></td>
         <td class="bl-row-actions" data-ticket="${t.id}">
@@ -825,7 +837,8 @@
     const units = t.items.reduce((a, i) => a + i.qty, 0);
     row(`ITEMS: ${units}`, "");
     y += 22; row("SUBTOTAL", money(t.total));
-    y += 34; row("TOTAL", money(t.total), mono(24, true));
+    if (t.tip) { y += 22; row("TIP", money(t.tip)); }
+    y += 34; row("TOTAL", money(paidTotal(t)), mono(24, true));
     y += 28;
 
     // Paid stamp
@@ -938,11 +951,11 @@
     const items = cartLines(s.cart).map((l) => ({ menuItemId: l.id, qty: l.qty }));
     if (!items.length || s.busy) return;
     s.busy = true; refreshCart("sale");
-    const r = await post("quick-sale", { items, paid: s.paid, customer: s.customer });
+    const r = await post("quick-sale", { items, paid: s.paid, customer: s.customer, tip: s.tip });
     s.busy = false;
     if (!r.ok) { toast(r.body.error || "The sale wasn't saved.", true); refreshCart("sale"); return; }
-    s.last = r.body.ticket; s.cart = {}; s.customer = ""; s.paid = true;
-    toast(`Sale saved · ${money(r.body.ticket.total)}`);
+    s.last = r.body.ticket; s.cart = {}; s.customer = ""; s.paid = true; s.tip = "";
+    toast(`Sale saved · ${money(paidTotal(r.body.ticket))}`);
     putTicket(r.body.ticket);
     draw();
     refreshSoon();
@@ -956,7 +969,7 @@
     const items = cartLines(c.cart).map((l) => ({ menuItemId: l.id, qty: l.qty }));
     if (!items.length) { toast("Add at least one item.", true); return; }
     c.busy = true; refreshCart("comp");
-    const payload = { customer, notes: c.notes, paid: c.paid, items };
+    const payload = { customer, notes: c.notes, paid: c.paid, tip: c.tip, items };
     const r = c.id ? await post("ticket-edit", Object.assign({ id: c.id, base: c.base }, payload)) : await post("ticket-create", payload);
     c.busy = false;
     if (!r.ok) {
@@ -969,6 +982,20 @@
     S.comp = null;
     toast(c.id ? `Ticket ${ticketNo(t.number)} saved` : `Ticket ${ticketNo(t.number)} created for ${t.customer}`);
     location.hash = COLUMNS.includes(t.status) ? "#/grill/tickets" : "#/grill/history";
+    refreshSoon();
+  }
+
+  async function saveTip(form) {
+    const id = +form.dataset.id;
+    const raw = String(new FormData(form).get("tip") || "").trim();
+    const r = await post("ticket-tip", { id, tip: raw });
+    if (!r.ok) { toast(r.body.error || "The tip wasn't saved.", true); return; }
+    const t = r.body.ticket;
+    if (S.hist.data) S.hist.data.tickets = S.hist.data.tickets.map((x) => (x.id === t.id ? t : x));
+    putTicket(t);
+    S.hist.tipEdit = null;
+    toast(t.tip ? `Tip of ${money(t.tip)} saved · total ${money(paidTotal(t))}` : "Tip removed");
+    draw();
     refreshSoon();
   }
 
@@ -1111,6 +1138,12 @@
       location.hash = `#/grill/tickets/${tid}/edit`;
       return;
     }
+    if (a === "tip-edit" && tid) {
+      S.hist.tipEdit = tid; draw();
+      const f = $(".bl-tip-form input"); if (f) { f.focus(); f.select(); }
+      return;
+    }
+    if (a === "tip-cancel") { S.hist.tipEdit = null; draw(); return; }
     if (a === "hist-page") { S.hist.page = Math.max(0, S.hist.page + +el.dataset.d); draw(); window.scrollTo(0, 0); return; }
     if (a === "hist-clear-dates") { S.hist.from = ""; S.hist.to = ""; S.hist.page = 0; draw(); return; }
 
@@ -1160,6 +1193,7 @@
     const target = scope === "sale" ? S.sale : scope === "comp" ? S.comp : scope === "exp" ? S.exp.form : null;
     if (!target) return;
     target[field] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+    if (field === "tip" && (scope === "sale" || scope === "comp")) refreshCart(scope);
   });
 
   document.addEventListener("change", (e) => {
@@ -1181,7 +1215,8 @@
     const f = e.target.closest("[data-bl-form]");
     if (!f) return;
     e.preventDefault();
-    if (f.dataset.blForm === "expense") saveExpense(f);
+    if (f.dataset.blForm === "tip") saveTip(f);
+    else if (f.dataset.blForm === "expense") saveExpense(f);
     else if (f.dataset.blForm === "menu") saveMenu(f);
     else if (f.dataset.blForm === "categories") {
       const list = String(new FormData(f).get("cats") || "").split("\n").map((x) => x.trim()).filter(Boolean);
@@ -1198,7 +1233,9 @@
     if (!onGrill()) return;
     // Enter in the customer box or the quick sale box saves (Shift+Enter in notes is a new line).
     if (e.key === "Enter" && !e.shiftKey && e.target.id === "blCustomer") { e.preventDefault(); saveComposer(); }
-    if (e.key === "Enter" && e.target.id === "blSaleCustomer") { e.preventDefault(); saveSale(); }
+    if (e.key === "Enter" && (e.target.id === "blSaleCustomer" || e.target.id === "blSaleTip")) { e.preventDefault(); saveSale(); }
+    if (e.key === "Enter" && e.target.id === "blCompTip") { e.preventDefault(); saveComposer(); }
+    if (e.key === "Escape" && e.target.closest && e.target.closest(".bl-tip-form")) { S.hist.tipEdit = null; draw(); }
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.dataset && e.target.dataset.blIn === "comp.notes") { e.preventDefault(); saveComposer(); }
   });
 

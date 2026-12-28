@@ -10,6 +10,7 @@
 // POST ticket-edit   { id, base, customer, notes, paid, items }   409 if base isn't the version
 // POST ticket-status { id, status }      open | in_progress | ready | completed | cancelled
 // POST ticket-paid   { id, paid }
+// POST ticket-tip    { id, tip }      create, quick-sale and edit also take `tip`
 // POST ticket-fulfill { itemId, fulfilled }   how many of that line have been handed over
 // POST ticket-delete { id }
 // POST menu-save { id?, name, category, price, description, image, active }   menu-delete { id }
@@ -31,6 +32,13 @@ const MAX_LINES = 30;
 const MAX_QTY = 99;
 const MAX_PRICE = 100000;
 const MAX_EXPENSE = 10000000;
+const MAX_TIP = 100000;
+// Tips: whole dollars, 0 to MAX_TIP. Blank means no tip; anything else that isn't a number is refused.
+function tipOf(v) {
+  if (v === undefined || v === null || String(v).trim() === "") return 0;
+  return int(v, 0, MAX_TIP);
+}
+const TIP_ERROR = `The tip must be a whole number of dollars, from 0 to ${MAX_TIP}.`;
 
 // ---------- periods (4 AM US Eastern, same as api/reports.js) ----------
 const DAY_TZ = "America/New_York";
@@ -149,7 +157,7 @@ async function insertLines(sql, ticketId, lines, fulfilledAll) {
 
 const ticketOut = (t, items) => ({
   id: t.id, number: t.ticket_number, customer: t.customer_name, status: t.status, paid: t.paid, notes: t.notes,
-  total: t.total, walkup: t.walkup, createdBy: t.created_by, createdAt: iso(t.created_at), updatedAt: iso(t.updated_at),
+  total: t.total, tip: t.tip || 0, walkup: t.walkup, createdBy: t.created_by, createdAt: iso(t.created_at), updatedAt: iso(t.updated_at),
   completedAt: iso(t.completed_at), version: t.version,
   // Tickets paid before paid_at existed fall back to when they were completed or last changed.
   paidAt: t.paid ? iso(t.paid_at || t.completed_at || t.updated_at) : null,
@@ -180,13 +188,14 @@ const who = (me) => me.officer_name || me.display_name;
 
 // ---------- money for a period ----------
 async function totals(sql, range) {
-  const [rev] = await sql`SELECT COALESCE(SUM(total), 0)::int AS revenue, COUNT(*)::int AS orders
+  // Revenue is what customers paid: items plus tips. `tips` is shown on its own as well.
+  const [rev] = await sql`SELECT COALESCE(SUM(total + tip), 0)::int AS revenue, COALESCE(SUM(tip), 0)::int AS tips, COUNT(*)::int AS orders
     FROM grill_tickets WHERE status = 'completed' AND completed_at >= ${range.start} AND completed_at < ${range.end}`;
   const [units] = await sql`SELECT COALESCE(SUM(i.quantity), 0)::int AS units FROM grill_ticket_items i JOIN grill_tickets t ON t.id = i.ticket_id
     WHERE t.status = 'completed' AND t.completed_at >= ${range.start} AND t.completed_at < ${range.end}`;
   const [exp] = await sql`SELECT COALESCE(SUM(amount), 0)::int AS expenses FROM grill_expenses
     WHERE spent_at >= ${range.start} AND spent_at < ${range.end}`;
-  return { revenue: rev.revenue, orders: rev.orders, units: units.units, expenses: exp.expenses, profit: rev.revenue - exp.expenses };
+  return { revenue: rev.revenue, tips: rev.tips, orders: rev.orders, units: units.units, expenses: exp.expenses, profit: rev.revenue - exp.expenses };
 }
 
 async function itemSales(sql, range) {
@@ -219,7 +228,7 @@ export async function GET(request) {
       for (const p of ["day", "week", "month", "all"]) summary[p] = await totals(sql, periodRange(p));
       const monthTop = (await itemSales(sql, periodRange("month")))[0] || null;
       const allTop = (await itemSales(sql, periodRange("all")))[0] || null;
-      const [owed] = await sql`SELECT COALESCE(SUM(total), 0)::int AS total, COUNT(*)::int AS n FROM grill_tickets
+      const [owed] = await sql`SELECT COALESCE(SUM(total + tip), 0)::int AS total, COUNT(*)::int AS n FROM grill_tickets
         WHERE status = 'completed' AND NOT paid`;
       return json({
         menu: menu.map(menuOut),
@@ -262,9 +271,9 @@ export async function GET(request) {
       const fmt = unit === "hour" ? "HH24" : unit === "day" ? "YYYY-MM-DD" : "YYYY-MM";
       // Hours are server time (UTC); days and months are business days (4 AM Eastern).
       const series = unit === "hour"
-        ? await sql`SELECT to_char(completed_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24') AS k, SUM(total)::int AS revenue, COUNT(*)::int AS orders
+        ? await sql`SELECT to_char(completed_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24') AS k, SUM(total + tip)::int AS revenue, COUNT(*)::int AS orders
             FROM grill_tickets WHERE status = 'completed' AND completed_at >= ${r.start} AND completed_at < ${r.end} GROUP BY k ORDER BY k`
-        : await sql`SELECT to_char((completed_at AT TIME ZONE ${DAY_TZ}) - INTERVAL '4 hours', ${fmt}) AS k, SUM(total)::int AS revenue, COUNT(*)::int AS orders
+        : await sql`SELECT to_char((completed_at AT TIME ZONE ${DAY_TZ}) - INTERVAL '4 hours', ${fmt}) AS k, SUM(total + tip)::int AS revenue, COUNT(*)::int AS orders
             FROM grill_tickets WHERE status = 'completed' AND completed_at >= ${r.start} AND completed_at < ${r.end} GROUP BY k ORDER BY k`;
       return json({
         range: { label: r.label, range: r.range, offset: r.offset, from: r.from || ymd(new Date(start.getTime())), to: r.to || null, start: iso(start), end: iso(r.end) },
@@ -314,12 +323,14 @@ export async function POST(request) {
       const p = await priceLines(sql, b.items);
       if (p.error) return json({ error: p.error }, 400);
       const total = p.lines.reduce((s, l) => s + l.price * l.qty, 0);
+      const tip = tipOf(b.tip);
+      if (tip === null) return json({ error: TIP_ERROR }, 400);
       const paid = quick ? b.paid !== false : !!b.paid;
       const [t] = quick
-        ? await sql`INSERT INTO grill_tickets (customer_name, status, paid, paid_at, notes, total, walkup, created_by, completed_at)
-            VALUES (${customer}, 'completed', ${paid}, ${paid ? new Date() : null}, ${text(b.notes, 500)}, ${total}, TRUE, ${who(me)}, NOW()) RETURNING id`
-        : await sql`INSERT INTO grill_tickets (customer_name, status, paid, paid_at, notes, total, created_by)
-            VALUES (${customer}, 'open', ${paid}, ${paid ? new Date() : null}, ${text(b.notes, 500)}, ${total}, ${who(me)}) RETURNING id`;
+        ? await sql`INSERT INTO grill_tickets (customer_name, status, paid, paid_at, notes, total, tip, walkup, created_by, completed_at)
+            VALUES (${customer}, 'completed', ${paid}, ${paid ? new Date() : null}, ${text(b.notes, 500)}, ${total}, ${tip}, TRUE, ${who(me)}, NOW()) RETURNING id`
+        : await sql`INSERT INTO grill_tickets (customer_name, status, paid, paid_at, notes, total, tip, created_by)
+            VALUES (${customer}, 'open', ${paid}, ${paid ? new Date() : null}, ${text(b.notes, 500)}, ${total}, ${tip}, ${who(me)}) RETURNING id`;
       await insertLines(sql, t.id, p.lines, quick);
       return json({ ok: true, ticket: await getTicket(sql, t.id) });
     }
@@ -339,11 +350,13 @@ export async function POST(request) {
         return o ? { ...l, name: o.name, price: o.price, fulfilled: o.fulfilled } : l;
       });
       const total = lines.reduce((s, l) => s + l.price * l.qty, 0);
+      const tip = b.tip === undefined ? cur.tip : tipOf(b.tip);
+      if (tip === null) return json({ error: TIP_ERROR }, 400);
       const done = cur.status === "completed";
       // A ticket that was already paid keeps its payment time.
       const rows = await sql`UPDATE grill_tickets SET customer_name = ${customer}, notes = ${text(b.notes, 500)}, paid = ${!!b.paid},
           paid_at = CASE WHEN ${!!b.paid} THEN COALESCE(CASE WHEN paid THEN paid_at END, NOW()) ELSE NULL END,
-          total = ${total}, updated_at = NOW(), version = version + 1
+          total = ${total}, tip = ${tip}, updated_at = NOW(), version = version + 1
         WHERE id = ${id} AND version = ${cur.version} RETURNING id`;
       if (!rows.length) return json({ error: "This ticket was changed by someone else while you were editing. Your changes weren't saved.", conflict: true }, 409);
       await sql`DELETE FROM grill_ticket_items WHERE ticket_id = ${id}`;
@@ -362,6 +375,14 @@ export async function POST(request) {
       if (!rows.length) return json({ error: "That ticket doesn't exist anymore." }, 404);
       // Completing a ticket means everything was handed over.
       if (status === "completed") await sql`UPDATE grill_ticket_items SET fulfilled = quantity WHERE ticket_id = ${id}`;
+      return json({ ok: true, ticket: await getTicket(sql, id) });
+    }
+
+    if (action === "ticket-tip") {
+      const tip = tipOf(b.tip);
+      if (tip === null) return json({ error: TIP_ERROR }, 400);
+      const rows = await sql`UPDATE grill_tickets SET tip = ${tip}, updated_at = NOW(), version = version + 1 WHERE id = ${id} RETURNING id`;
+      if (!rows.length) return json({ error: "That ticket doesn't exist anymore." }, 404);
       return json({ ok: true, ticket: await getTicket(sql, id) });
     }
 
