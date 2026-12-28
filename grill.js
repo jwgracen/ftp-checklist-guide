@@ -754,7 +754,8 @@
   // ---------- receipts ----------
   // A paid ticket's receipt, drawn on a canvas like an 80mm thermal printer slip and saved as a PNG.
   // Everything on it comes from the ticket: the lines and prices charged, the total, who served,
-  // the customer, and the payment time in server time.
+  // and the payment time in server time. No customer name (owner's rule: a cash customer's name
+  // isn't known in character) and no OOC text.
   const findTicket = (id) => (S.board && (S.board.active.find((t) => t.id === id) || S.board.recent.tickets.find((t) => t.id === id)))
     || (S.hist.data && S.hist.data.tickets.find((t) => t.id === id)) || (S.sale.last && S.sale.last.id === id ? S.sale.last : null);
 
@@ -808,7 +809,6 @@
     const paidAt = t.paidAt || t.completedAt || t.updatedAt;
     row(`Order: ${ticketNo(t.number)}`, `Date: ${sDate(paidAt)}`);
     y += 21; row(`Server: ${fit(t.createdBy || "Staff", 150, mono(15))}`, `Time: ${sTime(paidAt)}`);
-    if (!t.walkup || t.customer !== "Walk-up") { y += 21; text(`Customer: ${fit(t.customer, W - 2 * M - 100, mono(15))}`, M); }
     dash();
 
     // Lines
@@ -872,9 +872,7 @@
     bx = bx1 - 7; bar(2, 60); bx += 3; bar(2, 60); // end guard
     y += 74;
     center(code, mono(13), FADED);
-    y += 22;
-    center("(( Keep this receipt ))", mono(12), FADED);
-    return y + 26;
+    return y + 30;
   }
 
   async function downloadReceipt(t) {
