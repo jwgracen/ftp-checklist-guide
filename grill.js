@@ -800,7 +800,6 @@
     y += 22; center("PROUDLY SERVING THOSE WHO SERVE", mono(12.5), FADED);
     y += 26; center("Mobile Food Service", mono(14));
     y += 19; center("Los Santos, San Andreas", mono(14));
-    y += 19; center("Taco Van · Plate HED660", mono(14));
     dash();
 
     // Order details
