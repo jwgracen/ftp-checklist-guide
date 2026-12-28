@@ -7,6 +7,7 @@
 //   "#/ftp/item/<id>"     FTP topic page ("#/item/<id>" still works and redirects)
 //   "#/tool/<id>"         a tool that isn't built yet (placeholder page)
 //   "#/cases[/<id>[/<view>]]"  Case Board (cases.js)
+//   "#/grill[/<view>]"    Blue Line Grill, the off-duty food truck (grill.js)
 //   "#/admin", "#/account"
 
 (function () {
@@ -106,6 +107,16 @@
       route: "#/cases",
       desc: "Keep every person, vehicle, piece of evidence and event from a big scene in one place, see how they tie together, and turn it into a report.",
     },
+    {
+      id: "grill",
+      name: "Blue Line Grill",
+      unit: "Off duty business",
+      icon: "grill",
+      color: "47, 111, 228", // Blue Line Grill blue (#2f6fe4)
+      status: "live",
+      route: "#/grill",
+      desc: "Run the food truck: take orders as tickets and track who gets what, ring up walk-up sales, and see sales per item, expenses and profit.",
+    },
   ];
   const toolById = (id) => TOOLS.find((t) => t.id === id);
   // Each tool's signature color ("r, g, b") as CSS variables: --tc for solid uses, --tc-rgb for tints.
@@ -115,6 +126,7 @@
 
   // Shown on the dashboard. Newest first.
   const UPDATES = [
+    { date: "Dec 2026", text: "New Blue Line Grill tab for the food truck: tickets for every order with a checklist of who got what, Quick Sale for walk-ups, sales per item, expenses, profit and an editable menu." },
     { date: "Dec 2026", text: "Citation Generator: narratives are back to the shorter, simpler wording for every infraction." },
     { date: "Dec 2026", text: "Citation Generator: new Freestyle switch above the form. Turn it on for unusual stops and only the opening (time and date) is filled in, so you can write the narrative yourself." },
     { date: "Dec 2026", text: "Leaderboard: the daily, weekly and monthly boards now reset at 4 AM Eastern instead of midnight." },
@@ -197,6 +209,7 @@
     quote: '<path d="M5 18.5c2.5-1 4-3 4-6V7H5v5h4"/><path d="M15 18.5c2.5-1 4-3 4-6V7h-4v5h4"/>',
     alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17.2v.1"/>',
     more: '<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>',
+    grill: '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 21l1.5-3"/><path d="M16 21l-1.5-3"/><path d="M8.5 7.5c0-1.2 1-1.5 1-2.7S8.5 3.6 8.5 3"/><path d="M12 7.5c0-1.2 1-1.5 1-2.7S12 3.6 12 3"/><path d="M15.5 7.5c0-1.2 1-1.5 1-2.7s-1-1.2-1-1.8"/>',
     badge: '<path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V5.8z"/><path d="M12 8.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/>',
   };
   const ICON_BY_ID = {
@@ -305,6 +318,7 @@
     const h = location.hash || "#/";
     if (h.startsWith("#/ftp")) return "ftp";
     if (h.startsWith("#/cases")) return "cases";
+    if (h.startsWith("#/grill")) return "grill";
     const framed = TOOLS.find((t) => t.frame && h === t.route);
     if (framed) return framed.id;
     if (h.startsWith("#/tool/")) return h.slice(7);
@@ -382,6 +396,8 @@
         ? `<span class="pill">Daily</span><span class="pill">Weekly</span><span class="pill">Monthly</span>`
       : t.id === "cases"
         ? `<span class="pill">People</span><span class="pill">Evidence</span><span class="pill">Reports</span>`
+      : t.id === "grill"
+        ? `<span class="pill">Tickets</span><span class="pill">Sales</span><span class="pill">Expenses</span>`
       : t.id === "citations"
         ? `<span class="pill">Citations</span><span class="pill">Parking</span><span class="pill">Impounds</span>`
         : (t.planned ? `<span class="pill">${t.planned.length} planned features</span>` : "");
@@ -1689,8 +1705,11 @@ ${outfit ? segField("Upper Body", "qc-upper", QC_OUTFIT.upper, s.upper) + segFie
     leaveFrameMode();
     const onCases = h.startsWith("#/cases");
     if (!onCases && window.LSPDCases) window.LSPDCases.leave();
+    const onGrill = h.startsWith("#/grill");
+    if (!onGrill && window.LSPDGrill) window.LSPDGrill.leave();
     if (h !== "#/admin/narratives" && window.LSPDNarratives) window.LSPDNarratives.leave();
     if (onCases) { if (window.LSPDCases) window.LSPDCases.render(h, scrollTop); }
+    else if (onGrill) { if (window.LSPDGrill) window.LSPDGrill.render(h, scrollTop); }
     else if (h === "#/admin") renderAdmin();
     else if (h === "#/admin/narratives" && window.LSPDNarratives) window.LSPDNarratives.render();
     else if (h === "#/account" && me) renderAccount();
@@ -1796,7 +1815,7 @@ ${outfit ? segField("Upper Body", "qc-upper", QC_OUTFIT.upper, s.upper) + segFie
       // Searching filters the dashboard or the FTP grid. From any other page it
       // jumps to the closest one: FTP pages go to the FTP grid, the rest to the dashboard.
       const h = location.hash || "#/";
-      const onList = h === "#/" || h === "#" || h === "#/ftp" || h.startsWith("#/cases");
+      const onList = h === "#/" || h === "#" || h === "#/ftp" || h.startsWith("#/cases") || h.startsWith("#/grill");
       if (!onList && searchInput.value.trim()) {
         location.hash = h.startsWith("#/ftp") ? "#/ftp" : "#/";
       } else {
