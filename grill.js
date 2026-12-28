@@ -47,7 +47,7 @@
   const BUILT_IN_IMAGES = [
     ["", "No picture"],
     ["/grill/img/cheeseburger.webp", "Cheeseburger"],
-    ["/grill/img/chefs-special.webp", "Double cheeseburger (Chef's Special)"],
+    ["/grill/img/chefs-special.webp", "Chef's Special burger"],
     ["/grill/img/french-fries.webp", "French Fries"],
     ["/grill/img/baked-potato.webp", "Baked Potato"],
     ["/grill/img/rice-bowl.webp", "Rice Bowl"],
