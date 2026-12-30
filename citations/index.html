@@ -6537,9 +6537,9 @@
       return item;
     }
 
-    function filterAndRender() {
+    function filterAndRender(showAll) {
       if (picking) return;
-      var q = input.value.trim().toLowerCase();
+      var q = showAll === true ? "" : input.value.trim().toLowerCase();
       var list = q ? options.filter(function (o) { return o.toLowerCase().includes(q); }) : options;
       var sugg = input._suggest ? input._suggest().filter(function (o) { return !q || o.toLowerCase().includes(q); }) : [];
       if (sugg.length) list = list.filter(function (o) { return sugg.indexOf(o) === -1; });
@@ -6557,7 +6557,9 @@
       if (items[activeIndex]) items[activeIndex].scrollIntoView({ block: "nearest" });
     }
 
-    input.addEventListener("focus", filterAndRender);
+    // District (the boxes with street suggestions) opens on the whole list, suggested
+    // districts first, even when it already holds a value. Typing still filters.
+    input.addEventListener("focus", function () { filterAndRender(!!input._suggest); });
     input.addEventListener("input", filterAndRender);
     input.addEventListener("blur", function () { setTimeout(closePanel, 120); });
     input.addEventListener("keydown", function (e) {
@@ -7446,7 +7448,9 @@
     }
     var learned = learnedDistricts(street);
     var built = STREET_DISTRICTS[street] || [];
-    var pick = learned.length ? learned[0] : (built.length === 1 ? built[0] : "");
+    // Hub change (collaborator's request): never fill the district in; the
+    // districts the street runs through are suggested at the top of the list.
+    var pick = "";
     var canWrite = districtInput.value.trim() === "" || districtAuto;
     if (pick && canWrite) {
       districtInput.value = pick;
@@ -7461,7 +7465,7 @@
       districtAuto = false;
       var sugg = suggestedDistricts(street);
       if (sugg.length) {
-        districtNote.textContent = street + " runs through several districts. Suggestions are at the top of the District list.";
+        districtNote.textContent = "Districts " + street + " runs through are suggested at the top of the District list.";
         districtNote.classList.add("visible");
       } else {
         districtNote.classList.remove("visible");
@@ -12356,7 +12360,9 @@
     }
     var learned = learnedDistricts(street);
     var built = STREET_DISTRICTS[street] || [];
-    var pick = learned.length ? learned[0] : (built.length === 1 ? built[0] : "");
+    // Hub change (collaborator's request): never fill the district in; the
+    // districts the street runs through are suggested at the top of the list.
+    var pick = "";
     var canWrite = pkDistrictInput.value.trim() === "" || pkDistrictAuto;
     if (pick && canWrite) {
       pkDistrictInput.value = pick;
@@ -12370,7 +12376,7 @@
       if (pkDistrictAuto) pkDistrictInput.value = "";
       pkDistrictAuto = false;
       if (suggestedDistricts(street).length) {
-        pkDistrictNote.textContent = street + " runs through several districts. Suggestions are at the top of the District list.";
+        pkDistrictNote.textContent = "Districts " + street + " runs through are suggested at the top of the District list.";
         pkDistrictNote.classList.add("visible");
       } else {
         pkDistrictNote.classList.remove("visible");
